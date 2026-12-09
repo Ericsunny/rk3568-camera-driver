@@ -1,0 +1,672 @@
+# tracer: function
+#
+# entries-in-buffer/entries-written: 661/661   #P:4
+#
+#                              _-----=> irqs-off
+#                             / _----=> need-resched
+#                            | / _---=> hardirq/softirq
+#                            || / _--=> preempt-depth
+#                            ||| /     delay
+#           TASK-PID   CPU#  ||||    TIMESTAMP  FUNCTION
+#              | |       |   ||||       |         |
+          <idle>-0     [000] dnh.  1768.598298: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=002
+          <idle>-0     [002] d...  1768.598336: sched_switch: prev_comm=swapper/2 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [002] ....  1768.598389: sys_exit: NR 29 = 0
+             exe-1796  [002] ....  1768.598396: sys_exit: NR 29 = -11
+             exe-1796  [002] d...  1768.598568: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/2 next_pid=0 next_prio=120
+      irq/24-rga-95    [000] d...  1768.599068: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=002
+    xc:g-9:41a01-1764  [001] d...  1768.599084: sched_switch: prev_comm=xc:g-9:41a01 prev_pid=1764 prev_prio=120 prev_state=S ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.599096: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.599239: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.599258: inf: (worker)
+             exe-1796  [001] ....  1768.599581: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.600063: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.600082: run: (worker)
+             exe-1796  [001] ....  1768.600371: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.601065: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.601073: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.601105: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.637499: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.637538: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.637559: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.637701: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.638007: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.638197: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.638397: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.638508: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.638615: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.638742: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.638849: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.638873: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639062: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639077: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639089: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639103: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639124: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639149: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639258: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639272: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639283: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639392: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639566: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639673: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639802: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639850: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639865: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639877: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639899: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639909: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.639925: ran: (worker) ret=0
+             exe-1796  [001] ....  1768.639940: get: (worker)
+             exe-1796  [001] ....  1768.640122: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.640146: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.640545: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.640589: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.640599: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.640909: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.641271: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.641303: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.641748: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.641757: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.641766: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.641962: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.642343: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.642384: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.642398: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.642409: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.642420: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.642541: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.642660: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.642684: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.642786: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.642792: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.642799: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.642916: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.643082: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.643101: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.H.  1768.643242: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.643277: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.643284: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.643494: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.643663: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.643681: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.643730: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.643771: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.643780: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.643803: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.644137: got: (worker) ret=0
+             exe-1796  [001] ....  1768.645065: release: (worker)
+             exe-1796  [001] ....  1768.645096: done: (worker) ret=0
+             exe-1796  [001] ....  1768.645196: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.645204: sys_exit: NR 29 = -11
+             exe-1796  [001] ....  1768.645320: sys_exit: NR 29 = 0
+             exe-1796  [001] d...  1768.645361: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] dnh.  1768.664535: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.664577: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.664619: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.664625: sys_exit: NR 29 = -11
+             exe-1796  [001] d...  1768.664749: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+      irq/24-rga-95    [000] d...  1768.665230: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.665238: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.665247: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.665379: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.665397: inf: (worker)
+             exe-1796  [001] ....  1768.665709: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.666235: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.666258: run: (worker)
+             exe-1796  [001] ....  1768.666632: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.667366: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.667376: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.667406: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.703437: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.703478: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.703498: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.703634: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.703932: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.704121: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.704311: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.704427: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.704534: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.704662: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.704774: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.704799: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.704998: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705012: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705024: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705038: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705060: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705084: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705196: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705211: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705222: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705337: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705515: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705629: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705752: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705773: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705783: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705794: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705814: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705824: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.705839: ran: (worker) ret=0
+             exe-1796  [001] ....  1768.705853: get: (worker)
+             exe-1796  [001] ....  1768.706037: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.706065: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.706459: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.706508: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.706517: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.706822: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.707180: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.707214: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.707706: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.707750: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.707762: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.707967: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.708357: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.708393: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.708407: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.708421: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.708432: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.708549: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.708673: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.708698: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.708796: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.708847: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.708857: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.708978: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.709156: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.709177: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.709304: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.709309: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.709317: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.709512: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.709675: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [001] d...  1768.709691: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.709699: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=001
+          <idle>-0     [001] d...  1768.709705: sched_switch: prev_comm=swapper/1 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [001] ....  1768.709712: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.709728: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.710093: got: (worker) ret=0
+             exe-1796  [001] ....  1768.711026: release: (worker)
+             exe-1796  [001] ....  1768.711056: done: (worker) ret=0
+             exe-1796  [001] ....  1768.711155: sys_exit: NR 29 = 0
+             exe-1796  [001] ....  1768.711162: sys_exit: NR 29 = -11
+             exe-1796  [001] ....  1768.711280: sys_exit: NR 29 = 0
+             exe-1796  [001] d...  1768.711320: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=S ==> next_comm=swapper/1 next_pid=0 next_prio=120
+          <idle>-0     [000] dnh.  1768.731775: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=000
+             cat-113300 [002] d...  1768.731955: sched_switch: prev_comm=cat prev_pid=113300 prev_prio=120 prev_state=D ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [002] ....  1768.732004: sys_exit: NR 29 = 0
+             exe-1796  [002] ....  1768.732011: sys_exit: NR 29 = -11
+             exe-1796  [002] d...  1768.732164: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=xc:g-9:41a01 next_pid=1764 next_prio=120
+      irq/24-rga-95    [000] d...  1768.732618: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.732625: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.732638: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.732790: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.732809: inf: (worker)
+             exe-1796  [003] ....  1768.733131: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.733695: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.733714: run: (worker)
+             exe-1796  [003] ....  1768.734008: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.734776: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.734788: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.734828: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.770668: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.770730: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.770757: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.770990: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.771503: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.771842: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.772171: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.772362: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.772547: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.772767: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.772961: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773002: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773382: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773414: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773435: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773460: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773498: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773541: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773735: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773758: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773777: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.773965: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.774284: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.774468: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.774693: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.774728: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.774745: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.774763: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.774799: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.774817: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.774837: ran: (worker) ret=0
+             exe-1796  [003] ....  1768.774856: get: (worker)
+             exe-1796  [003] ....  1768.775127: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.775161: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.775572: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.775638: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.775654: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.776191: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.776775: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.776808: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.777321: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.777405: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.777426: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.777789: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.778477: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.778532: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+ rk_adc_key_det.-531   [000] d.h.  1768.778566: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.778609: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.778628: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.778841: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.779084: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.779185: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+ rk_adc_key_det.-531   [000] d.h.  1768.779235: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.779244: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.779257: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.779467: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.779798: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.779841: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+           evrec-1751  [000] d.H.  1768.779978: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.780067: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.780088: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.780324: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.780579: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.780609: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.780624: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.780630: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.780639: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.780658: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.781020: got: (worker) ret=0
+             exe-1796  [003] ....  1768.781953: release: (worker)
+             exe-1796  [003] ....  1768.781984: done: (worker) ret=0
+             exe-1796  [003] ....  1768.782109: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.782117: sys_exit: NR 29 = -11
+             exe-1796  [003] ....  1768.782246: sys_exit: NR 29 = 0
+             exe-1796  [003] d...  1768.782268: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=S ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] dnh.  1768.798354: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.798417: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.798464: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.798471: sys_exit: NR 29 = -11
+             exe-1796  [003] d...  1768.798630: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+      irq/24-rga-95    [000] d...  1768.799191: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+      xc:g-5:800-1762  [003] d...  1768.799250: sched_switch: prev_comm=xc:g-5:800 prev_pid=1762 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.799267: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.799431: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.799449: inf: (worker)
+             exe-1796  [003] ....  1768.799762: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.800259: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.800278: run: (worker)
+             exe-1796  [003] ....  1768.800563: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.801246: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.801253: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.801288: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.837647: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.837700: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.837722: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.837868: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.838177: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.838377: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.838578: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.838695: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.838803: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.838933: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839047: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839072: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839264: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839279: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839291: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839305: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839326: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839352: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839462: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839476: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839488: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839603: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839782: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.839943: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.840080: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.840103: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.840115: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.840125: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.840145: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.840156: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.840172: ran: (worker) ret=0
+             exe-1796  [003] ....  1768.840188: get: (worker)
+             exe-1796  [003] ....  1768.840393: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.840425: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+ rk_adc_key_det.-531   [000] d.h.  1768.840801: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.840851: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.840866: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.841202: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.841652: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.841704: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.842162: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.842172: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.842185: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.842400: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.842887: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.842936: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.842959: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.842971: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.842984: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.843110: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.843319: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.843359: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.843505: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.843580: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.843594: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.843756: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.843990: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.844019: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.844143: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.844188: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.844201: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.844460: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.844688: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.844710: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+ irq/30-fdf40000-102   [000] d.h.  1768.844725: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.844732: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.844740: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.844761: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.845139: got: (worker) ret=0
+             exe-1796  [003] ....  1768.846150: release: (worker)
+             exe-1796  [003] ....  1768.846182: done: (worker) ret=0
+             exe-1796  [003] ....  1768.846305: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.846313: sys_exit: NR 29 = -11
+             exe-1796  [003] ....  1768.846446: sys_exit: NR 29 = 0
+             exe-1796  [003] d...  1768.846471: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=S ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] dnh.  1768.865218: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.865288: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.865341: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.865349: sys_exit: NR 29 = -11
+             exe-1796  [003] d...  1768.865523: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+      irq/24-rga-95    [000] d...  1768.866226: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+      xc:g-5:800-1762  [003] d...  1768.866244: sched_switch: prev_comm=xc:g-5:800 prev_pid=1762 prev_prio=120 prev_state=S ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.866262: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.866316: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.866335: inf: (worker)
+             exe-1796  [003] ....  1768.866794: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.867272: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.867290: run: (worker)
+             exe-1796  [003] ....  1768.867634: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.868483: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.868493: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.868559: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=xc:g-9:41a01 next_pid=1764 next_prio=120
+          <idle>-0     [000] d.h.  1768.904671: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.904710: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.904730: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.904874: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.905180: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.905369: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.905559: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.905669: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.905782: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.905915: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906028: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906053: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906242: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906256: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906267: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906281: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906302: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906327: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906434: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906447: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906459: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906611: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906793: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.906900: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.907023: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.907044: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.907054: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.907064: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.907085: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.907096: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.907111: ran: (worker) ret=0
+             exe-1796  [003] ....  1768.907125: get: (worker)
+             exe-1796  [003] ....  1768.907311: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.907333: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.907732: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.907776: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.907786: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.908089: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.908444: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.908469: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.908915: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.908922: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.908930: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.909125: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.909497: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.909531: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.909544: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.909553: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.909564: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.909679: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.909803: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.909826: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.H.  1768.909933: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.909942: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.909950: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.910067: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.910243: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.910271: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.910437: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.910481: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.910490: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.910694: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.910877: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.910895: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.910940: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.910982: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.910991: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.911013: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.911344: got: (worker) ret=0
+             exe-1796  [003] ....  1768.912286: release: (worker)
+             exe-1796  [003] ....  1768.912316: done: (worker) ret=0
+             exe-1796  [003] ....  1768.912408: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.912415: sys_exit: NR 29 = -11
+             exe-1796  [003] ....  1768.912545: sys_exit: NR 29 = 0
+             exe-1796  [003] d...  1768.912572: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=S ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.931692: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.931729: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.931778: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.931784: sys_exit: NR 29 = -11
+             exe-1796  [003] d...  1768.931929: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+      irq/24-rga-95    [000] d...  1768.932382: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.932388: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.932398: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.932554: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.932572: inf: (worker)
+             exe-1796  [003] ....  1768.932884: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.933419: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.933441: run: (worker)
+             exe-1796  [003] ....  1768.933743: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.934486: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.934496: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.934534: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.970484: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.970539: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.970565: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.970789: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.971324: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.971663: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.972010: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.972201: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.972395: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.972614: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.972799: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.972842: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.973236: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.973268: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.973289: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.973315: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.973351: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.973393: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.973577: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.973601: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.973620: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.973818: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.974131: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.974314: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.974539: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.974576: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.974595: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.974612: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.974647: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.974664: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.974684: ran: (worker) ret=0
+             exe-1796  [003] ....  1768.974703: get: (worker)
+             exe-1796  [003] ....  1768.974974: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.975009: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.975420: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.975477: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.975493: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.976009: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.976616: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.976660: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.977164: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.977252: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.977272: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.977643: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.978210: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.978264: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.978356: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.978416: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.978437: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.978650: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.978877: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.978916: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.979069: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.979078: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.979090: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.979283: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.979560: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.979594: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.979722: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.979732: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.979743: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.980140: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.980453: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1768.980483: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.980554: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.980610: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.980626: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.980665: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.981210: got: (worker) ret=0
+             exe-1796  [003] ....  1768.982734: release: (worker)
+             exe-1796  [003] ....  1768.982772: done: (worker) ret=0
+             exe-1796  [003] ....  1768.982940: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.982952: sys_exit: NR 29 = -11
+             exe-1796  [003] ....  1768.983129: sys_exit: NR 29 = 0
+             exe-1796  [003] d...  1768.983169: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=S ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1768.998381: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.998419: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.998468: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.998474: sys_exit: NR 29 = -11
+             exe-1796  [003] d...  1768.998620: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+      irq/24-rga-95    [000] d...  1768.999064: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1768.999071: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1768.999082: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.999245: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1768.999263: inf: (worker)
+             exe-1796  [003] ....  1768.999581: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.000130: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.000151: run: (worker)
+             exe-1796  [003] ....  1769.000442: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.001152: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.001160: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1769.001192: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+             cat-113320 [000] d.h.  1769.037112: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1769.037169: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1769.037193: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.037341: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.037643: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.037845: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038037: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038156: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038263: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038392: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038504: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038530: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038730: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038745: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038757: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038771: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038793: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038818: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038930: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038944: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.038955: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.039070: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.039249: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.039357: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.039483: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.039503: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.039514: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.039524: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.039545: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.039555: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.039570: ran: (worker) ret=0
+             exe-1796  [003] ....  1769.039585: get: (worker)
+             exe-1796  [003] ....  1769.039789: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1769.039827: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+           sleep-113321 [000] d.h.  1769.040204: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1769.040247: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1769.040268: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.040593: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.041022: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1769.041074: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+           sleep-113321 [000] d.h.  1769.041535: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1769.041598: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1769.041615: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.041841: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.042324: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1769.042378: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+           sleep-113321 [000] d.h.  1769.042410: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1769.042421: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1769.042435: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.042555: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.042706: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1769.042729: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1769.042838: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1769.042844: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1769.042851: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.042969: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.043152: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1769.043215: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1769.043393: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1769.043448: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1769.043458: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.043664: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.043869: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1769.043889: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1769.043933: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1769.043970: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1769.043979: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.044002: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.044345: got: (worker) ret=0
+             exe-1796  [003] ....  1769.045278: release: (worker)
+             exe-1796  [003] ....  1769.045310: done: (worker) ret=0
+             exe-1796  [003] ....  1769.045409: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.045416: sys_exit: NR 29 = -11
+             exe-1796  [003] ....  1769.045506: sys_exit: NR 29 = 0
+             exe-1796  [003] d...  1769.045526: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=S ==> next_comm=swapper/3 next_pid=0 next_prio=120
+          <idle>-0     [000] d.h.  1769.065005: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1769.065041: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1769.065087: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.065093: sys_exit: NR 29 = -11
+             exe-1796  [003] d...  1769.065240: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120
+      irq/24-rga-95    [000] d...  1769.065692: sched_wakeup: comm=exe pid=1796 prio=101 target_cpu=003
+          <idle>-0     [003] d...  1769.065698: sched_switch: prev_comm=swapper/3 prev_pid=0 prev_prio=120 prev_state=R ==> next_comm=exe next_pid=1796 next_prio=101
+             exe-1796  [003] ....  1769.065707: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.065755: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.065773: inf: (worker)
+             exe-1796  [003] ....  1769.066089: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.066675: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.066698: run: (worker)
+             exe-1796  [003] ....  1769.066989: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.067687: sys_exit: NR 29 = 0
+             exe-1796  [003] ....  1769.067695: rknpu_submit_ioctl <-__rknpu_submit_ioctl
+             exe-1796  [003] d...  1769.067726: sched_switch: prev_comm=exe prev_pid=1796 prev_prio=101 prev_state=D ==> next_comm=swapper/3 next_pid=0 next_prio=120

@@ -1,0 +1,14 @@
+cli=152 packet=32
+rtsp_cli.used=0
+rtsp_cli.playing=4
+rtsp_cli.th_done=8
+rtsp_cli.fd=24
+rtsp_cli.ssrc=68
+rtsp_cli.cursor=72
+rtsp_cli.skip_frames=120
+rtsp_cli.evicted=128
+pktbuf.ts90=20
+pktbuf.tag=24
+layout-aarch64.o: ELF 64-bit LSB relocatable, ARM aarch64, version 1 (SYSV), not stripped
+f95b130bafeb591c4850947cbeb612097fd09ea44cf575342a3e5b648385ea9f  release-src.tar.gz
+450b841acb6dcb9a1e3c3c355d53d1e303ecfeaba5de39220c8dcd405167b93a  tools/rtsp_hub.c

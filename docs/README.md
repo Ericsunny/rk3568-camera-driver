@@ -2,6 +2,8 @@
 
 ## 当前主服务
 
+现场看采集、推理和推流时，可直接进入 [rkcammon 使用说明](../tools/README.md#rkcammon-板端实时监控)和[单客户端对检测延迟的影响](../evidence/2026-12-09-rkcammon-rtsp-load/README.md)。
+
 推荐入口为 `camera_demo imx415-isp entrance`。从[发布验收与复现命令](../evidence/2026-11-20-entrance-release/README.md)可进入副路 A/B、故障与重新构建数据。
 
 - [架构与数据链路](overview/architecture.md)：硬件/控制通路、进程、线程、所有权和失败行为。

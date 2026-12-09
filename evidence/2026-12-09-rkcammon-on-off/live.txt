@@ -1,0 +1,9 @@
+01-OFF complete 450 accepted 450 hits 0 cpu_ms 10.6 P95 60.356 P99 63.82
+02-ON complete 450 accepted 450 hits 0 cpu_ms 11.178 P95 61.038 P99 65.298
+03-ON complete 450 accepted 450 hits 0 cpu_ms 10.911 P95 60.844 P99 63.288
+04-OFF complete 450 accepted 450 hits 0 cpu_ms 10.6 P95 60.307 P99 65.559
+05-ON complete 450 accepted 450 hits 0 cpu_ms 11.022 P95 61.017 P99 63.296
+06-OFF complete 450 accepted 450 hits 0 cpu_ms 10.733 P95 60.384 P99 66.326
+07-OFF complete 450 accepted 450 hits 0 cpu_ms 11.022 P95 60.961 P99 67.021
+08-ON complete 450 accepted 450 hits 0 cpu_ms 10.889 P95 61.003 P99 65.066
+all eight measurement windows finished

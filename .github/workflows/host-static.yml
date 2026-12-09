@@ -11,6 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: rkcammon 构建与主机回归
+        run: |
+          make rkcammon CXXFLAGS="-O2 -std=c++17 -Wall -Wextra -Werror"
+          g++ -O2 -std=c++17 -Wall -Wextra -Werror tools/tests/rkcammon_test.cpp -o "$RUNNER_TEMP/rkcammon-test"
+          "$RUNNER_TEMP/rkcammon-test"
+
       - name: shell 语法检查(按 shebang 选 sh -n / bash -n,全部脚本)
         run: |
           rc=0

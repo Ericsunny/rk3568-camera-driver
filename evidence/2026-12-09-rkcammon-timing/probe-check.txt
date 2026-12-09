@@ -1,0 +1,27 @@
+             exe-1796  [002] ....  1032.259780: infer_out: (0x558986ae9c <- 0x5589871640)
+             exe-1796  [003] ....  1032.280594: rga2_dma_flush_range <-rga2_try_set_reg
+          <idle>-0     [000] d.h.  1032.281030: rga2_irq <-__handle_irq_event_percpu
+             exe-1796  [003] ....  1032.281262: infer_in: (0x5589871640)
+             exe-1796  [003] ....  1032.336188: infer_out: (0x558986ae9c <- 0x5589871640)
+             exe-1796  [003] ....  1032.347391: rga2_dma_flush_range <-rga2_try_set_reg
+           evrec-1751  [000] d.h.  1032.347830: rga2_irq <-__handle_irq_event_percpu
+             exe-1796  [003] ....  1032.348029: infer_in: (0x5589871640)
+             exe-1796  [003] ....  1032.393606: infer_out: (0x558986ae9c <- 0x5589871640)
+             exe-1796  [003] ....  1032.414008: rga2_dma_flush_range <-rga2_try_set_reg
+           evrec-1751  [000] d.h.  1032.414446: rga2_irq <-__handle_irq_event_percpu
+             exe-1796  [003] ....  1032.414790: infer_in: (0x5589871640)
+             exe-1796  [003] ....  1032.474572: infer_out: (0x558986ae9c <- 0x5589871640)
+             exe-1796  [003] ....  1032.483022: rga2_dma_flush_range <-rga2_try_set_reg
+           evrec-1751  [000] d.h.  1032.483463: rga2_irq <-__handle_irq_event_percpu
+             exe-1796  [003] ....  1032.484426: infer_in: (0x5589871640)
+             exe-1796  [003] ....  1032.534262: infer_out: (0x558986ae9c <- 0x5589871640)
+             exe-1796  [003] ....  1032.546971: rga2_dma_flush_range <-rga2_try_set_reg
+           evrec-1751  [000] d.h.  1032.547403: rga2_irq <-__handle_irq_event_percpu
+             exe-1796  [002] ....  1032.547683: infer_in: (0x5589871640)
+             exe-1796  [003] ....  1032.594913: infer_out: (0x558986ae9c <- 0x5589871640)
+             exe-1796  [003] ....  1032.614038: rga2_dma_flush_range <-rga2_try_set_reg
+           evrec-1751  [000] d.h.  1032.614475: rga2_irq <-__handle_irq_event_percpu
+             exe-1796  [003] ....  1032.614801: infer_in: (0x5589871640)
+             exe-1796  [003] ....  1032.666784: infer_out: (0x558986ae9c <- 0x5589871640)
+rga2_irq
+rga2_dma_flush_range

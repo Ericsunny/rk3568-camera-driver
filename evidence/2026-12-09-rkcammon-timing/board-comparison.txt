@@ -1,0 +1,428 @@
+RUN basic
+ 24:      20567          0          0          0     GICv3 122 Level     rga
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1383.2 s
+
+CPU busy  all n/a  0 n/a  1 n/a  2 n/a  3 n/a
+Recorder   pid 1751  cpu n/a  rss 99.7 MiB
+Detector   pid 1796  cpu n/a  rss 23.0 MiB
+NPU        NPU load: 57%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 50.0 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source n/a  seq 41066  driver loss 0
+rkisp_selfpath  source n/a  seq 41066  driver loss 0
+H.264 ring input  n/a
+Detection  n/a (waiting for recent recorder stats)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1384.2 s
+
+CPU busy  all 21.8%  0 24.8%  1 18.4%  2 17.0%  3 26.4%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 15.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 50.0 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41096  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41096  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 5.0 s)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1385.2 s
+
+CPU busy  all 20.5%  0 22.5%  1 21.4%  2 18.6%  3 20.4%
+Recorder   pid 1751  cpu 8.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 15.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 50.0 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41126  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41126  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.0 s)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1386.2 s
+
+CPU busy  all 21.0%  0 21.6%  1 21.0%  2 19.2%  3 21.2%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 16.0%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41156  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41156  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.0 s)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1387.2 s
+
+CPU busy  all 20.0%  0 26.7%  1 18.6%  2 17.0%  3 17.3%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 16.0%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 50.0 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41186  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41186  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.0 s)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1388.2 s
+
+CPU busy  all 20.6%  0 24.8%  1 18.3%  2 15.0%  3 23.5%
+Recorder   pid 1751  cpu 8.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 16.0%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41216  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41216  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.0 s)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1389.2 s
+
+CPU busy  all 18.9%  0 18.2%  1 22.3%  2 16.7%  3 18.4%
+Recorder   pid 1751  cpu 5.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 15.0%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41246  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41246  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 5.0 s)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1390.2 s
+
+CPU busy  all 20.9%  0 20.8%  1 18.6%  2 23.8%  3 21.4%
+Recorder   pid 1751  cpu 7.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 16.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41276  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41276  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.0 s)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1391.2 s
+
+CPU busy  all 19.5%  0 20.0%  1 16.2%  2 17.5%  3 24.5%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 15.0%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41306  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41306  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.0 s)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1392.2 s
+
+CPU busy  all 19.8%  0 19.2%  1 21.9%  2 17.5%  3 19.6%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 16.0%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 50.0 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41336  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41336  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.0 s)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+
+real 9.06
+user 0.04
+sys 0.04
+ 24:      20703          0          0          0     GICv3 122 Level     rga
+RUN live
+ 24:      20704          0          0          0     GICv3 122 Level     rga
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1392.3 s
+
+CPU busy  all n/a  0 n/a  1 n/a  2 n/a  3 n/a
+Recorder   pid 1751  cpu n/a  rss 99.7 MiB
+Detector   pid 1796  cpu n/a  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        n/a (no load counter; waiting for paired RGA jobs)
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source n/a  seq 41338  driver loss 0
+rkisp_selfpath  source n/a  seq 41338  driver loss 0
+H.264 ring input  n/a
+Detection  n/a (waiting for recent recorder stats)
+Detect ms  n/a (waiting for complete calls)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1393.8 s
+
+CPU busy  all 22.9%  0 30.3%  1 18.8%  2 19.4%  3 23.4%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 14.6%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.8 fps  seq 41383  driver loss 0
+rkisp_selfpath  source 29.8 fps  seq 41383  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.6 s)
+Detect ms  prep->result avg 48.5 max 57.6 (n=15)  infer+post avg 47.6 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1394.8 s
+
+CPU busy  all 19.7%  0 21.6%  1 20.4%  2 19.0%  3 18.2%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 16.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41413  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41413  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 0.6 s)
+Detect ms  prep->result avg 48.3 max 54.0 (n=15)  infer+post avg 47.3 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1395.8 s
+
+CPU busy  all 19.5%  0 19.2%  1 18.8%  2 18.6%  3 19.2%
+Recorder   pid 1751  cpu 7.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 14.9%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.67% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41443  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41443  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.6 s)
+Detect ms  prep->result avg 47.5 max 50.6 (n=15)  infer+post avg 46.6 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1396.8 s
+
+CPU busy  all 20.0%  0 21.0%  1 18.6%  2 21.0%  3 20.0%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 15.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.71% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 30.8 fps  seq 41474  driver loss 0
+rkisp_selfpath  source 30.8 fps  seq 41474  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.6 s)
+Detect ms  prep->result avg 48.5 max 54.7 (n=15)  infer+post avg 47.5 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1397.8 s
+
+CPU busy  all 21.3%  0 20.6%  1 21.0%  2 19.0%  3 23.6%
+Recorder   pid 1751  cpu 7.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 15.9%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41504  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41504  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.6 s)
+Detect ms  prep->result avg 48.8 max 54.3 (n=15)  infer+post avg 47.8 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1398.8 s
+
+CPU busy  all 19.4%  0 23.0%  1 18.4%  2 16.0%  3 20.2%
+Recorder   pid 1751  cpu 7.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 16.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41534  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41534  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.6 s)
+Detect ms  prep->result avg 48.5 max 54.2 (n=15)  infer+post avg 47.5 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1399.8 s
+
+CPU busy  all 20.0%  0 22.0%  1 19.2%  2 18.6%  3 20.6%
+Recorder   pid 1751  cpu 7.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 15.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.8 fps  seq 41564  driver loss 0
+rkisp_selfpath  source 29.8 fps  seq 41564  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 0.6 s)
+Detect ms  prep->result avg 48.2 max 54.4 (n=15)  infer+post avg 47.3 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1400.8 s
+
+CPU busy  all 18.3%  0 19.0%  1 16.7%  2 20.8%  3 18.6%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 14.0%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41594  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41594  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.6 s)
+Detect ms  prep->result avg 47.4 max 53.9 (n=15)  infer+post avg 46.6 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1401.8 s
+
+CPU busy  all 18.5%  0 17.7%  1 19.2%  2 19.2%  3 16.8%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 16.9%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41624  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41624  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.6 s)
+Detect ms  prep->result avg 48.6 max 54.2 (n=15)  infer+post avg 47.7 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1402.8 s
+
+CPU busy  all 18.8%  0 18.2%  1 16.5%  2 24.1%  3 17.3%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 16.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41654  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41654  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.6 s)
+Detect ms  prep->result avg 48.4 max 55.2 (n=15)  infer+post avg 47.4 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1403.8 s
+
+CPU busy  all 18.0%  0 15.6%  1 15.3%  2 21.0%  3 19.4%
+Recorder   pid 1751  cpu 7.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 13.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.8 fps  seq 41684  driver loss 0
+rkisp_selfpath  source 29.8 fps  seq 41684  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.7 s)
+Detect ms  prep->result avg 47.6 max 54.3 (n=15)  infer+post avg 46.6 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1404.9 s
+
+CPU busy  all 21.5%  0 20.8%  1 19.2%  2 22.3%  3 23.0%
+Recorder   pid 1751  cpu 5.9%  rss 99.7 MiB
+Detector   pid 1796  cpu 15.8%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 30.7 fps  seq 41715  driver loss 0
+rkisp_selfpath  source 30.7 fps  seq 41715  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 0.7 s)
+Detect ms  prep->result avg 48.0 max 53.1 (n=15)  infer+post avg 47.1 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1405.9 s
+
+CPU busy  all 17.9%  0 17.7%  1 16.2%  2 18.8%  3 18.2%
+Recorder   pid 1751  cpu 8.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 15.9%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.8 fps  seq 41745  driver loss 0
+rkisp_selfpath  source 29.8 fps  seq 41745  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.7 s)
+Detect ms  prep->result avg 47.9 max 53.6 (n=16)  infer+post avg 47.0 (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1406.9 s
+
+CPU busy  all 18.6%  0 16.0%  1 19.8%  2 19.8%  3 18.4%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 14.9%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 50.0 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41775  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41775  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.7 s)
+Detect ms  prep->result avg 47.6 max 51.4 (n=15)  infer+post avg 46.7 (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 1407.9 s
+
+CPU busy  all 19.0%  0 19.2%  1 18.6%  2 19.2%  3 19.8%
+Recorder   pid 1751  cpu 6.0%  rss 99.7 MiB
+Detector   pid 1796  cpu 14.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 29.9 fps  seq 41805  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 41805  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.7 s)
+Detect ms  prep->result avg 48.0 max 54.1 (n=15)  infer+post avg 47.1 (n=15)
+Result age n/a (frame trace off)
+
+real 15.94
+user 0.05
+sys 0.31
+ 24:      20943          0          0          0     GICv3 122 Level     rga

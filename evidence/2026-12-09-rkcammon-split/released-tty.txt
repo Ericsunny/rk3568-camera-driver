@@ -1,0 +1,55 @@
+[H[Jrkcammon | entrance30.service | 4.19.232 #68 | mono 2263.9 s
+
+CPU busy  all n/a  0 n/a  1 n/a  2 n/a  3 n/a
+Recorder   pid 1751  cpu n/a  rss 100.0 MiB
+Detector   pid 1796  cpu n/a  rss 23.0 MiB
+NPU        NPU load: 57%  600 MHz
+RGA        n/a (no load counter; waiting for paired RGA jobs)
+Thermal    soc-thermal 50.6 C  gpu-thermal 48.9 C
+
+rkisp_mainpath  source n/a  seq 67485  driver loss 0
+rkisp_selfpath  source n/a  seq 67485  driver loss 0
+H.264 ring input  n/a
+Detection  n/a (waiting for recent recorder stats)
+Detect ms  n/a (waiting for complete calls)
+RKNN ms    run n/a  get n/a  post wall n/a  other n/a  (waiting for complete calls)
+NPU wait   n/a ms  (run n/a + get n/a, n=0)
+CPU post   n/a ms on-CPU est.  (n=0)
+Result age n/a (frame trace off)
+[H[Jrkcammon | entrance30.service | 4.19.232 #68 | mono 2265.4 s
+
+CPU busy  all 22.0%  0 18.2%  1 25.2%  2 21.6%  3 23.8%
+Recorder   pid 1751  cpu 5.7%  rss 100.3 MiB
+Detector   pid 1796  cpu 14.5%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 50.0 C  gpu-thermal 48.9 C
+
+rkisp_mainpath  source 30.3 fps  seq 67533  driver loss 0
+rkisp_selfpath  source 30.3 fps  seq 67533  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.3 s)
+Detect ms  prep->result avg 47.8 max 54.7 (n=15)  infer+post avg 46.9 (n=15)
+RKNN ms    run 40.15  get 4.79  post wall 1.06  other 0.90  (n=15)
+NPU wait   37.45 ms  (run 36.24 + get 1.21, n=15)
+CPU post   1.05 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+[H[Jrkcammon | entrance30.service | 4.19.232 #68 | mono 2266.5 s
+
+CPU busy  all 16.9%  0 14.6%  1 19.4%  2 15.8%  3 18.4%
+Recorder   pid 1751  cpu 6.9%  rss 100.3 MiB
+Detector   pid 1796  cpu 15.7%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.69% driver busy est.  jobs 16
+Thermal    soc-thermal 50.0 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source 30.3 fps  seq 67564  driver loss 0
+rkisp_selfpath  source 30.3 fps  seq 67564  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.3 s)
+Detect ms  prep->result avg 48.6 max 55.4 (n=15)  infer+post avg 47.6 (n=15)
+RKNN ms    run 40.22  get 5.18  post wall 1.20  other 1.02  (n=15)
+NPU wait   37.30 ms  (run 36.11 + get 1.19, n=15)
+CPU post   1.19 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+Connection to [board] closed.

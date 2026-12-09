@@ -1,0 +1,9 @@
+/home/rk3568/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-rockchip-linux-gnu-g++ -O2 -std=c++17 -Wall -Wextra -Werror -o rkcammon tools/rkcammon.cpp
+Makefile:39: RGA 头未找到: apps 将编译失败(可 make tools 先行)
+Makefile:42: RKNN 头未找到(/root/npu/3rdparty/rknpu2/include): 可 make RKNN_INC=... 指定
+30fc2e568c16bc21987590b3837d1466f1bf90bd9a3f02bdde090797708fd088  rkcammon
+03c81cf79c22c042830515600a6627693dc7f3741b346171ea1012d11d6ee885  tools/rkcammon.cpp
+87ed2d54ae04fd00b9f01a36d42d7417d9a12aa8158d1560a6f9c7b82a5bd800  tools/rkcammon_journal.h
+b63d9a4d7877a89fdbdf48a2e204dde976f35b67ce6ed6725aa51cd109017c44  tools/rkcammon_phases.h
+938fe156778c335d31ced1164d5622d003650a77b6b1e043382e35783ca86efb  tools/rkcammon_timing.h
+rkcammon: ELF 64-bit LSB executable, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 4.19.0, not stripped

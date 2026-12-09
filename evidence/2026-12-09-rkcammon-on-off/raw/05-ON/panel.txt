@@ -1,0 +1,627 @@
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3060.9 s
+
+CPU busy  all n/a  0 n/a  1 n/a  2 n/a  3 n/a
+Recorder   pid 1751  cpu n/a  rss 97.1 MiB
+Detector   pid 1796  cpu n/a  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        n/a (no load counter; waiting for paired RGA jobs)
+Thermal    soc-thermal 49.4 C  gpu-thermal 48.3 C
+
+rkisp_mainpath  source n/a  seq 91398  driver loss 0
+rkisp_selfpath  source n/a  seq 91398  driver loss 0
+H.264 ring input  n/a
+Detection  n/a (waiting for recent recorder stats)
+Detect ms  n/a (waiting for complete calls)
+RKNN ms    run n/a  get n/a  post wall n/a  other n/a  (waiting for complete calls)
+NPU wait   n/a ms  (run n/a + get n/a, n=0)
+CPU post   n/a ms on-CPU est.  (n=0)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3062.4 s
+
+CPU busy  all 18.5%  0 15.7%  1 19.1%  2 15.1%  3 24.1%
+Recorder   pid 1751  cpu 5.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 15.2%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.6 fps  seq 91443  driver loss 0
+rkisp_selfpath  source 29.6 fps  seq 91443  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.3 s)
+Detect ms  prep->result avg 48.7 max 55.2 (n=15)  infer+post avg 47.7 (n=15)
+RKNN ms    run 40.56  get 5.09  post wall 1.13  other 0.98  (n=15)
+NPU wait   37.26 ms  (run 36.09 + get 1.17, n=15)
+CPU post   1.11 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3063.5 s
+
+CPU busy  all 15.7%  0 16.0%  1 17.5%  2 18.0%  3 11.3%
+Recorder   pid 1751  cpu 7.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.6%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.69% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.3 fps  seq 91474  driver loss 0
+rkisp_selfpath  source 30.3 fps  seq 91474  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.3 s)
+Detect ms  prep->result avg 48.5 max 54.5 (n=15)  infer+post avg 47.6 (n=15)
+RKNN ms    run 40.72  get 4.84  post wall 1.10  other 0.92  (n=15)
+NPU wait   37.29 ms  (run 36.08 + get 1.21, n=15)
+CPU post   1.10 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3064.5 s
+
+CPU busy  all 14.4%  0 12.8%  1 15.3%  2 13.4%  3 15.3%
+Recorder   pid 1751  cpu 5.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 14.7%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.64% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.3 fps  seq 91505  driver loss 0
+rkisp_selfpath  source 30.3 fps  seq 91505  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 5.3 s)
+Detect ms  prep->result avg 48.0 max 52.4 (n=15)  infer+post avg 47.1 (n=15)
+RKNN ms    run 40.51  get 4.58  post wall 1.04  other 0.97  (n=15)
+NPU wait   37.30 ms  (run 36.12 + get 1.19, n=15)
+CPU post   1.04 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3065.5 s
+
+CPU busy  all 15.5%  0 16.0%  1 17.2%  2 13.4%  3 16.2%
+Recorder   pid 1751  cpu 5.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.6%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.4 fps  seq 91535  driver loss 0
+rkisp_selfpath  source 29.4 fps  seq 91535  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.3 s)
+Detect ms  prep->result avg 48.7 max 54.9 (n=16)  infer+post avg 47.8 (n=16)
+RKNN ms    run 40.63  get 4.95  post wall 1.21  other 1.00  (n=16)
+NPU wait   37.35 ms  (run 36.16 + get 1.19, n=16)
+CPU post   1.20 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3066.5 s
+
+CPU busy  all 15.1%  0 17.9%  1 14.0%  2 12.4%  3 15.3%
+Recorder   pid 1751  cpu 7.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 15.6%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.68% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.3 fps  seq 91566  driver loss 0
+rkisp_selfpath  source 30.3 fps  seq 91566  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.4 s)
+Detect ms  prep->result avg 48.3 max 54.4 (n=15)  infer+post avg 47.3 (n=15)
+RKNN ms    run 40.25  get 4.87  post wall 1.15  other 1.01  (n=15)
+NPU wait   37.30 ms  (run 36.12 + get 1.18, n=15)
+CPU post   1.15 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3067.5 s
+
+CPU busy  all 16.2%  0 14.0%  1 16.2%  2 14.9%  3 19.8%
+Recorder   pid 1751  cpu 6.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 15.7%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.4 fps  seq 91597  driver loss 0
+rkisp_selfpath  source 30.4 fps  seq 91597  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.4 s)
+Detect ms  prep->result avg 47.9 max 52.2 (n=15)  infer+post avg 47.0 (n=15)
+RKNN ms    run 40.45  get 4.54  post wall 1.09  other 0.91  (n=15)
+NPU wait   37.20 ms  (run 36.07 + get 1.13, n=15)
+CPU post   1.09 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3068.6 s
+
+CPU busy  all 16.7%  0 15.8%  1 18.8%  2 17.6%  3 15.3%
+Recorder   pid 1751  cpu 6.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 18.5%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.64% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.2 fps  seq 91627  driver loss 0
+rkisp_selfpath  source 29.2 fps  seq 91627  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.4 s)
+Detect ms  prep->result avg 49.5 max 56.5 (n=16)  infer+post avg 48.6 (n=16)
+RKNN ms    run 40.95  get 5.46  post wall 1.26  other 0.98  (n=16)
+NPU wait   37.31 ms  (run 36.11 + get 1.20, n=16)
+CPU post   1.26 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3069.6 s
+
+CPU busy  all 16.4%  0 16.0%  1 18.0%  2 18.1%  3 13.1%
+Recorder   pid 1751  cpu 6.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.4%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.68% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.9 fps  seq 91659  driver loss 0
+rkisp_selfpath  source 30.9 fps  seq 91659  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 0.5 s)
+Detect ms  prep->result avg 48.6 max 55.5 (n=15)  infer+post avg 47.7 (n=15)
+RKNN ms    run 40.55  get 5.03  post wall 1.14  other 1.00  (n=15)
+NPU wait   37.23 ms  (run 36.04 + get 1.19, n=15)
+CPU post   1.13 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3070.6 s
+
+CPU busy  all 17.1%  0 8.8%  1 22.5%  2 19.4%  3 16.3%
+Recorder   pid 1751  cpu 6.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 17.6%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.64% driver busy est.  jobs 15
+Thermal    soc-thermal 48.9 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.4 fps  seq 91689  driver loss 0
+rkisp_selfpath  source 29.4 fps  seq 91689  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.5 s)
+Detect ms  prep->result avg 49.2 max 57.4 (n=16)  infer+post avg 48.3 (n=16)
+RKNN ms    run 40.83  get 5.29  post wall 1.24  other 0.95  (n=16)
+NPU wait   37.28 ms  (run 36.10 + get 1.18, n=16)
+CPU post   1.24 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3071.6 s
+
+CPU busy  all 14.5%  0 12.0%  1 15.2%  2 19.2%  3 13.1%
+Recorder   pid 1751  cpu 5.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 15.7%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.68% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.4 fps  seq 91720  driver loss 0
+rkisp_selfpath  source 30.4 fps  seq 91720  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.5 s)
+Detect ms  prep->result avg 48.3 max 54.7 (n=15)  infer+post avg 47.4 (n=15)
+RKNN ms    run 40.02  get 5.16  post wall 1.17  other 1.05  (n=15)
+NPU wait   37.25 ms  (run 36.08 + get 1.17, n=15)
+CPU post   1.17 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3072.7 s
+
+CPU busy  all 15.9%  0 13.8%  1 15.0%  2 20.0%  3 14.3%
+Recorder   pid 1751  cpu 6.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.7%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 48.9 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.4 fps  seq 91750  driver loss 0
+rkisp_selfpath  source 29.4 fps  seq 91750  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.5 s)
+Detect ms  prep->result avg 48.8 max 57.1 (n=15)  infer+post avg 47.9 (n=15)
+RKNN ms    run 40.94  get 5.03  post wall 1.02  other 0.89  (n=15)
+NPU wait   37.17 ms  (run 36.02 + get 1.15, n=15)
+CPU post   1.02 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3073.7 s
+
+CPU busy  all 15.5%  0 13.8%  1 15.6%  2 16.3%  3 15.2%
+Recorder   pid 1751  cpu 6.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.6%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.64% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.4 fps  seq 91781  driver loss 0
+rkisp_selfpath  source 30.4 fps  seq 91781  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.5 s)
+Detect ms  prep->result avg 48.0 max 54.6 (n=15)  infer+post avg 47.2 (n=15)
+RKNN ms    run 40.15  get 4.92  post wall 1.12  other 0.98  (n=15)
+NPU wait   37.28 ms  (run 36.06 + get 1.22, n=15)
+CPU post   1.12 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3074.7 s
+
+CPU busy  all 17.2%  0 14.0%  1 18.8%  2 17.0%  3 20.0%
+Recorder   pid 1751  cpu 6.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 17.5%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.68% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.2 fps  seq 91812  driver loss 0
+rkisp_selfpath  source 30.2 fps  seq 91812  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 0.6 s)
+Detect ms  prep->result avg 49.4 max 54.8 (n=16)  infer+post avg 48.5 (n=16)
+RKNN ms    run 41.07  get 5.03  post wall 1.30  other 1.08  (n=16)
+NPU wait   37.37 ms  (run 36.19 + get 1.18, n=16)
+CPU post   1.30 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3075.7 s
+
+CPU busy  all 15.5%  0 16.8%  1 17.0%  2 12.0%  3 16.2%
+Recorder   pid 1751  cpu 6.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 14.5%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.63% driver busy est.  jobs 15
+Thermal    soc-thermal 48.9 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.0 fps  seq 91843  driver loss 0
+rkisp_selfpath  source 30.0 fps  seq 91843  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.6 s)
+Detect ms  prep->result avg 48.1 max 55.6 (n=15)  infer+post avg 47.3 (n=15)
+RKNN ms    run 40.01  get 4.95  post wall 1.23  other 1.08  (n=15)
+NPU wait   37.25 ms  (run 36.10 + get 1.15, n=15)
+CPU post   1.19 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3076.8 s
+
+CPU busy  all 17.3%  0 14.0%  1 18.0%  2 17.2%  3 19.6%
+Recorder   pid 1751  cpu 7.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 17.6%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.68% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.3 fps  seq 91874  driver loss 0
+rkisp_selfpath  source 30.3 fps  seq 91874  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.6 s)
+Detect ms  prep->result avg 49.4 max 55.5 (n=16)  infer+post avg 48.4 (n=16)
+RKNN ms    run 40.50  get 5.37  post wall 1.34  other 1.19  (n=16)
+NPU wait   37.37 ms  (run 36.19 + get 1.17, n=16)
+CPU post   1.32 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3077.8 s
+
+CPU busy  all 14.9%  0 13.8%  1 14.3%  2 14.3%  3 16.5%
+Recorder   pid 1751  cpu 6.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.6%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.64% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.4 fps  seq 91904  driver loss 0
+rkisp_selfpath  source 29.4 fps  seq 91904  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.6 s)
+Detect ms  prep->result avg 48.7 max 57.0 (n=15)  infer+post avg 47.8 (n=15)
+RKNN ms    run 40.58  get 5.27  post wall 1.02  other 0.92  (n=15)
+NPU wait   37.27 ms  (run 36.09 + get 1.19, n=15)
+CPU post   1.02 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3078.8 s
+
+CPU busy  all 15.5%  0 17.0%  1 15.5%  2 14.4%  3 15.2%
+Recorder   pid 1751  cpu 7.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.7%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.4 fps  seq 91935  driver loss 0
+rkisp_selfpath  source 30.4 fps  seq 91935  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.7 s)
+Detect ms  prep->result avg 48.6 max 57.3 (n=15)  infer+post avg 47.7 (n=15)
+RKNN ms    run 40.70  get 4.95  post wall 1.14  other 0.96  (n=15)
+NPU wait   37.22 ms  (run 36.03 + get 1.19, n=15)
+CPU post   1.13 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3079.8 s
+
+CPU busy  all 16.6%  0 19.8%  1 18.2%  2 13.3%  3 15.2%
+Recorder   pid 1751  cpu 5.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 17.6%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.64% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.4 fps  seq 91965  driver loss 0
+rkisp_selfpath  source 29.4 fps  seq 91965  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 0.7 s)
+Detect ms  prep->result avg 49.2 max 61.9 (n=16)  infer+post avg 48.3 (n=16)
+RKNN ms    run 40.77  get 5.25  post wall 1.26  other 1.03  (n=16)
+NPU wait   37.31 ms  (run 36.15 + get 1.16, n=16)
+CPU post   1.26 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3080.9 s
+
+CPU busy  all 16.7%  0 14.0%  1 19.8%  2 17.5%  3 15.0%
+Recorder   pid 1751  cpu 6.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.5%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.69% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.1 fps  seq 91996  driver loss 0
+rkisp_selfpath  source 30.1 fps  seq 91996  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.7 s)
+Detect ms  prep->result avg 49.0 max 61.5 (n=15)  infer+post avg 48.1 (n=15)
+RKNN ms    run 40.59  get 5.27  post wall 1.22  other 0.98  (n=15)
+NPU wait   37.32 ms  (run 36.12 + get 1.19, n=15)
+CPU post   1.20 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3081.9 s
+
+CPU busy  all 13.7%  0 12.1%  1 13.1%  2 13.3%  3 16.3%
+Recorder   pid 1751  cpu 6.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 15.6%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.64% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.2 fps  seq 92027  driver loss 0
+rkisp_selfpath  source 30.2 fps  seq 92027  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.7 s)
+Detect ms  prep->result avg 47.5 max 54.7 (n=16)  infer+post avg 46.6 (n=16)
+RKNN ms    run 39.92  get 4.61  post wall 1.11  other 0.93  (n=16)
+NPU wait   37.25 ms  (run 36.07 + get 1.18, n=16)
+CPU post   1.11 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3082.9 s
+
+CPU busy  all 16.5%  0 14.1%  1 15.2%  2 17.0%  3 18.6%
+Recorder   pid 1751  cpu 7.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.6%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.68% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.3 fps  seq 92058  driver loss 0
+rkisp_selfpath  source 30.3 fps  seq 92058  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.8 s)
+Detect ms  prep->result avg 48.7 max 54.3 (n=15)  infer+post avg 47.8 (n=15)
+RKNN ms    run 40.21  get 5.29  post wall 1.28  other 1.06  (n=15)
+NPU wait   37.29 ms  (run 36.14 + get 1.15, n=15)
+CPU post   1.28 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3083.9 s
+
+CPU busy  all 14.2%  0 13.0%  1 14.6%  2 13.0%  3 17.2%
+Recorder   pid 1751  cpu 5.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 15.7%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.64% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.4 fps  seq 92088  driver loss 0
+rkisp_selfpath  source 29.4 fps  seq 92088  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.8 s)
+Detect ms  prep->result avg 48.3 max 53.9 (n=15)  infer+post avg 47.5 (n=15)
+RKNN ms    run 40.30  get 5.01  post wall 1.13  other 1.02  (n=15)
+NPU wait   37.20 ms  (run 36.05 + get 1.16, n=15)
+CPU post   1.12 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3085.0 s
+
+CPU busy  all 18.4%  0 13.8%  1 21.0%  2 19.2%  3 21.0%
+Recorder   pid 1751  cpu 7.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 17.5%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.64% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.1 fps  seq 92119  driver loss 0
+rkisp_selfpath  source 30.1 fps  seq 92119  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 0.8 s)
+Detect ms  prep->result avg 48.8 max 54.8 (n=16)  infer+post avg 47.9 (n=16)
+RKNN ms    run 40.53  get 5.22  post wall 1.20  other 0.95  (n=16)
+NPU wait   37.48 ms  (run 36.27 + get 1.21, n=16)
+CPU post   1.19 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3086.0 s
+
+CPU busy  all 16.7%  0 13.8%  1 17.0%  2 17.8%  3 15.3%
+Recorder   pid 1751  cpu 6.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.5%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.70% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.1 fps  seq 92150  driver loss 0
+rkisp_selfpath  source 30.1 fps  seq 92150  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.8 s)
+Detect ms  prep->result avg 48.8 max 54.7 (n=15)  infer+post avg 47.8 (n=15)
+RKNN ms    run 40.60  get 4.96  post wall 1.18  other 1.09  (n=15)
+NPU wait   37.35 ms  (run 36.18 + get 1.17, n=15)
+CPU post   1.18 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3087.0 s
+
+CPU busy  all 15.8%  0 15.8%  1 15.3%  2 13.3%  3 18.6%
+Recorder   pid 1751  cpu 6.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.4%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 48.9 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.9 fps  seq 92181  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 92181  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.9 s)
+Detect ms  prep->result avg 48.6 max 54.2 (n=16)  infer+post avg 47.7 (n=16)
+RKNN ms    run 40.89  get 4.66  post wall 1.03  other 1.11  (n=16)
+NPU wait   37.28 ms  (run 36.12 + get 1.16, n=16)
+CPU post   1.03 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3088.1 s
+
+CPU busy  all 15.3%  0 12.8%  1 16.2%  2 19.0%  3 14.9%
+Recorder   pid 1751  cpu 6.8%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.4%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.69% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.9 fps  seq 92212  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 92212  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.9 s)
+Detect ms  prep->result avg 48.7 max 54.4 (n=15)  infer+post avg 47.7 (n=15)
+RKNN ms    run 40.48  get 5.02  post wall 1.25  other 0.99  (n=15)
+NPU wait   37.32 ms  (run 36.12 + get 1.20, n=15)
+CPU post   1.25 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3089.1 s
+
+CPU busy  all 15.0%  0 16.8%  1 15.3%  2 17.2%  3 11.3%
+Recorder   pid 1751  cpu 6.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.7%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.4 fps  seq 92243  driver loss 0
+rkisp_selfpath  source 30.4 fps  seq 92243  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.9 s)
+Detect ms  prep->result avg 48.1 max 54.9 (n=15)  infer+post avg 47.3 (n=15)
+RKNN ms    run 40.15  get 4.94  post wall 1.25  other 0.92  (n=15)
+NPU wait   37.24 ms  (run 36.05 + get 1.19, n=15)
+CPU post   1.24 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3090.1 s
+
+CPU busy  all 14.4%  0 10.6%  1 15.6%  2 16.7%  3 13.4%
+Recorder   pid 1751  cpu 5.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 15.7%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.4 fps  seq 92273  driver loss 0
+rkisp_selfpath  source 29.4 fps  seq 92273  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 0.9 s)
+Detect ms  prep->result avg 48.7 max 55.2 (n=16)  infer+post avg 47.8 (n=16)
+RKNN ms    run 40.32  get 5.01  post wall 1.17  other 1.25  (n=16)
+NPU wait   37.39 ms  (run 36.18 + get 1.21, n=16)
+CPU post   1.16 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3091.1 s
+
+CPU busy  all 15.0%  0 10.9%  1 14.6%  2 15.5%  3 16.7%
+Recorder   pid 1751  cpu 6.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.7%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.69% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.4 fps  seq 92304  driver loss 0
+rkisp_selfpath  source 30.4 fps  seq 92304  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 2.0 s)
+Detect ms  prep->result avg 48.4 max 54.2 (n=15)  infer+post avg 47.5 (n=15)
+RKNN ms    run 40.61  get 4.75  post wall 1.10  other 1.05  (n=15)
+NPU wait   37.33 ms  (run 36.14 + get 1.19, n=15)
+CPU post   1.10 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3092.1 s
+
+CPU busy  all 15.4%  0 15.1%  1 15.0%  2 12.4%  3 19.4%
+Recorder   pid 1751  cpu 6.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.6%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.65% driver busy est.  jobs 15
+Thermal    soc-thermal 48.9 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.4 fps  seq 92335  driver loss 0
+rkisp_selfpath  source 30.4 fps  seq 92335  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 3.0 s)
+Detect ms  prep->result avg 49.1 max 60.6 (n=15)  infer+post avg 48.2 (n=15)
+RKNN ms    run 40.95  get 5.26  post wall 1.14  other 0.90  (n=15)
+NPU wait   37.25 ms  (run 36.05 + get 1.19, n=15)
+CPU post   1.14 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3093.2 s
+
+CPU busy  all 14.5%  0 15.1%  1 10.3%  2 15.2%  3 16.7%
+Recorder   pid 1751  cpu 5.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.7%  rss 23.0 MiB
+NPU        NPU load: 55%  600 MHz
+RGA        0.66% driver busy est.  jobs 15
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 29.4 fps  seq 92365  driver loss 0
+rkisp_selfpath  source 29.4 fps  seq 92365  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 4.0 s)
+Detect ms  prep->result avg 47.9 max 54.4 (n=16)  infer+post avg 47.1 (n=16)
+RKNN ms    run 40.16  get 4.78  post wall 1.12  other 0.99  (n=16)
+NPU wait   37.27 ms  (run 36.11 + get 1.16, n=16)
+CPU post   1.11 ms on-CPU est.  (n=16)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 4.19.232 #68 | mono 3094.2 s
+
+CPU busy  all 16.4%  0 17.0%  1 16.7%  2 16.5%  3 17.0%
+Recorder   pid 1751  cpu 6.9%  rss 97.1 MiB
+Detector   pid 1796  cpu 16.6%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        0.69% driver busy est.  jobs 16
+Thermal    soc-thermal 49.4 C  gpu-thermal 47.8 C
+
+rkisp_mainpath  source 30.4 fps  seq 92396  driver loss 0
+rkisp_selfpath  source 30.4 fps  seq 92396  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 5.0 s)
+Detect ms  prep->result avg 49.1 max 54.3 (n=15)  infer+post avg 48.2 (n=15)
+RKNN ms    run 40.90  get 5.19  post wall 1.15  other 0.97  (n=15)
+NPU wait   37.29 ms  (run 36.13 + get 1.16, n=15)
+CPU post   1.15 ms on-CPU est.  (n=15)
+Result age n/a (frame trace off)
+

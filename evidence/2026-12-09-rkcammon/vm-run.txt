@@ -1,0 +1,32 @@
+rkcammon | entrance30.service | 5.4.0-216-generic #236-Ubuntu | mono 1231197.6 s
+
+CPU busy  all n/a  0 n/a  1 n/a  2 n/a  3 n/a  4 n/a  5 n/a
+Recorder   n/a
+Detector   n/a
+NPU        n/a
+RGA        n/a (no readable load counter)
+Thermal    n/a
+
+rkisp_mainpath  n/a
+rkisp_selfpath  n/a
+H.264 ring input  n/a
+Detection  n/a (waiting for recent recorder stats)
+Result age n/a (frame trace off)
+
+rkcammon | entrance30.service | 5.4.0-216-generic #236-Ubuntu | mono 1231198.6 s
+
+CPU busy  all 0.2%  0 0.0%  1 1.0%  2 0.0%  3 0.0%  4 0.0%  5 0.0%
+Recorder   n/a
+Detector   n/a
+NPU        n/a
+RGA        n/a (no readable load counter)
+Thermal    n/a
+
+rkisp_mainpath  n/a
+rkisp_selfpath  n/a
+H.264 ring input  n/a
+Detection  n/a (waiting for recent recorder stats)
+Result age n/a (frame trace off)
+
+Usage: rkcammon [--unit NAME.service] [--interval SEC] [--count N]
+Refresh every 1..60 seconds. Ctrl-C to stop. --count limits snapshots.

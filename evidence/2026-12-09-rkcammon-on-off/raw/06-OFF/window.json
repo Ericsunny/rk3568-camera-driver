@@ -1,0 +1,163 @@
+{
+  "mode": "OFF",
+  "round": 6,
+  "start": {
+    "ns": 3098572253878,
+    "read_us": 2030.292,
+    "ticks": 48840,
+    "start": 1445,
+    "threads": 1,
+    "sched": 488419184666
+  },
+  "end": {
+    "ns": 3128577857413,
+    "read_us": 2565.5,
+    "ticks": 49323,
+    "start": 1445,
+    "threads": 1,
+    "sched": 493233014900
+  },
+  "env": [
+    {
+      "ns": 3098567426648,
+      "cpu_khz": [
+        "1416000"
+      ],
+      "temp_mC": "48888",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          92528,
+          0
+        ],
+        "rkisp_selfpath": [
+          92528,
+          0
+        ]
+      },
+      "panel_instances": []
+    },
+    {
+      "ns": 3103578543651,
+      "cpu_khz": [
+        "1416000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          92678,
+          0
+        ],
+        "rkisp_selfpath": [
+          92678,
+          0
+        ]
+      },
+      "panel_instances": []
+    },
+    {
+      "ns": 3108579054446,
+      "cpu_khz": [
+        "1416000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          92828,
+          0
+        ],
+        "rkisp_selfpath": [
+          92828,
+          0
+        ]
+      },
+      "panel_instances": []
+    },
+    {
+      "ns": 3113578582073,
+      "cpu_khz": [
+        "1416000"
+      ],
+      "temp_mC": "48888",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          92978,
+          0
+        ],
+        "rkisp_selfpath": [
+          92978,
+          0
+        ]
+      },
+      "panel_instances": []
+    },
+    {
+      "ns": 3118578557659,
+      "cpu_khz": [
+        "1416000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          93128,
+          0
+        ],
+        "rkisp_selfpath": [
+          93128,
+          0
+        ]
+      },
+      "panel_instances": []
+    },
+    {
+      "ns": 3123578561953,
+      "cpu_khz": [
+        "1416000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          93278,
+          0
+        ],
+        "rkisp_selfpath": [
+          93278,
+          0
+        ]
+      },
+      "panel_instances": []
+    },
+    {
+      "ns": 3128584328914,
+      "cpu_khz": [
+        "408000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          93428,
+          0
+        ],
+        "rkisp_selfpath": [
+          93428,
+          0
+        ]
+      },
+      "panel_instances": []
+    }
+  ],
+  "rec_start": 1413
+}

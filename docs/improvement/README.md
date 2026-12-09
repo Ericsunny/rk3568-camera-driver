@@ -1,5 +1,9 @@
 # 性能改进与验证
 
+- [rkcammon 观测原理与数据入口](camera-perf-tool-design.md)
+- [正式服务监控开关对照](../../evidence/2026-12-09-rkcammon-on-off/README.md)
+- [零路和一路 RTSP/TCP 的逐帧延迟对照](../../evidence/2026-12-09-rkcammon-rtsp-load/README.md)
+
 入口留证交付版采用单 IMX415 的 ISP 主副路、连续扫描与联合监听。[当前组合与同板复现](../../evidence/2026-11-20-entrance-release/README.md)。以下双 RGB 槽数据保留为早期实现对照。
 
 - [结果与取舍](project-review.md)：版本、条件、收益及限制。

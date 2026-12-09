@@ -1,0 +1,61 @@
+# tracer: nop
+#
+# entries-in-buffer/entries-written: 48/48   #P:4
+#
+#                              _-----=> irqs-off
+#                             / _----=> need-resched
+#                            | / _---=> hardirq/softirq
+#                            || / _--=> preempt-depth
+#                            ||| /     delay
+#           TASK-PID   CPU#  ||||    TIMESTAMP  FUNCTION
+#              | |       |   ||||       |         |
+             exe-1796  [002] ....  2877.089553: complete: (evrec) gen=1 seq=85882 src=2877035439000 hit=0 ready=2877089477978 sent=64
+           evrec-1751  [003] ....  2877.089664: accept: (evrec) gen=1 seq=85882 src=2877035439000 hit=0 ready=2877089477978 applied=2877089650645
+             exe-1796  [000] ....  2877.154977: complete: (evrec) gen=1 seq=85884 src=2877102087000 hit=0 ready=2877154922485 sent=64
+           evrec-1751  [000] ....  2877.157167: accept: (evrec) gen=1 seq=85884 src=2877102087000 hit=0 ready=2877154922485 applied=2877157145568
+             exe-1796  [002] ....  2877.221057: complete: (evrec) gen=1 seq=85886 src=2877168779000 hit=0 ready=2877220997825 sent=64
+           evrec-1751  [000] ....  2877.221929: accept: (evrec) gen=1 seq=85886 src=2877168779000 hit=0 ready=2877220997825 applied=2877221913658
+             exe-1796  [002] ....  2877.289059: complete: (evrec) gen=1 seq=85888 src=2877235445000 hit=0 ready=2877288981331 sent=64
+           evrec-1751  [000] ....  2877.289105: accept: (evrec) gen=1 seq=85888 src=2877235445000 hit=0 ready=2877288981331 applied=2877289093915
+             exe-1796  [002] ....  2877.358418: complete: (evrec) gen=1 seq=85890 src=2877302139000 hit=0 ready=2877358346713 sent=64
+           evrec-1751  [000] ....  2877.358533: accept: (evrec) gen=1 seq=85890 src=2877302139000 hit=0 ready=2877358346713 applied=2877358520838
+             exe-1796  [002] ....  2877.422479: complete: (evrec) gen=1 seq=85892 src=2877368776000 hit=0 ready=2877422414303 sent=64
+           evrec-1751  [000] ....  2877.422936: accept: (evrec) gen=1 seq=85892 src=2877368776000 hit=0 ready=2877422414303 applied=2877422918595
+             exe-1796  [002] ....  2877.487788: complete: (evrec) gen=1 seq=85894 src=2877435450000 hit=0 ready=2877487728685 sent=64
+           evrec-1751  [000] ....  2877.488445: accept: (evrec) gen=1 seq=85894 src=2877435450000 hit=0 ready=2877487728685 applied=2877488428976
+             exe-1796  [003] ....  2877.557435: complete: (evrec) gen=1 seq=85896 src=2877502097000 hit=0 ready=2877557351275 sent=64
+           evrec-1751  [000] ....  2877.557556: accept: (evrec) gen=1 seq=85896 src=2877502097000 hit=0 ready=2877557351275 applied=2877557543483
+             exe-1796  [003] ....  2877.621545: complete: (evrec) gen=1 seq=85898 src=2877568779000 hit=0 ready=2877621486198 sent=64
+           evrec-1751  [000] ....  2877.624148: accept: (evrec) gen=1 seq=85898 src=2877568779000 hit=0 ready=2877621486198 applied=2877624130157
+             exe-1796  [003] ....  2877.687597: complete: (evrec) gen=1 seq=85900 src=2877635437000 hit=0 ready=2877687538788 sent=64
+           evrec-1751  [000] ....  2877.688348: accept: (evrec) gen=1 seq=85900 src=2877635437000 hit=0 ready=2877687538788 applied=2877688331538
+             exe-1796  [003] ....  2877.762150: complete: (evrec) gen=1 seq=85902 src=2877702097000 hit=0 ready=2877761998712 sent=64
+           evrec-1751  [001] ....  2877.762496: accept: (evrec) gen=1 seq=85902 src=2877702097000 hit=0 ready=2877761998712 applied=2877762461004
+             exe-1796  [003] ....  2877.821544: complete: (evrec) gen=1 seq=85904 src=2877768747000 hit=0 ready=2877821492677 sent=64
+           evrec-1751  [000] ....  2877.821556: accept: (evrec) gen=1 seq=85904 src=2877768747000 hit=0 ready=2877821492677 applied=2877821543427
+             exe-1796  [003] ....  2877.895637: complete: (evrec) gen=1 seq=85906 src=2877835428000 hit=0 ready=2877895552684 sent=64
+           evrec-1751  [000] ....  2877.895876: accept: (evrec) gen=1 seq=85906 src=2877835428000 hit=0 ready=2877895552684 applied=2877895851934
+             exe-1796  [003] ....  2877.956862: complete: (evrec) gen=1 seq=85908 src=2877902126000 hit=0 ready=2877956788398 sent=64
+           evrec-1751  [000] ....  2877.956957: accept: (evrec) gen=1 seq=85908 src=2877902126000 hit=0 ready=2877956788398 applied=2877956944440
+             exe-1796  [003] ....  2878.023492: complete: (evrec) gen=1 seq=85910 src=2877968789000 hit=0 ready=2878023418488 sent=64
+           evrec-1751  [000] ....  2878.023539: accept: (evrec) gen=1 seq=85910 src=2877968789000 hit=0 ready=2878023418488 applied=2878023526988
+             exe-1796  [003] ....  2878.087474: complete: (evrec) gen=1 seq=85912 src=2878035425000 hit=0 ready=2878087416287 sent=64
+           evrec-1751  [000] ....  2878.088467: accept: (evrec) gen=1 seq=85912 src=2878035425000 hit=0 ready=2878087416287 applied=2878088448787
+             exe-1796  [003] ....  2878.155713: complete: (evrec) gen=1 seq=85914 src=2878102094000 hit=0 ready=2878155655918 sent=64
+           evrec-1751  [000] ....  2878.155773: accept: (evrec) gen=1 seq=85914 src=2878102094000 hit=0 ready=2878155655918 applied=2878155757710
+             exe-1796  [000] ....  2878.221659: complete: (evrec) gen=1 seq=85916 src=2878168739000 hit=0 ready=2878221606133 sent=64
+           evrec-1751  [002] ....  2878.221737: accept: (evrec) gen=1 seq=85916 src=2878168739000 hit=0 ready=2878221606133 applied=2878221723675
+             exe-1796  [002] ....  2878.290107: complete: (evrec) gen=1 seq=85918 src=2878235435000 hit=0 ready=2878290033182 sent=64
+           evrec-1751  [000] ....  2878.290159: accept: (evrec) gen=1 seq=85918 src=2878235435000 hit=0 ready=2878290033182 applied=2878290147224
+             exe-1796  [002] ....  2878.353913: complete: (evrec) gen=1 seq=85920 src=2878302089000 hit=0 ready=2878353856855 sent=64
+           evrec-1751  [000] ....  2878.354788: accept: (evrec) gen=1 seq=85920 src=2878302089000 hit=0 ready=2878353856855 applied=2878354771522
+             exe-1796  [002] ....  2878.427436: complete: (evrec) gen=1 seq=85922 src=2878368781000 hit=0 ready=2878427356404 sent=64
+           evrec-1751  [001] ....  2878.427559: accept: (evrec) gen=1 seq=85922 src=2878368781000 hit=0 ready=2878427356404 applied=2878427545404
+             exe-1796  [002] ....  2878.487493: complete: (evrec) gen=1 seq=85924 src=2878435417000 hit=0 ready=2878487435368 sent=64
+           evrec-1751  [003] ....  2878.488336: accept: (evrec) gen=1 seq=85924 src=2878435417000 hit=0 ready=2878487435368 applied=2878488318244
+             exe-1796  [002] ....  2878.562047: complete: (evrec) gen=1 seq=85926 src=2878502085000 hit=0 ready=2878561916543 sent=64
+           evrec-1751  [000] ....  2878.562156: accept: (evrec) gen=1 seq=85926 src=2878502085000 hit=0 ready=2878561916543 applied=2878562134126
+             exe-1796  [003] ....  2878.622355: complete: (evrec) gen=1 seq=85928 src=2878568789000 hit=0 ready=2878622273799 sent=64
+           evrec-1751  [000] ....  2878.622408: accept: (evrec) gen=1 seq=85928 src=2878568789000 hit=0 ready=2878622273799 applied=2878622394840
+
+pilot OK 24

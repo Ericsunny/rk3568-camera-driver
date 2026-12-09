@@ -1,0 +1,16 @@
+             exe-1796  [003] ....  1264.009535: rga2_dma_flush_range <-rga2_set_mmu_info$
+             exe-1796  [003] ....  1264.009563: rga2_dma_flush_range <-rga2_try_set_reg$
+  xc:isp_rx_poll-1778  [000] d.h.  1264.009998: rga2_irq <-__handle_irq_event_percpu$
+             exe-1796  [003] ....  1264.075816: rga2_dma_flush_range <-rga2_set_mmu_info$
+             exe-1796  [003] ....  1264.075844: rga2_dma_flush_range <-rga2_try_set_reg$
+          <idle>-0     [000] d.h.  1264.076280: rga2_irq <-__handle_irq_event_percpu$
+             exe-1796  [003] ....  1264.143103: rga2_dma_flush_range <-rga2_set_mmu_info$
+             exe-1796  [003] ....  1264.143127: rga2_dma_flush_range <-rga2_try_set_reg$
+  xc:isp_rx_poll-1778  [000] d.h.  1264.143559: rga2_irq <-__handle_irq_event_percpu$
+             exe-1796  [003] ....  1264.209134: rga2_dma_flush_range <-rga2_set_mmu_info$
+             exe-1796  [003] ....  1264.209152: rga2_dma_flush_range <-rga2_try_set_reg$
+          <idle>-0     [000] d.h.  1264.209586: rga2_irq <-__handle_irq_event_percpu$
+             exe-1796  [003] ....  1264.276171: rga2_dma_flush_range <-rga2_set_mmu_info$
+             exe-1796  [003] ....  1264.276193: rga2_dma_flush_range <-rga2_try_set_reg$
+          <idle>-0     [000] dnH.  1264.276627: rga2_irq <-__handle_irq_event_percpu$
+             exe-1796  [003] ....  1264.342005: rga2_dma_flush_range <-rga2_set_mmu_info$

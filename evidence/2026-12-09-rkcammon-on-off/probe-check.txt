@@ -1,0 +1,10 @@
+kernel independent definition checks (never enabled)
+ [Errno 22] Invalid argument
+ok=%x0:u64 [Errno 22] Invalid argument
+gen=+0(%x23):u32 [Errno 22] Invalid argument
+seq=+4(%x23):u32 [Errno 22] Invalid argument
+src=+8(%x23):u64 [Errno 22] Invalid argument
+hit=+16(%x23):s32 [Errno 22] Invalid argument
+ready=+56(%x23):u64 [Errno 22] Invalid argument
+sent=%x0:s64 [Errno 22] Invalid argument
+gen=+0(%x23):u32 seq=+4(%x23):u32 src=+8(%x23):u64 hit=+16(%x23):s32 ready=+56(%x23):u64 sent=%x0:s64 [Errno 22] Invalid argument

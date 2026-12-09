@@ -1,0 +1,3 @@
+PASS: RKNN run/get waits, wake-to-run exclusion, post preemption, partial hooks, failed and lost calls
+PASS: RGA caller pairing, cross-window clipping, missing IRQ partner, detection timing, lost events
+PASS: journal PID and window, counter reset, result age, partial row, PID reuse

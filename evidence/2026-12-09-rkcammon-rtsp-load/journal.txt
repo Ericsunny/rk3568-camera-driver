@@ -1,0 +1,542 @@
+[ 4409.189223] yckt launch[1751]: rtsp-ring: in=131846 evict=131816 depth=30 bytes=0.48/8MB tags=[131816,131846)
+[ 4409.192328] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4409.192328] yckt launch[1751]: >>> 检测统计 4395s: 命中 0/75 帧 (0%), 峰值 0.724, 输入均值 107.9, streak=0, 最近命中 350.6s 前
+[ 4410.191827] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4411.191971] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4412.190396] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4413.190950] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4414.190763] yckt launch[1751]: rtsp-ring: in=131996 evict=131966 depth=30 bytes=0.48/8MB tags=[131966,131996)
+[ 4414.191506] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4414.193208] yckt launch[1751]: >>> 检测统计 4400s: 命中 0/75 帧 (0%), 峰值 0.763, 输入均值 107.9, streak=0, 最近命中 355.6s 前
+[ 4415.188880] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4416.189004] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4417.189327] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4418.189792] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4419.189090] yckt launch[1751]: rtsp-ring: in=132146 evict=132116 depth=30 bytes=0.48/8MB tags=[132116,132146)
+[ 4419.189820] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4419.191395] yckt launch[1751]: >>> 检测统计 4405s: 命中 0/75 帧 (0%), 峰值 0.744, 输入均值 107.8, streak=0, 最近命中 360.6s 前
+[ 4420.188975] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4421.189054] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4422.192153] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4423.189197] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4424.188624] yckt launch[1751]: rtsp-ring: in=132296 evict=132266 depth=30 bytes=0.48/8MB tags=[132266,132296)
+[ 4424.190580] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4424.190580] yckt launch[1751]: >>> 检测统计 4410s: 命中 0/75 帧 (0%), 峰值 0.705, 输入均值 107.7, streak=0, 最近命中 365.6s 前
+[ 4425.188944] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4426.188742] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4427.190477] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4428.188226] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4429.188919] yckt launch[1751]: >>> 检测统计 4415s: 命中 0/75 帧 (0%), 峰值 0.790, 输入均值 107.6, streak=0, 最近命中 370.6s 前
+[ 4429.188919] yckt launch[1751]: rtsp-ring: in=132446 evict=132416 depth=30 bytes=0.48/8MB tags=[132416,132446)
+[ 4429.190986] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4430.189938] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4431.188935] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4432.191853] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4433.193603] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4434.188618] yckt launch[1751]: rtsp-ring: in=132596 evict=132566 depth=30 bytes=0.48/8MB tags=[132566,132596)
+[ 4434.189276] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4434.190352] yckt launch[1751]: >>> 检测统计 4420s: 命中 0/75 帧 (0%), 峰值 0.701, 输入均值 107.5, streak=0, 最近命中 375.6s 前
+[ 4435.188862] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4436.188885] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4437.188890] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4438.187956] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4439.188275] yckt launch[1751]: >>> 检测统计 4425s: 命中 0/75 帧 (0%), 峰值 0.709, 输入均值 107.3, streak=0, 最近命中 380.6s 前
+[ 4439.188275] yckt launch[1751]: rtsp-ring: in=132746 evict=132716 depth=30 bytes=0.48/8MB tags=[132716,132746)
+[ 4439.190274] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4440.188352] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4440.726166] yckt launch[1751]: rtsp: SO_SNDBUF=425984 (请求 524288, wmem_max 封顶)
+[ 4440.726166] yckt launch[1751]: rtsp: 客户端接入(槽 0)
+[ 4440.732399] yckt launch[1751]: rtsp c0: 客户端开始播放(从 tag 132780 起)
+[ 4441.189220] yckt launch[1751]: rtsp c0: sent=355/462532B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4441.189220] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=355 epoch=0 rej453=0 fds=19
+[ 4442.191753] yckt launch[1751]: rtsp c0: sent=746/975050B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4442.191753] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=746 epoch=0 rej453=0 fds=19
+[ 4443.188814] yckt launch[1751]: rtsp c0: sent=1131/1478728B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4443.188814] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=1131 epoch=0 rej453=0 fds=19
+[ 4444.190241] yckt launch[1751]: rtsp-ring: in=132896 evict=132866 depth=30 bytes=0.48/8MB tags=[132866,132896)
+[ 4444.193414] yckt launch[1751]: rtsp c0: sent=1507/1975668B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4444.193414] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=1507 epoch=0 rej453=0 fds=19
+[ 4444.193414] yckt launch[1751]: >>> 检测统计 4430s: 命中 0/75 帧 (0%), 峰值 0.732, 输入均值 107.2, streak=0, 最近命中 385.6s 前
+[ 4445.191020] yckt launch[1751]: rtsp c0: sent=1893/2479629B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4445.191020] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=1893 epoch=0 rej453=0 fds=19
+[ 4446.190937] yckt launch[1751]: rtsp c0: sent=2279/2983705B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4446.190937] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=2279 epoch=0 rej453=0 fds=19
+[ 4447.188435] yckt launch[1751]: rtsp c0: sent=2665/3486981B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4447.188435] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=2665 epoch=0 rej453=0 fds=19
+[ 4448.188456] yckt launch[1751]: rtsp c0: sent=3052/3991329B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4448.188456] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=3052 epoch=0 rej453=0 fds=19
+[ 4449.190835] yckt launch[1751]: >>> 检测统计 4435s: 命中 0/75 帧 (0%), 峰值 0.717, 输入均值 107.1, streak=0, 最近命中 390.6s 前
+[ 4449.190835] yckt launch[1751]: rtsp-ring: in=133046 evict=133016 depth=30 bytes=0.48/8MB tags=[133016,133046)
+[ 4449.192830] yckt launch[1751]: rtsp c0: sent=3437/4493186B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4449.192830] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=3437 epoch=0 rej453=0 fds=19
+[ 4450.188611] yckt launch[1751]: rtsp c0: sent=3823/4996995B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4450.188611] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=3823 epoch=0 rej453=0 fds=19
+[ 4451.188289] yckt launch[1751]: rtsp c0: sent=4210/5503965B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4451.188289] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=4210 epoch=0 rej453=0 fds=19
+[ 4452.189384] yckt launch[1751]: rtsp c0: sent=4602/6016997B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4452.189384] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=4602 epoch=0 rej453=0 fds=19
+[ 4453.187716] yckt launch[1751]: rtsp c0: sent=4980/6511027B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4453.187716] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=4980 epoch=0 rej453=0 fds=19
+[ 4454.188341] yckt launch[1751]: >>> 检测统计 4440s: 命中 0/75 帧 (0%), 峰值 0.690, 输入均值 106.9, streak=0, 最近命中 395.6s 前
+[ 4454.188341] yckt launch[1751]: rtsp-ring: in=133196 evict=133166 depth=30 bytes=0.48/8MB tags=[133166,133196)
+[ 4454.190397] yckt launch[1751]: rtsp c0: sent=5373/7024584B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4454.190397] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=5373 epoch=0 rej453=0 fds=19
+[ 4455.187659] yckt launch[1751]: rtsp c0: sent=5750/7520911B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4455.187659] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=5750 epoch=0 rej453=0 fds=19
+[ 4456.189375] yckt launch[1751]: rtsp c0: sent=6134/8024492B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4456.189375] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=6134 epoch=0 rej453=0 fds=19
+[ 4457.188304] yckt launch[1751]: rtsp c0: sent=6523/8527066B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4457.188304] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=6523 epoch=0 rej453=0 fds=19
+[ 4458.188631] yckt launch[1751]: rtsp c0: sent=6911/9032006B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4458.188631] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=6911 epoch=0 rej453=0 fds=19
+[ 4459.188178] yckt launch[1751]: >>> 检测统计 4445s: 命中 0/75 帧 (0%), 峰值 0.709, 输入均值 106.9, streak=0, 最近命中 400.6s 前
+[ 4459.188178] yckt launch[1751]: rtsp-ring: in=133346 evict=133316 depth=30 bytes=0.48/8MB tags=[133316,133346)
+[ 4459.190361] yckt launch[1751]: rtsp c0: sent=7296/9538431B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4459.190361] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=7296 epoch=0 rej453=0 fds=19
+[ 4460.189188] yckt launch[1751]: rtsp c0: sent=7681/10041767B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4460.189188] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=7681 epoch=0 rej453=0 fds=19
+[ 4461.188497] yckt launch[1751]: rtsp c0: sent=8067/10547193B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4461.188497] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=8067 epoch=0 rej453=0 fds=19
+[ 4462.191079] yckt launch[1751]: rtsp c0: sent=8449/11051557B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4462.191079] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=8449 epoch=0 rej453=0 fds=19
+[ 4463.188458] yckt launch[1751]: rtsp c0: sent=8836/11554407B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4463.188458] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=8836 epoch=0 rej453=0 fds=19
+[ 4464.188680] yckt launch[1751]: rtsp-ring: in=133496 evict=133466 depth=30 bytes=0.48/8MB tags=[133466,133496)
+[ 4464.192359] yckt launch[1751]: rtsp c0: sent=9231/12068138B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4464.192359] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=9231 epoch=0 rej453=0 fds=19
+[ 4464.192359] yckt launch[1751]: >>> 检测统计 4450s: 命中 0/75 帧 (0%), 峰值 0.693, 输入均值 106.7, streak=0, 最近命中 405.6s 前
+[ 4465.189799] yckt launch[1751]: rtsp c0: sent=9615/12571501B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4465.189799] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=9615 epoch=0 rej453=0 fds=19
+[ 4466.190950] yckt launch[1751]: rtsp c0: sent=9994/13068724B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4466.190950] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=9994 epoch=0 rej453=0 fds=19
+[ 4467.188903] yckt launch[1751]: rtsp c0: sent=10382/13574660B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4467.188903] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=10382 epoch=0 rej453=0 fds=19
+[ 4468.189742] yckt launch[1751]: rtsp c0: sent=10772/14080719B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4468.189742] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=10772 epoch=0 rej453=0 fds=19
+[ 4469.187762] yckt launch[1751]: >>> 检测统计 4455s: 命中 0/75 帧 (0%), 峰值 0.705, 输入均值 106.6, streak=0, 最近命中 410.6s 前
+[ 4469.187762] yckt launch[1751]: rtsp-ring: in=133646 evict=133616 depth=30 bytes=0.48/8MB tags=[133616,133646)
+[ 4469.188641] yckt launch[1751]: rtsp c0: sent=11157/14583038B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4469.188641] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=11157 epoch=0 rej453=0 fds=19
+[ 4470.188246] yckt launch[1751]: rtsp c0: sent=11549/15097306B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4470.188246] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=11549 epoch=0 rej453=0 fds=19
+[ 4471.188585] yckt launch[1751]: rtsp c0: sent=11926/15590113B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4471.188585] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=11926 epoch=0 rej453=0 fds=19
+[ 4472.189104] yckt launch[1751]: rtsp c0: sent=12313/16096148B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4472.189104] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=12313 epoch=0 rej453=0 fds=19
+[ 4473.186794] yckt launch[1751]: rtsp c0: sent=12696/16599876B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4473.186794] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=12696 epoch=0 rej453=0 fds=19
+[ 4474.191504] yckt launch[1751]: >>> 检测统计 4460s: 命中 0/75 帧 (0%), 峰值 0.744, 输入均值 106.4, streak=0, 最近命中 415.6s 前
+[ 4474.191504] yckt launch[1751]: rtsp-ring: in=133796 evict=133766 depth=30 bytes=0.48/8MB tags=[133766,133796)
+[ 4474.193873] yckt launch[1751]: rtsp c0: sent=13083/17105075B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4474.193873] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=13083 epoch=0 rej453=0 fds=19
+[ 4475.190972] yckt launch[1751]: rtsp c0: sent=13467/17608320B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4475.190972] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=13467 epoch=0 rej453=0 fds=19
+[ 4476.188154] yckt launch[1751]: rtsp c0: sent=13848/18110756B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4476.188154] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=13848 epoch=0 rej453=0 fds=19
+[ 4477.188525] yckt launch[1751]: rtsp c0: sent=14231/18615234B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4477.188525] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=14231 epoch=0 rej453=0 fds=19
+[ 4478.190775] yckt launch[1751]: rtsp c0: sent=14616/19119626B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4478.190775] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=14616 epoch=0 rej453=0 fds=19
+[ 4479.187328] yckt launch[1751]: rtsp-ring: in=133946 evict=133916 depth=30 bytes=0.48/8MB tags=[133916,133946)
+[ 4479.187977] yckt launch[1751]: rtsp c0: sent=15000/19622142B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4479.187977] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=15000 epoch=0 rej453=0 fds=19
+[ 4479.187977] yckt launch[1751]: >>> 检测统计 4465s: 命中 0/75 帧 (0%), 峰值 0.682, 输入均值 106.3, streak=0, 最近命中 420.6s 前
+[ 4480.189615] yckt launch[1751]: rtsp c0: sent=15393/20135357B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4480.189615] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=15393 epoch=0 rej453=0 fds=19
+[ 4481.188388] yckt launch[1751]: rtsp c0: sent=15778/20641191B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4481.188388] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=15778 epoch=0 rej453=0 fds=19
+[ 4482.187752] yckt launch[1751]: rtsp c0: sent=16160/21138355B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4482.187752] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=16160 epoch=0 rej453=0 fds=19
+[ 4483.187365] yckt launch[1751]: rtsp c0: sent=16544/21640346B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4483.187365] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=16544 epoch=0 rej453=0 fds=19
+[ 4484.187408] yckt launch[1751]: rtsp-ring: in=134096 evict=134066 depth=30 bytes=0.48/8MB tags=[134066,134096)
+[ 4484.188093] yckt launch[1751]: rtsp c0: sent=16931/22145876B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4484.188093] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=16931 epoch=0 rej453=0 fds=19
+[ 4484.193419] yckt launch[1751]: >>> 检测统计 4470s: 命中 0/75 帧 (0%), 峰值 0.736, 输入均值 106.2, streak=0, 最近命中 425.6s 前
+[ 4485.187938] yckt launch[1751]: rtsp c0: sent=17323/22658178B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4485.187938] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=17323 epoch=0 rej453=0 fds=19
+[ 4486.189349] yckt launch[1751]: rtsp c0: sent=17698/23152180B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4486.189349] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=17698 epoch=0 rej453=0 fds=19
+[ 4487.188107] yckt launch[1751]: rtsp c0: sent=18090/23665590B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4487.188107] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=18090 epoch=0 rej453=0 fds=19
+[ 4488.187988] yckt launch[1751]: rtsp c0: sent=18470/24161426B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4488.187988] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=18470 epoch=0 rej453=0 fds=19
+[ 4489.188014] yckt launch[1751]: rtsp-ring: in=134246 evict=134216 depth=30 bytes=0.48/8MB tags=[134216,134246)
+[ 4489.190552] yckt launch[1751]: rtsp c0: sent=18854/24665228B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4489.190552] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=18854 epoch=0 rej453=0 fds=19
+[ 4489.190552] yckt launch[1751]: >>> 检测统计 4475s: 命中 0/75 帧 (0%), 峰值 0.674, 输入均值 106.1, streak=0, 最近命中 430.6s 前
+[ 4490.187279] yckt launch[1751]: rtsp c0: sent=19244/25178179B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4490.187279] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=19244 epoch=0 rej453=0 fds=19
+[ 4491.187915] yckt launch[1751]: rtsp c0: sent=19628/25680727B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4491.187915] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=19628 epoch=0 rej453=0 fds=19
+[ 4492.187240] yckt launch[1751]: rtsp c0: sent=20005/26177120B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4492.187240] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=20005 epoch=0 rej453=0 fds=19
+[ 4493.189027] yckt launch[1751]: rtsp c0: sent=20391/26680392B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4493.189027] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=20391 epoch=0 rej453=0 fds=19
+[ 4494.187829] yckt launch[1751]: rtsp-ring: in=134396 evict=134366 depth=30 bytes=0.48/8MB tags=[134366,134396)
+[ 4494.188584] yckt launch[1751]: rtsp c0: sent=20776/27183775B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4494.188584] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=20776 epoch=0 rej453=0 fds=19
+[ 4494.189479] yckt launch[1751]: >>> 检测统计 4480s: 命中 0/75 帧 (0%), 峰值 0.674, 输入均值 105.9, streak=0, 最近命中 435.6s 前
+[ 4495.188507] yckt launch[1751]: rtsp c0: sent=21160/27687247B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4495.188507] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=21160 epoch=0 rej453=0 fds=19
+[ 4496.188232] yckt launch[1751]: rtsp c0: sent=21547/28191673B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4496.188232] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=21547 epoch=0 rej453=0 fds=19
+[ 4497.187377] yckt launch[1751]: rtsp c0: sent=21937/28697932B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4497.187377] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=21937 epoch=0 rej453=0 fds=19
+[ 4498.188410] yckt launch[1751]: rtsp c0: sent=22321/29200982B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4498.188410] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=22321 epoch=0 rej453=0 fds=19
+[ 4499.187165] yckt launch[1751]: >>> 检测统计 4485s: 命中 0/75 帧 (0%), 峰值 0.767, 输入均值 105.9, streak=0, 最近命中 440.6s 前
+[ 4499.187165] yckt launch[1751]: rtsp-ring: in=134546 evict=134516 depth=30 bytes=0.48/8MB tags=[134516,134546)
+[ 4499.188091] yckt launch[1751]: rtsp c0: sent=22705/29702832B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4499.188091] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=22705 epoch=0 rej453=0 fds=19
+[ 4500.188958] yckt launch[1751]: rtsp c0: sent=23091/30208228B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4500.188958] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=23091 epoch=0 rej453=0 fds=19
+[ 4501.186865] yckt launch[1751]: rtsp c0: sent=23479/30714058B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4501.186865] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=23479 epoch=0 rej453=0 fds=19
+[ 4502.187636] yckt launch[1751]: rtsp c0: sent=23865/31217512B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4502.187636] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=23865 epoch=0 rej453=0 fds=19
+[ 4503.189122] yckt launch[1751]: rtsp c0: sent=24256/31729643B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4503.189122] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=24256 epoch=0 rej453=0 fds=19
+[ 4504.187191] yckt launch[1751]: rtsp-ring: in=134696 evict=134666 depth=30 bytes=0.48/8MB tags=[134666,134696)
+[ 4504.187885] yckt launch[1751]: rtsp c0: sent=24633/32224059B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4504.187885] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=24633 epoch=0 rej453=0 fds=19
+[ 4504.190804] yckt launch[1751]: >>> 检测统计 4490s: 命中 0/75 帧 (0%), 峰值 0.709, 输入均值 105.8, streak=0, 最近命中 445.6s 前
+[ 4505.188224] yckt launch[1751]: rtsp c0: sent=25025/32735979B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4505.188224] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=25025 epoch=0 rej453=0 fds=19
+[ 4506.187055] yckt launch[1751]: rtsp c0: sent=25404/33232402B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4506.187055] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=25404 epoch=0 rej453=0 fds=19
+[ 4507.187683] yckt launch[1751]: rtsp c0: sent=25791/33735594B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4507.187683] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=25791 epoch=0 rej453=0 fds=19
+[ 4508.187572] yckt launch[1751]: rtsp c0: sent=26176/34238444B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4508.187572] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=26176 epoch=0 rej453=0 fds=19
+[ 4509.188918] yckt launch[1751]: >>> 检测统计 4495s: 命中 0/75 帧 (0%), 峰值 0.686, 输入均值 105.6, streak=0, 最近命中 450.6s 前
+[ 4509.188918] yckt launch[1751]: rtsp-ring: in=134846 evict=134816 depth=30 bytes=0.48/8MB tags=[134816,134846)
+[ 4509.190952] yckt launch[1751]: rtsp c0: sent=26558/34740689B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4509.190952] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=26558 epoch=0 rej453=0 fds=19
+[ 4510.188867] yckt launch[1751]: rtsp c0: sent=26944/35243855B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4510.188867] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=26944 epoch=0 rej453=0 fds=19
+[ 4510.361048] yckt launch[1751]: rtsp c0: 发送判死(why=error errno=32), 断开
+[ 4510.361048] yckt launch[1751]: rtsp c0: 连接关闭
+[ 4511.188244] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4512.188530] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4513.187214] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4514.189482] yckt launch[1751]: rtsp-ring: in=134996 evict=134966 depth=30 bytes=0.48/8MB tags=[134966,134996)
+[ 4514.197594] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4514.197594] yckt launch[1751]: >>> 检测统计 4500s: 命中 0/75 帧 (0%), 峰值 0.759, 输入均值 105.5, streak=0, 最近命中 455.6s 前
+[ 4515.187303] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4516.187845] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4517.187181] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4518.187129] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4519.186879] yckt launch[1751]: rtsp-ring: in=135146 evict=135116 depth=30 bytes=0.48/8MB tags=[135116,135146)
+[ 4519.186879] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4519.190635] yckt launch[1751]: >>> 检测统计 4505s: 命中 0/75 帧 (0%), 峰值 0.686, 输入均值 105.4, streak=0, 最近命中 460.6s 前
+[ 4520.188630] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4521.186998] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4522.186854] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4523.187637] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4524.186586] yckt launch[1751]: rtsp-ring: in=135296 evict=135266 depth=30 bytes=0.48/8MB tags=[135266,135296)
+[ 4524.187206] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4524.187206] yckt launch[1751]: >>> 检测统计 4510s: 命中 0/75 帧 (0%), 峰值 0.705, 输入均值 105.3, streak=0, 最近命中 465.6s 前
+[ 4525.186910] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4526.186088] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4527.186885] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4528.187356] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4529.188189] yckt launch[1751]: rtsp-ring: in=135446 evict=135416 depth=30 bytes=0.48/8MB tags=[135416,135446)
+[ 4529.191413] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4529.191413] yckt launch[1751]: >>> 检测统计 4515s: 命中 0/75 帧 (0%), 峰值 0.752, 输入均值 105.2, streak=0, 最近命中 470.6s 前
+[ 4530.188543] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4531.186574] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4532.189251] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4533.188691] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4534.186377] yckt launch[1751]: rtsp-ring: in=135596 evict=135566 depth=30 bytes=0.48/8MB tags=[135566,135596)
+[ 4534.188276] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4534.191855] yckt launch[1751]: >>> 检测统计 4520s: 命中 0/75 帧 (0%), 峰值 0.709, 输入均值 105.1, streak=0, 最近命中 475.6s 前
+[ 4535.186832] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4536.186746] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4537.186400] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4538.186330] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4539.186425] yckt launch[1751]: >>> 检测统计 4525s: 命中 0/75 帧 (0%), 峰值 0.713, 输入均值 105.0, streak=0, 最近命中 480.6s 前
+[ 4539.186425] yckt launch[1751]: rtsp-ring: in=135746 evict=135716 depth=30 bytes=0.48/8MB tags=[135716,135746)
+[ 4539.188367] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4540.188080] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4541.186585] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4542.188138] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4543.186623] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4544.186736] yckt launch[1751]: rtsp-ring: in=135896 evict=135866 depth=30 bytes=0.48/8MB tags=[135866,135896)
+[ 4544.189502] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4544.189502] yckt launch[1751]: >>> 检测统计 4530s: 命中 0/75 帧 (0%), 峰值 0.701, 输入均值 105.0, streak=0, 最近命中 485.6s 前
+[ 4545.186126] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4545.372941] yckt launch[1751]: rtsp: SO_SNDBUF=425984 (请求 524288, wmem_max 封顶)
+[ 4545.372941] yckt launch[1751]: rtsp: 客户端接入(槽 0)
+[ 4545.378958] yckt launch[1751]: rtsp c0: 客户端开始播放(从 tag 135930 起)
+[ 4546.189104] yckt launch[1751]: rtsp c0: sent=350/460581B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4546.189104] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=350 epoch=0 rej453=0 fds=19
+[ 4547.186160] yckt launch[1751]: rtsp c0: sent=731/963742B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4547.186160] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=731 epoch=0 rej453=0 fds=19
+[ 4548.187087] yckt launch[1751]: rtsp c0: sent=1117/1468533B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4548.187087] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=1117 epoch=0 rej453=0 fds=19
+[ 4549.186095] yckt launch[1751]: rtsp-ring: in=136046 evict=136016 depth=30 bytes=0.48/8MB tags=[136016,136046)
+[ 4549.187000] yckt launch[1751]: rtsp c0: sent=1506/1972299B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4549.187000] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=1506 epoch=0 rej453=0 fds=19
+[ 4549.189956] yckt launch[1751]: >>> 检测统计 4535s: 命中 0/75 帧 (0%), 峰值 0.709, 输入均值 104.9, streak=0, 最近命中 490.6s 前
+[ 4550.188057] yckt launch[1751]: rtsp c0: sent=1895/2476503B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4550.188057] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=1895 epoch=0 rej453=0 fds=19
+[ 4551.186256] yckt launch[1751]: rtsp c0: sent=2280/2981408B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4551.186256] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=2280 epoch=0 rej453=0 fds=19
+[ 4552.187196] yckt launch[1751]: rtsp c0: sent=2675/3494839B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4552.187196] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=2675 epoch=0 rej453=0 fds=19
+[ 4553.186827] yckt launch[1751]: rtsp c0: sent=3053/3990980B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4553.186827] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=3053 epoch=0 rej453=0 fds=19
+[ 4554.186146] yckt launch[1751]: rtsp-ring: in=136196 evict=136166 depth=30 bytes=0.48/8MB tags=[136166,136196)
+[ 4554.186845] yckt launch[1751]: rtsp c0: sent=3444/4503320B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4554.186845] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=3444 epoch=0 rej453=0 fds=19
+[ 4554.186845] yckt launch[1751]: >>> 检测统计 4540s: 命中 0/75 帧 (0%), 峰值 0.736, 输入均值 104.9, streak=0, 最近命中 495.6s 前
+[ 4555.186782] yckt launch[1751]: rtsp c0: sent=3826/5006913B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4555.186782] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=3826 epoch=0 rej453=0 fds=19
+[ 4556.187740] yckt launch[1751]: rtsp c0: sent=4205/5501983B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4556.187740] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=4205 epoch=0 rej453=0 fds=19
+[ 4557.186485] yckt launch[1751]: rtsp c0: sent=4598/6013075B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4557.186485] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=4598 epoch=0 rej453=0 fds=19
+[ 4558.189133] yckt launch[1751]: rtsp c0: sent=4976/6507186B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4558.189133] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=4976 epoch=0 rej453=0 fds=19
+[ 4559.187308] yckt launch[1751]: >>> 检测统计 4545s: 命中 0/75 帧 (0%), 峰值 0.713, 输入均值 104.8, streak=0, 最近命中 500.6s 前
+[ 4559.187308] yckt launch[1751]: rtsp-ring: in=136346 evict=136316 depth=30 bytes=0.48/8MB tags=[136316,136346)
+[ 4559.188924] yckt launch[1751]: rtsp c0: sent=5361/7010965B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4559.188924] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=5361 epoch=0 rej453=0 fds=19
+[ 4560.186255] yckt launch[1751]: rtsp c0: sent=5751/7518918B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4560.186255] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=5751 epoch=0 rej453=0 fds=19
+[ 4561.186866] yckt launch[1751]: rtsp c0: sent=6137/8021698B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4561.186866] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=6137 epoch=0 rej453=0 fds=19
+[ 4562.186004] yckt launch[1751]: rtsp c0: sent=6514/8524768B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4562.186004] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=6514 epoch=0 rej453=0 fds=19
+[ 4563.187763] yckt launch[1751]: rtsp c0: sent=6905/9036662B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4563.187763] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=6905 epoch=0 rej453=0 fds=19
+[ 4564.187456] yckt launch[1751]: >>> 检测统计 4550s: 命中 0/75 帧 (0%), 峰值 0.697, 输入均值 104.7, streak=0, 最近命中 505.6s 前
+[ 4564.187456] yckt launch[1751]: rtsp-ring: in=136496 evict=136466 depth=30 bytes=0.48/8MB tags=[136466,136496)
+[ 4564.189637] yckt launch[1751]: rtsp c0: sent=7284/9531303B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4564.189637] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=7284 epoch=0 rej453=0 fds=19
+[ 4565.187695] yckt launch[1751]: rtsp c0: sent=7676/10037177B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4565.187695] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=7676 epoch=0 rej453=0 fds=19
+[ 4566.186296] yckt launch[1751]: rtsp c0: sent=8068/10546210B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4566.186296] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=8068 epoch=0 rej453=0 fds=19
+[ 4567.185989] yckt launch[1751]: rtsp c0: sent=8453/11052993B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4567.185989] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=8453 epoch=0 rej453=0 fds=19
+[ 4568.188786] yckt launch[1751]: rtsp c0: sent=8831/11548063B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4568.188786] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=8831 epoch=0 rej453=0 fds=19
+[ 4569.190196] yckt launch[1751]: >>> 检测统计 4555s: 命中 0/75 帧 (0%), 峰值 0.721, 输入均值 104.8, streak=0, 最近命中 510.6s 前
+[ 4569.190196] yckt launch[1751]: rtsp-ring: in=136646 evict=136616 depth=30 bytes=0.48/8MB tags=[136616,136646)
+[ 4569.192313] yckt launch[1751]: rtsp c0: sent=9218/12058583B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4569.192313] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=9218 epoch=0 rej453=0 fds=19
+[ 4570.186257] yckt launch[1751]: rtsp c0: sent=9592/12554493B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4570.186257] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=9592 epoch=0 rej453=0 fds=19
+[ 4571.189118] yckt launch[1751]: rtsp c0: sent=9975/13058591B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4571.189118] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=9975 epoch=0 rej453=0 fds=19
+[ 4572.186341] yckt launch[1751]: rtsp c0: sent=10367/13569333B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4572.186341] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=10367 epoch=0 rej453=0 fds=19
+[ 4573.188961] yckt launch[1751]: rtsp c0: sent=10745/14063548B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4573.188961] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=10745 epoch=0 rej453=0 fds=19
+[ 4574.186196] yckt launch[1751]: rtsp-ring: in=136796 evict=136766 depth=30 bytes=0.48/8MB tags=[136766,136796)
+[ 4574.186867] yckt launch[1751]: rtsp c0: sent=11125/14567556B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4574.186867] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=11125 epoch=0 rej453=0 fds=19
+[ 4574.187807] yckt launch[1751]: >>> 检测统计 4560s: 命中 0/75 帧 (0%), 峰值 0.701, 输入均值 104.8, streak=0, 最近命中 515.6s 前
+[ 4575.185718] yckt launch[1751]: rtsp c0: sent=11510/15073202B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4575.185718] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=11510 epoch=0 rej453=0 fds=19
+[ 4576.188526] yckt launch[1751]: rtsp c0: sent=11891/15574086B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4576.188526] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=11891 epoch=0 rej453=0 fds=19
+[ 4577.185829] yckt launch[1751]: rtsp c0: sent=12274/16077406B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4577.185829] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=12274 epoch=0 rej453=0 fds=19
+[ 4578.185895] yckt launch[1751]: rtsp c0: sent=12661/16582644B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4578.185895] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=12661 epoch=0 rej453=0 fds=19
+[ 4579.186301] yckt launch[1751]: rtsp-ring: in=136946 evict=136916 depth=30 bytes=0.48/8MB tags=[136916,136946)
+[ 4579.190163] yckt launch[1751]: rtsp c0: sent=13044/17085299B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4579.190163] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=13044 epoch=0 rej453=0 fds=19
+[ 4579.190163] yckt launch[1751]: >>> 检测统计 4565s: 命中 0/75 帧 (0%), 峰值 0.682, 输入均值 104.7, streak=0, 最近命中 520.6s 前
+[ 4580.185720] yckt launch[1751]: rtsp c0: sent=13427/17586858B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4580.185720] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=13427 epoch=0 rej453=0 fds=19
+[ 4580.551331] yckt launch[1751]: rtsp c0: 发送判死(why=error errno=32), 断开
+[ 4580.551331] yckt launch[1751]: rtsp c0: 连接关闭
+[ 4581.185706] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4582.185448] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4583.187667] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4584.185366] yckt launch[1751]: rtsp-ring: in=137096 evict=137066 depth=30 bytes=0.48/8MB tags=[137066,137096)
+[ 4584.186035] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4584.186035] yckt launch[1751]: >>> 检测统计 4570s: 命中 0/75 帧 (0%), 峰值 0.728, 输入均值 104.7, streak=0, 最近命中 525.6s 前
+[ 4585.185622] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4586.185021] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4587.185326] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4588.185937] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4589.185217] yckt launch[1751]: rtsp-ring: in=137246 evict=137216 depth=30 bytes=0.48/8MB tags=[137216,137246)
+[ 4589.185899] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4589.186358] yckt launch[1751]: >>> 检测统计 4575s: 命中 0/75 帧 (0%), 峰值 0.721, 输入均值 104.7, streak=0, 最近命中 530.6s 前
+[ 4590.185623] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4591.186848] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4592.185284] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4593.188251] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4594.185305] yckt launch[1751]: rtsp-ring: in=137396 evict=137366 depth=30 bytes=0.48/8MB tags=[137366,137396)
+[ 4594.185989] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4594.185989] yckt launch[1751]: >>> 检测统计 4580s: 命中 0/75 帧 (0%), 峰值 0.709, 输入均值 104.6, streak=0, 最近命中 535.6s 前
+[ 4595.184342] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4596.184606] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4597.184630] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4598.185507] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4599.189337] yckt launch[1751]: rtsp-ring: in=137546 evict=137516 depth=30 bytes=0.48/8MB tags=[137516,137546)
+[ 4599.191384] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4599.193156] yckt launch[1751]: >>> 检测统计 4585s: 命中 0/75 帧 (0%), 峰值 0.705, 输入均值 104.6, streak=0, 最近命中 540.6s 前
+[ 4600.185323] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4601.185840] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4602.185023] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4603.186799] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4604.185787] yckt launch[1751]: >>> 检测统计 4590s: 命中 0/75 帧 (0%), 峰值 0.736, 输入均值 104.4, streak=0, 最近命中 545.6s 前
+[ 4604.185787] yckt launch[1751]: rtsp-ring: in=137696 evict=137666 depth=30 bytes=0.48/8MB tags=[137666,137696)
+[ 4604.186776] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4605.185047] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4606.186054] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4607.184132] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4608.188364] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4609.185302] yckt launch[1751]: rtsp-ring: in=137846 evict=137816 depth=30 bytes=0.48/8MB tags=[137816,137846)
+[ 4609.186554] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4609.193193] yckt launch[1751]: >>> 检测统计 4595s: 命中 0/75 帧 (0%), 峰值 0.744, 输入均值 104.4, streak=0, 最近命中 550.6s 前
+[ 4610.185016] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4611.187347] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4612.184876] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4613.184749] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4614.184695] yckt launch[1751]: rtsp-ring: in=137996 evict=137966 depth=30 bytes=0.48/8MB tags=[137966,137996)
+[ 4614.185315] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4614.185315] yckt launch[1751]: >>> 检测统计 4600s: 命中 0/75 帧 (0%), 峰值 0.717, 输入均值 104.3, streak=0, 最近命中 555.6s 前
+[ 4615.184919] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4616.186980] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4617.185038] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4618.184625] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4619.184820] yckt launch[1751]: >>> 检测统计 4605s: 命中 0/75 帧 (0%), 峰值 0.717, 输入均值 104.2, streak=0, 最近命中 560.6s 前
+[ 4619.184820] yckt launch[1751]: rtsp-ring: in=138146 evict=138116 depth=30 bytes=0.48/8MB tags=[138116,138146)
+[ 4619.186978] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4620.185086] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4621.186298] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4622.184867] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4623.184464] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4624.184155] yckt launch[1751]: rtsp-ring: in=138296 evict=138266 depth=30 bytes=0.48/8MB tags=[138266,138296)
+[ 4624.184970] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4624.187460] yckt launch[1751]: >>> 检测统计 4610s: 命中 0/75 帧 (0%), 峰值 0.701, 输入均值 104.2, streak=0, 最近命中 565.6s 前
+[ 4625.184125] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4626.184671] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4627.188010] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4628.184632] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4629.184626] yckt launch[1751]: >>> 检测统计 4615s: 命中 0/75 帧 (0%), 峰值 0.705, 输入均值 104.1, streak=0, 最近命中 570.6s 前
+[ 4629.184626] yckt launch[1751]: rtsp-ring: in=138446 evict=138416 depth=30 bytes=0.48/8MB tags=[138416,138446)
+[ 4629.186740] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4630.183135] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4631.184981] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4632.184498] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4633.186784] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4634.187760] yckt launch[1751]: rtsp-ring: in=138596 evict=138566 depth=30 bytes=0.48/8MB tags=[138566,138596)
+[ 4634.191542] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4634.192261] yckt launch[1751]: >>> 检测统计 4620s: 命中 0/75 帧 (0%), 峰值 0.709, 输入均值 103.9, streak=0, 最近命中 575.6s 前
+[ 4635.184406] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4636.184916] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4637.183795] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4638.184412] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4639.183642] yckt launch[1751]: rtsp-ring: in=138746 evict=138716 depth=30 bytes=0.48/8MB tags=[138716,138746)
+[ 4639.184293] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4639.184798] yckt launch[1751]: >>> 检测统计 4625s: 命中 0/75 帧 (0%), 峰值 0.721, 输入均值 103.9, streak=0, 最近命中 580.6s 前
+[ 4640.184090] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4641.186619] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4642.184114] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4643.185455] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4644.184107] yckt launch[1751]: rtsp-ring: in=138896 evict=138866 depth=30 bytes=0.48/8MB tags=[138866,138896)
+[ 4644.184795] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4644.187478] yckt launch[1751]: >>> 检测统计 4630s: 命中 0/75 帧 (0%), 峰值 0.728, 输入均值 103.8, streak=0, 最近命中 585.6s 前
+[ 4645.184514] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4646.185191] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4647.184217] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4648.185733] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4649.183920] yckt launch[1751]: >>> 检测统计 4635s: 命中 0/75 帧 (0%), 峰值 0.713, 输入均值 103.6, streak=0, 最近命中 590.6s 前
+[ 4649.183920] yckt launch[1751]: rtsp-ring: in=139046 evict=139016 depth=30 bytes=0.48/8MB tags=[139016,139046)
+[ 4649.184788] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4650.184001] yckt launch[1751]: rtsp: conn=0 play=0/2 sent=0 epoch=0 rej453=0 fds=18
+[ 4650.334548] yckt launch[1751]: rtsp: SO_SNDBUF=425984 (请求 524288, wmem_max 封顶)
+[ 4650.335362] yckt launch[1751]: rtsp: 客户端接入(槽 0)
+[ 4650.343859] yckt launch[1751]: rtsp c0: 客户端开始播放(从 tag 139065 起)
+[ 4651.183937] yckt launch[1751]: rtsp c0: sent=546/713782B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4651.183937] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=546 epoch=0 rej453=0 fds=19
+[ 4652.184196] yckt launch[1751]: rtsp c0: sent=930/1216895B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4652.184196] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=930 epoch=0 rej453=0 fds=19
+[ 4653.184220] yckt launch[1751]: rtsp c0: sent=1318/1722284B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4653.184220] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=1318 epoch=0 rej453=0 fds=19
+[ 4654.185505] yckt launch[1751]: rtsp-ring: in=139196 evict=139166 depth=30 bytes=0.48/8MB tags=[139166,139196)
+[ 4654.189515] yckt launch[1751]: rtsp c0: sent=1711/2235488B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4654.189515] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=1711 epoch=0 rej453=0 fds=19
+[ 4654.190334] yckt launch[1751]: >>> 检测统计 4640s: 命中 0/75 帧 (0%), 峰值 0.779, 输入均值 103.6, streak=0, 最近命中 595.6s 前
+[ 4655.184026] yckt launch[1751]: rtsp c0: sent=2092/2730320B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4655.184026] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=2092 epoch=0 rej453=0 fds=19
+[ 4656.184208] yckt launch[1751]: rtsp c0: sent=2481/3232734B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4656.184208] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=2481 epoch=0 rej453=0 fds=19
+[ 4657.187561] yckt launch[1751]: rtsp c0: sent=2869/3736344B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4657.187561] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=2869 epoch=0 rej453=0 fds=19
+[ 4658.183835] yckt launch[1751]: rtsp c0: sent=3254/4239795B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4658.183835] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=3254 epoch=0 rej453=0 fds=19
+[ 4659.183907] yckt launch[1751]: rtsp-ring: in=139346 evict=139316 depth=30 bytes=0.48/8MB tags=[139316,139346)
+[ 4659.185779] yckt launch[1751]: rtsp c0: sent=3646/4751578B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4659.185779] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=3646 epoch=0 rej453=0 fds=19
+[ 4659.185779] yckt launch[1751]: >>> 检测统计 4645s: 命中 0/75 帧 (0%), 峰值 0.721, 输入均值 103.5, streak=0, 最近命中 600.6s 前
+[ 4660.183356] yckt launch[1751]: rtsp c0: sent=4024/5246722B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4660.183356] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=4024 epoch=0 rej453=0 fds=19
+[ 4661.183944] yckt launch[1751]: rtsp c0: sent=4412/5749622B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4661.183944] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=4412 epoch=0 rej453=0 fds=19
+[ 4662.185355] yckt launch[1751]: rtsp c0: sent=4800/6255285B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4662.185355] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=4800 epoch=0 rej453=0 fds=19
+[ 4663.183876] yckt launch[1751]: rtsp c0: sent=5186/6760427B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4663.183876] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=5186 epoch=0 rej453=0 fds=19
+[ 4664.185703] yckt launch[1751]: rtsp-ring: in=139496 evict=139466 depth=30 bytes=0.48/8MB tags=[139466,139496)
+[ 4664.189879] yckt launch[1751]: rtsp c0: sent=5585/7273653B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4664.189879] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=5585 epoch=0 rej453=0 fds=19
+[ 4664.191597] yckt launch[1751]: >>> 检测统计 4650s: 命中 0/75 帧 (0%), 峰值 0.709, 输入均值 103.4, streak=0, 最近命中 605.6s 前
+[ 4665.185442] yckt launch[1751]: rtsp c0: sent=5967/7770403B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4665.185442] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=5967 epoch=0 rej453=0 fds=19
+[ 4666.183781] yckt launch[1751]: rtsp c0: sent=6351/8273235B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4666.183781] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=6351 epoch=0 rej453=0 fds=19
+[ 4667.187460] yckt launch[1751]: rtsp c0: sent=6742/8783891B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4667.187460] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=6742 epoch=0 rej453=0 fds=19
+[ 4668.183958] yckt launch[1751]: rtsp c0: sent=7120/9279204B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4668.183958] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=7120 epoch=0 rej453=0 fds=19
+[ 4669.183708] yckt launch[1751]: >>> 检测统计 4655s: 命中 0/75 帧 (0%), 峰值 0.721, 输入均值 103.3, streak=0, 最近命中 610.6s 前
+[ 4669.183708] yckt launch[1751]: rtsp-ring: in=139646 evict=139616 depth=30 bytes=0.48/8MB tags=[139616,139646)
+[ 4669.185877] yckt launch[1751]: rtsp c0: sent=7506/9783580B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4669.185877] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=7506 epoch=0 rej453=0 fds=19
+[ 4670.184016] yckt launch[1751]: rtsp c0: sent=7900/10297595B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4670.184016] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=7900 epoch=0 rej453=0 fds=19
+[ 4671.185985] yckt launch[1751]: rtsp c0: sent=8278/10794541B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4671.185985] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=8278 epoch=0 rej453=0 fds=19
+[ 4672.183935] yckt launch[1751]: rtsp c0: sent=8664/11298919B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4672.183935] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=8664 epoch=0 rej453=0 fds=19
+[ 4673.183774] yckt launch[1751]: rtsp c0: sent=9048/11802121B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4673.183774] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=9048 epoch=0 rej453=0 fds=19
+[ 4674.183303] yckt launch[1751]: >>> 检测统计 4660s: 命中 0/75 帧 (0%), 峰值 0.709, 输入均值 103.2, streak=0, 最近命中 615.6s 前
+[ 4674.183303] yckt launch[1751]: rtsp-ring: in=139796 evict=139766 depth=30 bytes=0.48/8MB tags=[139766,139796)
+[ 4674.184216] yckt launch[1751]: rtsp c0: sent=9434/12305581B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4674.184216] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=9434 epoch=0 rej453=0 fds=19
+[ 4675.184184] yckt launch[1751]: rtsp c0: sent=9819/12806918B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4675.184184] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=9819 epoch=0 rej453=0 fds=19
+[ 4676.184254] yckt launch[1751]: rtsp c0: sent=10202/13311230B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4676.184254] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=10202 epoch=0 rej453=0 fds=19
+[ 4677.183754] yckt launch[1751]: rtsp c0: sent=10587/13815345B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4677.183754] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=10587 epoch=0 rej453=0 fds=19
+[ 4678.184908] yckt launch[1751]: rtsp c0: sent=10972/14319509B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4678.184908] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=10972 epoch=0 rej453=0 fds=19
+[ 4679.183232] yckt launch[1751]: rtsp-ring: in=139946 evict=139916 depth=30 bytes=0.48/8MB tags=[139916,139946)
+[ 4679.183918] yckt launch[1751]: rtsp c0: sent=11360/14824204B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4679.183918] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=11360 epoch=0 rej453=0 fds=19
+[ 4679.184722] yckt launch[1751]: >>> 检测统计 4665s: 命中 0/75 帧 (0%), 峰值 0.701, 输入均值 103.2, streak=0, 最近命中 620.6s 前
+[ 4680.183826] yckt launch[1751]: rtsp c0: sent=11747/15328724B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4680.183826] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=11747 epoch=0 rej453=0 fds=19
+[ 4681.186873] yckt launch[1751]: rtsp c0: sent=12139/15840863B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4681.186873] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=12139 epoch=0 rej453=0 fds=19
+[ 4682.183508] yckt launch[1751]: rtsp c0: sent=12518/16337335B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4682.183508] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=12518 epoch=0 rej453=0 fds=19
+[ 4683.184219] yckt launch[1751]: rtsp c0: sent=12899/16839870B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4683.184219] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=12899 epoch=0 rej453=0 fds=19
+[ 4684.184490] yckt launch[1751]: rtsp-ring: in=140096 evict=140066 depth=30 bytes=0.48/8MB tags=[140066,140096)
+[ 4684.186261] yckt launch[1751]: rtsp c0: sent=13293/17352752B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4684.186261] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=13293 epoch=0 rej453=0 fds=19
+[ 4684.186261] yckt launch[1751]: >>> 检测统计 4670s: 命中 0/75 帧 (0%), 峰值 0.724, 输入均值 103.1, streak=0, 最近命中 625.6s 前
+[ 4685.183771] yckt launch[1751]: rtsp c0: sent=13675/17848405B skip=0 evict=0 dead=0 lag=0ms idle=0.0s
+[ 4685.183771] yckt launch[1751]: rtsp: conn=1 play=1/2 sent=13675 epoch=0 rej453=0 fds=19

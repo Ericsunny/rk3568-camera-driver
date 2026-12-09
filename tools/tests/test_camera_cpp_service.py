@@ -191,6 +191,11 @@ while True: time.sleep(.05)
         assert args[args.index('--detect-selfpath') + 1] == '/dev/zero'
         assert {'--selfpath-contiguous', '--selfpath-poll', '--detect'} <= set(args)
         assert '--detect-pipeline' not in args
+        side_entrance = tmp / 'ov8858-entrance'
+        result = subprocess.run([str(tmp / 'camera_demo'), 'ov8858-isp', 'entrance', str(side_entrance)],
+                                env=env, capture_output=True, text=True)
+        assert result.returncode != 0 and 'entrance requires imx415-isp' in result.stderr
+        assert not side_entrance.exists()
         conflict = tmp / 'conflict'
         result = subprocess.run([str(tmp/'camera_demo'), 'imx415-isp', 'entrance', str(conflict)],
                                 env=dict(env, SELFPATH_POLL='0'), capture_output=True, text=True)

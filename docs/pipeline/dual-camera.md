@@ -1,4 +1,6 @@
-# 双摄采集实验
+# 双摄采集实验（历史记录）
+
+本文保留早期 IMX415 与 OV8858 双摄实验的拓扑、条件和结果。正式入口使用单 IMX415；双摄启动器、专属回归以及 #68 侧摄实验在[候选分支](https://github.com/Ericsunny/rk3568-camera-driver/tree/codex/candidate-ov8858-dual-camera)维护。[候选实现与证据目录](https://github.com/Ericsunny/rk3568-camera-driver/blob/6cd0ea0b85464c585b9477d73b6dab88a524b227/docs/pipeline/dual-camera.md)
 
 > **验收**:① 一张双路预览图 ② 带宽/负载数据表 ③ 两路不同格式的消费者设计
 > **历史结论的适用范围**:在本次短时对照中，两路单独和并发采集时工具显示的帧率相同；这不能证明系统不存在共享资源或相互影响。内存写入量按帧大小和帧率估算，并非 DDR 实测带宽。第 7 节双路 NPU 的逐次原始日志尚未在仓库中定位，数字仅保留为历史汇总。

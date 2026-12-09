@@ -1,0 +1,6 @@
+/home/rk3568/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-rockchip-linux-gnu-g++ -O2 -std=c++17 -Wall -Wextra -Werror -o rkcammon tools/rkcammon.cpp
+PASS: RTSP ring wrap, eviction, caught-up, socket inode queues, reused slot
+PASS: RKNN run/get waits, wake-to-run exclusion, post preemption, partial hooks, failed and lost calls
+PASS: RGA caller pairing, cross-window clipping, missing IRQ partner, detection timing, lost events
+PASS: journal PID and window, counter reset, result age, partial row, PID reuse
+dbc5e79ab4b65743f2e1d83848b0014696217bfe753e3d827cced59a2950b77a  rkcammon

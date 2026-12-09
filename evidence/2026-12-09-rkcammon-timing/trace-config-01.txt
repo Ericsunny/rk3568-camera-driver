@@ -1,0 +1,16 @@
+nop
+rga2_dma_flush_range
+1
+1
+RGA        n/a (no load counter; collecting)
+Detect ms  n/a (waiting for complete calls)
+RGA        n/a (no load counter; collecting)
+Detect ms  prep->result avg 48.3 max 53.4 (n=14)  infer+post avg 47.4 (n=14)
+RGA        n/a (no load counter; collecting)
+Detect ms  prep->result avg 48.0 max 60.6 (n=15)  infer+post avg 47.1 (n=15)
+RGA        n/a (no load counter; collecting)
+Detect ms  prep->result avg 47.5 max 50.2 (n=15)  infer+post avg 46.6 (n=15)
+RGA        n/a (no load counter; collecting)
+Detect ms  prep->result avg 48.0 max 56.7 (n=15)  infer+post avg 47.1 (n=15)
+RGA        n/a (no load counter; collecting)
+Detect ms  prep->result avg 47.6 max 54.9 (n=15)  infer+post avg 46.7 (n=15)

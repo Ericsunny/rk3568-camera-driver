@@ -1,0 +1,15 @@
+monitor signal=INT status=0 private_instances=0 probe_events=0
+bash：行 8: 92124 已杀死               "$d/rkcammon-v2" --count 30 > "$d/cleanup-$sig.txt"
+monitor signal=KILL status=137 private_instances=0 probe_events=0
+nop
+4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0
+MainPID=967
+NRestarts=0
+ActiveState=active
+967
+1751
+1796
+active
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0 ready
+default

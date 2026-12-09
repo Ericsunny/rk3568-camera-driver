@@ -1,0 +1,14 @@
+4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0
+MainPID=967
+NRestarts=0
+ActiveState=active
+967
+1751
+1796
+rkaiq_3A.service                                                                              loaded active running   enable Debian RKAIQ                                                                    
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0 ready
+default
+nop
+4d6f40d4dde858d27bc10ad7e50b927ff9bad0163672b58fb580bbc90c4b1fbc  /proc/1796/exe
+d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8  /proc/1796/root/usr/lib/librknnrt.so

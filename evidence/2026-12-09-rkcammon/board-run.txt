@@ -1,0 +1,1 @@
+bash: /usr/bin/time: 没有那个文件或目录

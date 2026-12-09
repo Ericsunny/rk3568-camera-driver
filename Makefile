@@ -6,7 +6,7 @@
 #
 # 常用:
 #   make              # 全部板端目标(apps 要求 RGA/RKNN 头与库齐全)
-#   make tools        # 只编纯 glibc 工具(任何 aarch64 板都能过)
+#   make tools        # 板端工具组，不依赖 RGA/RKNN 开发包；rkcammon 使用 C++17
 #   make apps         # evrec / camd(需 librockchip_mpp + RGA/RKNN;
 #                     #   cam_rtsp 已删除(docs/38 H6), 产品入口=evrec --rtsp)
 #   make spy          # ioctlspy(LD_PRELOAD 注入库,-shared)
@@ -42,9 +42,9 @@ ifndef HAVE_RKNN
 $(warning RKNN 头未找到($(RKNN_INC)): 可 make RKNN_INC=... 指定)
 endif
 
-# ---- 板端纯 glibc 工具 ----
+# ---- 板端独立工具 ----
 TOOLS := reg_switch fi_probe fi_test streamoff_test tryfmt_test \
-         focus_score st_burn
+         focus_score st_burn rkcammon
 
 APP_BIN := evrec camd camera_demo camera_service camera_delivery camera_retention resolve_camera run_dual_camera
 
@@ -70,6 +70,9 @@ fi_probe fi_test streamoff_test tryfmt_test focus_score st_burn: %: tools/%.c
 
 hdr_demo: tools/hdr_demo.c
 	$(CC) $(CFLAGS) -std=gnu99 -o $@ $< -lm
+
+rkcammon: tools/rkcammon.cpp tools/rkcammon_journal.h tools/rkcammon_timing.h tools/rkcammon_phases.h tools/rkcammon_rtsp.h
+	$(CXX) $(CXXFLAGS) -o $@ $<
 
 evrec: tools/evrec.c tools/evrec_writer.h tools/evrec_metrics.h tools/evrec_pipeline.h tools/evrec_detect_pipeline.h tools/evrec_selfpath.h tools/rtsp_hub.c tools/rtsp_hub.h
 	$(CC) $(CFLAGS) $(PTH) $(DEFS) $(INCS) -o $@ tools/evrec.c tools/rtsp_hub.c $(APP_LIBS)

@@ -1,0 +1,582 @@
+{
+  "groups": {
+    "OFF": {
+      "complete": 1800,
+      "accepted": 1800,
+      "worker_cpu_ms": 10.738888888888889,
+      "sched_cpu_ms": 10.724970342222223,
+      "ready_ms": {
+        "p50": 53.56281,
+        "p95": 60.22598,
+        "p99": 66.00484,
+        "max": 66.94385
+      },
+      "accepted_ms": {
+        "p50": 54.30257,
+        "p95": 60.50043,
+        "p99": 66.32581,
+        "max": 67.82151
+      },
+      "skipped_stride2": 0,
+      "hits": 0
+    },
+    "ON": {
+      "complete": 1800,
+      "accepted": 1800,
+      "worker_cpu_ms": 11.0,
+      "sched_cpu_ms": 11.003897406111111,
+      "ready_ms": {
+        "p50": 53.74989,
+        "p95": 60.65354,
+        "p99": 63.4905,
+        "max": 69.03466
+      },
+      "accepted_ms": {
+        "p50": 54.62762,
+        "p95": 60.96578,
+        "p99": 63.62409,
+        "max": 69.35958
+      },
+      "skipped_stride2": 0,
+      "hits": 0
+    }
+  },
+  "delta": {
+    "cpu_ms": 0.26111111111111107,
+    "cpu_pct": 2.4314536989135993,
+    "sched_pct": 2.600725736189724,
+    "p95": 0.4653500000000008,
+    "p99": -2.7017200000000017
+  },
+  "pairs_off_on": [
+    {
+      "rounds": [
+        1,
+        2
+      ],
+      "cpu_pct": 5.451,
+      "p95_ms": 0.682,
+      "p99_ms": 1.478
+    },
+    {
+      "rounds": [
+        4,
+        3
+      ],
+      "cpu_pct": 2.935,
+      "p95_ms": 0.537,
+      "p99_ms": -2.271
+    },
+    {
+      "rounds": [
+        6,
+        5
+      ],
+      "cpu_pct": 2.692,
+      "p95_ms": 0.634,
+      "p99_ms": -3.029
+    },
+    {
+      "rounds": [
+        7,
+        8
+      ],
+      "cpu_pct": -1.21,
+      "p95_ms": 0.041,
+      "p99_ms": -1.955
+    }
+  ],
+  "windows": [
+    {
+      "round": 1,
+      "mode": "OFF",
+      "n": 450,
+      "accepted": 450,
+      "sent_fail": 0,
+      "hits": 0,
+      "skipped_stride2": 0,
+      "duration_s": 30.00479,
+      "ticks": 477,
+      "sched_ns": 4763851497,
+      "cpu_ms": 10.6,
+      "sched_ms": 10.58634,
+      "accept_p95": 60.35558,
+      "accept_p99": 63.82041,
+      "ready_p95": 60.13022,
+      "ready_p99": 63.65357,
+      "encoded_fps": 29.999,
+      "journal_detection_reports": [
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ]
+      ],
+      "observed_clients": [
+        0
+      ],
+      "temp_range": [
+        48888,
+        50000
+      ],
+      "cpu_khz": [
+        408000,
+        600000,
+        1416000
+      ],
+      "valid_panel_screens": 0,
+      "rkisp_mainpath_frame_delta": 901,
+      "rkisp_mainpath_loss_end": 0,
+      "rkisp_selfpath_frame_delta": 901,
+      "rkisp_selfpath_loss_end": 0
+    },
+    {
+      "round": 2,
+      "mode": "ON",
+      "n": 450,
+      "accepted": 450,
+      "sent_fail": 0,
+      "hits": 0,
+      "skipped_stride2": 0,
+      "duration_s": 30.00536,
+      "ticks": 503,
+      "sched_ns": 5021022182,
+      "cpu_ms": 11.17778,
+      "sched_ms": 11.15783,
+      "accept_p95": 61.03765,
+      "accept_p99": 65.29818,
+      "ready_p95": 60.72345,
+      "ready_p99": 65.07797,
+      "encoded_fps": 30.001,
+      "journal_detection_reports": [
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ]
+      ],
+      "observed_clients": [
+        0
+      ],
+      "temp_range": [
+        49444,
+        49444
+      ],
+      "cpu_khz": [
+        600000,
+        816000,
+        1416000,
+        1608000
+      ],
+      "valid_panel_screens": 32,
+      "rkisp_mainpath_frame_delta": 900,
+      "rkisp_mainpath_loss_end": 0,
+      "rkisp_selfpath_frame_delta": 900,
+      "rkisp_selfpath_loss_end": 0
+    },
+    {
+      "round": 3,
+      "mode": "ON",
+      "n": 450,
+      "accepted": 450,
+      "sent_fail": 0,
+      "hits": 0,
+      "skipped_stride2": 0,
+      "duration_s": 30.00522,
+      "ticks": 491,
+      "sched_ns": 4915816703,
+      "cpu_ms": 10.91111,
+      "sched_ms": 10.92404,
+      "accept_p95": 60.84405,
+      "accept_p99": 63.28824,
+      "ready_p95": 60.51204,
+      "ready_p99": 63.06861,
+      "encoded_fps": 30.001,
+      "journal_detection_reports": [
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ]
+      ],
+      "observed_clients": [
+        0
+      ],
+      "temp_range": [
+        49444,
+        49444
+      ],
+      "cpu_khz": [
+        816000,
+        1104000,
+        1416000
+      ],
+      "valid_panel_screens": 32,
+      "rkisp_mainpath_frame_delta": 900,
+      "rkisp_mainpath_loss_end": 0,
+      "rkisp_selfpath_frame_delta": 900,
+      "rkisp_selfpath_loss_end": 0
+    },
+    {
+      "round": 4,
+      "mode": "OFF",
+      "n": 450,
+      "accepted": 450,
+      "sent_fail": 0,
+      "hits": 0,
+      "skipped_stride2": 0,
+      "duration_s": 30.00496,
+      "ticks": 477,
+      "sched_ns": 4772028137,
+      "cpu_ms": 10.6,
+      "sched_ms": 10.60451,
+      "accept_p95": 60.307,
+      "accept_p99": 65.55886,
+      "ready_p95": 59.99784,
+      "ready_p99": 65.38911,
+      "encoded_fps": 30.001,
+      "journal_detection_reports": [
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ]
+      ],
+      "observed_clients": [
+        0
+      ],
+      "temp_range": [
+        48888,
+        49444
+      ],
+      "cpu_khz": [
+        816000,
+        1416000
+      ],
+      "valid_panel_screens": 0,
+      "rkisp_mainpath_frame_delta": 900,
+      "rkisp_mainpath_loss_end": 0,
+      "rkisp_selfpath_frame_delta": 900,
+      "rkisp_selfpath_loss_end": 0
+    },
+    {
+      "round": 5,
+      "mode": "ON",
+      "n": 450,
+      "accepted": 450,
+      "sent_fail": 0,
+      "hits": 0,
+      "skipped_stride2": 0,
+      "duration_s": 30.00392,
+      "ticks": 496,
+      "sched_ns": 4963045530,
+      "cpu_ms": 11.02222,
+      "sched_ms": 11.02899,
+      "accept_p95": 61.01735,
+      "accept_p99": 63.29646,
+      "ready_p95": 60.70176,
+      "ready_p99": 63.17629,
+      "encoded_fps": 29.999,
+      "journal_detection_reports": [
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ]
+      ],
+      "observed_clients": [
+        0
+      ],
+      "temp_range": [
+        48888,
+        49444
+      ],
+      "cpu_khz": [
+        816000,
+        1416000
+      ],
+      "valid_panel_screens": 32,
+      "rkisp_mainpath_frame_delta": 900,
+      "rkisp_mainpath_loss_end": 0,
+      "rkisp_selfpath_frame_delta": 900,
+      "rkisp_selfpath_loss_end": 0
+    },
+    {
+      "round": 6,
+      "mode": "OFF",
+      "n": 450,
+      "accepted": 450,
+      "sent_fail": 0,
+      "hits": 0,
+      "skipped_stride2": 0,
+      "duration_s": 30.0056,
+      "ticks": 483,
+      "sched_ns": 4813830234,
+      "cpu_ms": 10.73333,
+      "sched_ms": 10.6974,
+      "accept_p95": 60.38351,
+      "accept_p99": 66.32581,
+      "ready_p95": 60.16768,
+      "ready_p99": 66.0391,
+      "encoded_fps": 29.999,
+      "journal_detection_reports": [
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ]
+      ],
+      "observed_clients": [
+        0
+      ],
+      "temp_range": [
+        48888,
+        49444
+      ],
+      "cpu_khz": [
+        408000,
+        1416000
+      ],
+      "valid_panel_screens": 0,
+      "rkisp_mainpath_frame_delta": 900,
+      "rkisp_mainpath_loss_end": 0,
+      "rkisp_selfpath_frame_delta": 900,
+      "rkisp_selfpath_loss_end": 0
+    },
+    {
+      "round": 7,
+      "mode": "OFF",
+      "n": 450,
+      "accepted": 450,
+      "sent_fail": 0,
+      "hits": 0,
+      "skipped_stride2": 0,
+      "duration_s": 30.005,
+      "ticks": 496,
+      "sched_ns": 4955236748,
+      "cpu_ms": 11.02222,
+      "sched_ms": 11.01164,
+      "accept_p95": 60.96133,
+      "accept_p99": 67.0206,
+      "ready_p95": 60.78149,
+      "ready_p99": 66.45534,
+      "encoded_fps": 30.001,
+      "journal_detection_reports": [
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          76
+        ],
+        [
+          0,
+          74
+        ],
+        [
+          0,
+          75
+        ]
+      ],
+      "observed_clients": [
+        0
+      ],
+      "temp_range": [
+        49444,
+        49444
+      ],
+      "cpu_khz": [
+        816000,
+        1416000
+      ],
+      "valid_panel_screens": 0,
+      "rkisp_mainpath_frame_delta": 900,
+      "rkisp_mainpath_loss_end": 0,
+      "rkisp_selfpath_frame_delta": 900,
+      "rkisp_selfpath_loss_end": 0
+    },
+    {
+      "round": 8,
+      "mode": "ON",
+      "n": 450,
+      "accepted": 450,
+      "sent_fail": 0,
+      "hits": 0,
+      "skipped_stride2": 0,
+      "duration_s": 30.005,
+      "ticks": 490,
+      "sched_ns": 4907130916,
+      "cpu_ms": 10.88889,
+      "sched_ms": 10.90474,
+      "accept_p95": 61.00253,
+      "accept_p99": 65.06598,
+      "ready_p95": 60.60763,
+      "ready_p99": 64.89506,
+      "encoded_fps": 30.002,
+      "journal_detection_reports": [
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          76
+        ],
+        [
+          0,
+          74
+        ],
+        [
+          0,
+          76
+        ],
+        [
+          0,
+          74
+        ],
+        [
+          0,
+          76
+        ]
+      ],
+      "observed_clients": [
+        0
+      ],
+      "temp_range": [
+        49444,
+        50000
+      ],
+      "cpu_khz": [
+        1416000
+      ],
+      "valid_panel_screens": 32,
+      "rkisp_mainpath_frame_delta": 900,
+      "rkisp_mainpath_loss_end": 0,
+      "rkisp_selfpath_frame_delta": 900,
+      "rkisp_selfpath_loss_end": 0
+    }
+  ]
+}

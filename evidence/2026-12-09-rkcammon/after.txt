@@ -1,0 +1,13 @@
+Linux 4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026 aarch64 GNU/Linux
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0
+MainPID=967
+NRestarts=0
+ActiveState=active
+967
+1751
+1796
+active
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0 ready
+default
+    PID    PPID COMMAND         COMMAND
+c2d43cbb95e99665b416becc3ac2db154b03514244aa06c087b50d72ff465f4c  /tmp/rkcammon.7l4QQyCa/rkcammon

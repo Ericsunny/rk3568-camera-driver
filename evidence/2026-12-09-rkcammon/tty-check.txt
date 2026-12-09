@@ -1,0 +1,1 @@
+TTY redraws=3 SIGINT exit=0

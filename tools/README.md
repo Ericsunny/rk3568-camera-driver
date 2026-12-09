@@ -1,5 +1,28 @@
 # tools
 
+## rkcammon 板端实时监控
+
+在仓库根目录用 `make rkcammon` 单独构建 Linux C++17 程序。在板上运行 `./rkcammon`，默认每秒原地刷新，Ctrl+C 结束。程序读取现役服务的 cgroup、procfs、驱动节点和 journal。发现 selfpath worker 后默认开启实时计时，需要可写的 tracefs。监控创建自己的 tracing 实例与临时 uprobe 事件，退出时清理。用 `./rkcammon --basic` 可以只读已有指标。默认目标为 `entrance30.service`，也可用 `--unit entrance15.service` 选择另一个位于 system.slice 的入口单元。
+
+需要保存短窗时，可在板上运行 `./rkcammon --count 16 > camera-samples.txt`。`--count 16` 指打印 16 屏，`>` 把纯文本输出写入指定文件并覆盖其旧内容。`--interval 2` 可把刷新间隔改为两秒。第一屏的差分指标从第二个样本开始有值。
+
+| 面板 | 怎样读 |
+|---|---|
+| CPU / Recorder / Detector | CPU busy 按 /proc/stat 的两次读数计算，各核分开。进程 CPU 的 100% 对应占满一个核，RSS 单位 MiB。根据 cgroup 和实际 argv 区分主进程及 selfpath worker，进程换代后重建基线。 |
+| NPU / RGA / Thermal | 显示 NPU 驱动负载、当前 MHz 与各温区温度。RGA 优先读取原生 scheduler load。#68 使用 RGA2 驱动发起寄存器提交到硬中断入口的配对时长，累计后除以当前窗口长度，显示 driver busy est. 和完成任务数。这一估算含少量提交准备与中断响应时间。 |
+| rkisp_mainpath / rkisp_selfpath | 每秒读一次 /proc/rkisp-vir0 的帧号和 frameloss。source FPS 是帧号增量除以实际采样秒数，driver loss 是驱动自报累计值。计算应用 DQBUF 序号缺口需要逐帧样本。 |
+| H.264 ring input / Detection | 根据当前录像 PID 的日志，显示编码入环速率、已接受检测结果每秒数、上一个窗口的命中数/接受数。与 ISP 的副路出帧速率分别显示。日志超过 12 秒标为 n/a。 |
+| RTSP / c0、c1 等 | 每个连接单列。PLAY 的 ring 给出游标到队尾的待处理编码帧数，以及最老待发帧到最新帧的 RTP 时间差。只剩最新一帧时显示 1 帧、0 ms。游标已被覆盖显示 outside ring。skip 是服务记录的等待关键帧时主动跳过计数，evict 是被覆盖等被动丢弃计数，均从本连接开始累计。TCP Send-Q 是该 socket 采样瞬间待发送或尚未确认的字节数，客户端解码、缓存及显示另行测量。 |
+| Detect ms | 正式服务在线时，prep->result 从 worker 的 rga_scale_to 入口计到 npu_infer 返回，显示窗口均值、最大值和调用数。infer+post 从 npu_infer 入口计到同一返回点，含同步、推理和后处理。计数包含完整返回的调用，接受率由主路日志独立报告。未配齐一个窗口时显示 n/a。 |
+| RKNN ms | 每个完整成功调用分四段，均为墙钟毫秒。run 是 rknn_run，get 是 rknn_outputs_get，post wall 从成功取回输出到开始释放，包含输出检查、YOLO 解码和 NMS。other 包含输入准备与同步、两次 API 间隔、释放输出及最终命中判断。四项的和可与同批调用的 infer+post 对账。 |
+| NPU wait | 每帧在上述两次 API 内，worker 进入 RKNPU 提交 ioctl 后因阻塞被切出、直到被唤醒的累计毫秒。括号给出 run 和 get 各贡献多少。排除唤醒后的排队时间。该读数已经包含在 run 和 get 的墙钟里。芯片实际执行周期需要硬件侧计数。 |
+| CPU post | post wall 扣除 worker 被切出到下次切回的时间，估算输出检查、解码和 NMS 在 CPU 上花的毫秒。仍包含极短的中断及探针开销。n 是当前窗口该项成功配对的调用数；跨窗口调用归到返回的一侧。 |
+| Result age | 独立运行的 evrec 已开启 --frame-metrics 并写出 .side.csv 时，显示最新可读的已接受源帧从驱动时间戳到结果就绪和被接受的两段年龄。只读文件尾且忽略半行和过期数据。它包含取帧、预处理和推理等阶段，单独的 NPU 执行时长需要其他打点。 |
+
+RTSP 行在基础和详细模式都可见。当前客户端布局适配正式录像 ELF 的 build ID `d288ca83220899955699ae5ac859ae1afb63d4b2`，运行用户需能读取该进程的 /proc/PID/mem 与 fd。其他构建、权限不足和连接切换分别显示状态或 n/a。发布新版录像程序时需重新核对布局。[逐客户端字段与对照测量](../evidence/2026-12-09-rkcammon-rtsp-load/README.md)
+
+终端过窄时可以拉宽 MobaXterm 窗口。缺接口、无权限、现役 ELF 缺少所需符号或未取得有效样本时，相应指标显示 n/a。[监控源码](rkcammon.cpp) · [原始面板验证](../evidence/2026-12-09-rkcammon/README.md) · [RGA 与检测总耗时](../evidence/2026-12-09-rkcammon-timing/README.md) · [RKNN 等待与 CPU 后处理实测](../evidence/2026-12-09-rkcammon-split/README.md)
+
 > 本文含历史实验命令及当时的设备状态；执行前请核对当前代码和现场环境。覆盖 `/boot`、重启或替换现役库会影响共享设备，需事先获得授权。历史数字与验证不自动适用于当前版本。
 
 ## `h264_to_mp4.py` —— 离线封装

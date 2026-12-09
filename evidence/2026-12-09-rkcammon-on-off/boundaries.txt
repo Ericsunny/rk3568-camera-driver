@@ -1,0 +1,72 @@
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x016a70 0x016a70 R E 0x10000
+  LOAD           0x017740 0x0000000000027740 0x0000000000027740 0x000f60 0x53c908 RW  0x10000
+
+/proc/1796/exe：     文件格式 elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000004ea0 <main+0x13a0>:
+    4ea0:	910803e1 	add	x1, sp, #0x200
+    4ea4:	52800020 	mov	w0, #0x1                   	// #1
+    4ea8:	97fff9e2 	bl	3630 <clock_gettime@plt>
+    4eac:	f94103e4 	ldr	x4, [sp, #512]
+    4eb0:	aa1703e1 	mov	x1, x23
+    4eb4:	f94107e5 	ldr	x5, [sp, #520]
+    4eb8:	52880003 	mov	w3, #0x4000                	// #16384
+    4ebc:	d2800802 	mov	x2, #0x40                  	// #64
+    4ec0:	52800060 	mov	w0, #0x3                   	// #3
+    4ec4:	9b1a149a 	madd	x26, x4, x26, x5
+    4ec8:	f9012ffa 	str	x26, [sp, #600]
+    4ecc:	97fff8b5 	bl	31a0 <send@plt>
+    4ed0:	f101001f 	cmp	x0, #0x40
+    4ed4:	54ff8f00 	b.eq	40b4 <main+0x5b4>  // b.none
+    4ed8:	97fffa5e 	bl	3850 <__errno_location@plt>
+    4edc:	b9400000 	ldr	w0, [x0]
+    4ee0:	71002c1f 	cmp	w0, #0xb
+    4ee4:	54ff8e80 	b.eq	40b4 <main+0x5b4>  // b.none
+
+/proc/1751/exe：     文件格式 elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000000afe0 <side_tick+0x4c8>:
+    afe0:	52800020 	mov	w0, #0x1                   	// #1
+    afe4:	97ffe193 	bl	3630 <clock_gettime@plt>
+    afe8:	a94c07e0 	ldp	x0, x1, [sp, #192]
+    afec:	9b190400 	madd	x0, x0, x25, x1
+    aff0:	f9000b80 	str	x0, [x28, #16]
+    aff4:	17ffff11 	b	ac38 <side_tick+0x120>
+    aff8:	97ffe216 	bl	3850 <__errno_location@plt>
+    affc:	b9400000 	ldr	w0, [x0]
+    b000:	71002c1f 	cmp	w0, #0xb
+    b004:	7a441804 	ccmp	w0, #0x4, #0x4, ne  // ne = any
+    b008:	54ffe900 	b.eq	ad28 <side_tick+0x210>  // b.none
+    b00c:	97fffe85 	bl	aa20 <side_retire>
+    b010:	17ffff46 	b	ad28 <side_tick+0x210>
+    b014:	cb020346 	sub	x6, x26, x2
+    b018:	d2984000 	mov	x0, #0xc200                	// #49664
+    b01c:	f2a17d60 	movk	x0, #0xbeb, lsl #16
+    b020:	eb0000df 	cmp	x6, x0
+
+/proc/1751/exe：     文件格式 elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000000b10c <side_tick+0x5f4>:
+    b10c:	91004263 	add	x3, x19, #0x10
+    b110:	91004280 	add	x0, x20, #0x10
+    b114:	910c8061 	add	x1, x3, #0x320
+    b118:	a9090fe1 	stp	x1, x3, [sp, #144]
+    b11c:	f901b062 	str	x2, [x3, #864]
+    b120:	97fff7c0 	bl	9020 <npu_apply>
+    b124:	f9404be1 	ldr	x1, [sp, #144]
+    b128:	b20003e2 	mov	x2, #0x100000001           	// #4294967297
+    b12c:	b940f3e0 	ldr	w0, [sp, #240]
+    b130:	b940e7e5 	ldr	w5, [sp, #228]
+    b134:	b9000c25 	str	w5, [x1, #12]
+    b138:	f9000c3a 	str	x26, [x1, #24]
+    b13c:	f9001822 	str	x2, [x1, #48]
+    b140:	34000240 	cbz	w0, b188 <side_tick+0x670>

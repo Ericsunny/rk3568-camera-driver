@@ -1,0 +1,7 @@
+/home/rk3568/rk3568/RK_SDK/prebuilts/gcc/linux-x86/aarch64/gcc-buildroot-9.3.0-2020.03-x86_64_aarch64-rockchip-linux-gnu/bin/aarch64-rockchip-linux-gnu-g++ -O2 -std=c++17 -Wall -Wextra -Werror -o rkcammon tools/rkcammon.cpp
+Makefile:39: RGA 头未找到: apps 将编译失败(可 make tools 先行)
+Makefile:42: RKNN 头未找到(/root/npu/3rdparty/rknpu2/include): 可 make RKNN_INC=... 指定
+e3045aeeb20241a63f2739f8c59eb223d61ffe8a73fac843006963b95f138844  rkcammon
+fff595fa37368477cc71a13e2a4ad73a722093989f94499e44fafb013661e503  tools/rkcammon.cpp
+87ed2d54ae04fd00b9f01a36d42d7417d9a12aa8158d1560a6f9c7b82a5bd800  tools/rkcammon_journal.h
+fc19fb91117086b428d1be4ef289f70443c4fa66a302712e89f27c48e717554c  tools/rkcammon_timing.h

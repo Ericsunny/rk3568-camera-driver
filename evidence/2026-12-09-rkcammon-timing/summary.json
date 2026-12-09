@@ -1,0 +1,13 @@
+{
+  "windows": 15,
+  "rga_jobs": 226,
+  "rga_est_pct_min": 0.65,
+  "rga_est_pct_max": 0.71,
+  "detection_calls": 226,
+  "detection_weighted_mean_ms_from_display": 48.1,
+  "detection_max_ms": 57.6,
+  "infer_window_avg_ms_min": 46.6,
+  "infer_window_avg_ms_max": 47.8,
+  "main_driver_loss_first": "0",
+  "main_driver_loss_last": "0"
+}

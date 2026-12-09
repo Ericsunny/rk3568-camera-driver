@@ -1,0 +1,27 @@
+4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0
+MainPID=967
+NRestarts=0
+ActiveState=active
+967
+1751
+1796
+active
+default
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0 ready
+
+Displaying notes found in: .note.gnu.build-id
+  所有者            Data size 	Description
+  GNU                  0x00000014	NT_GNU_BUILD_ID (unique build ID bitstring)	    Build ID: d288ca83220899955699ae5ac859ae1afb63d4b2
+
+Displaying notes found in: .note.ABI-tag
+0000000000463018 00000000000005f0 b g_cli
+0000000000463688 0000000000000800 b g_pkb
+0000000000463680 0000000000000008 b g_pkb_next_tag
+0000000000463678 0000000000000008 b g_pkb_oldest_tag
+4d6f40d4dde858d27bc10ad7e50b927ff9bad0163672b58fb580bbc90c4b1fbc  /proc/1751/exe
+4d6f40d4dde858d27bc10ad7e50b927ff9bad0163672b58fb580bbc90c4b1fbc  /proc/1796/exe
+30fc2e568c16bc21987590b3837d1466f1bf90bd9a3f02bdde090797708fd088  /tmp/rkcammon.7l4QQyCa/rkcammon
+0
+Output     rkisp_mainpath Format:NV12 Size:1920x1080 (frame:127314 rate:32ms delay:30ms frameloss:0)
+Output     rkisp_selfpath Format:NV12 Size:640x360 (frame:127314 rate:32ms delay:30ms frameloss:0)

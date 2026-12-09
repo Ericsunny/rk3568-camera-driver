@@ -1,0 +1,12 @@
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x723f11 0x723f11 R E 0x10000
+  LOAD           0x7243e8 0x00000000007343e8 0x00000000007343e8 0x039888 0x03aea8 RW  0x10000
+4d6f40d4dde858d27bc10ad7e50b927ff9bad0163672b58fb580bbc90c4b1fbc  /proc/1796/exe
+d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8  /proc/1796/root/usr/lib/librknnrt.so
+00000000000d8e10 T rknn_outputs_get
+00000000000bea48 T rknn_outputs_release
+00000000000cc040 T rknn_run
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0
+MainPID=967
+NRestarts=0
+ActiveState=active
+nop

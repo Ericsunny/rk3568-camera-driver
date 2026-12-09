@@ -1,0 +1,13 @@
+{
+  "snapshots": 16,
+  "source_frames_advanced": 451,
+  "main_driver_loss_first": 0,
+  "main_driver_loss_last": 0,
+  "npu_pct_min": 55.0,
+  "npu_pct_max": 56.0,
+  "ring_fps_first": 30.0,
+  "ring_fps_last": 30.0,
+  "detection_hz_first": 15.0,
+  "detection_hz_last": 15.0,
+  "aarch64_sha256": "c2d43cbb95e99665b416becc3ac2db154b03514244aa06c087b50d72ff465f4c"
+}

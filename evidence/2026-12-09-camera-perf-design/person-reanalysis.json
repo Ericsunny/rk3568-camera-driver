@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "rows": 1638,
+  "completed": 1638,
+  "incomplete": 0,
+  "warmup_per_epoch": 30,
+  "selected": 1608,
+  "capture_epochs": [
+    1
+  ],
+  "driver_sequence_gaps": 0,
+  "driver_sequence_duplicates": 0,
+  "timestamp_sources": {
+    "monotonic/EOF-flag": 1608
+  },
+  "driver_age_unavailable": 0,
+  "observed_dq_fps": 15.000388128368723,
+  "timings": {
+    "dq_to_encode_done": {
+      "n": 1608,
+      "mean_ms": 18.1936561579602,
+      "median_ms": 17.7355435,
+      "p95_ms": 21.43633555,
+      "max_ms": 27.274919
+    },
+    "dq_to_qbuf": {
+      "n": 1608,
+      "mean_ms": 18.428686868159204,
+      "median_ms": 17.9655025,
+      "p95_ms": 21.682356499999997,
+      "max_ms": 27.417836
+    },
+    "driver_timestamp_to_dq": {
+      "n": 1608,
+      "mean_ms": 19.613720777985076,
+      "median_ms": 19.3953525,
+      "p95_ms": 21.1336136,
+      "max_ms": 23.205919
+    },
+    "driver_timestamp_to_encode_done": {
+      "n": 1608,
+      "mean_ms": 37.80737693594527,
+      "median_ms": 37.201654500000004,
+      "p95_ms": 41.0140494,
+      "max_ms": 46.94705
+    },
+    "encode_done_to_qbuf": {
+      "n": 1608,
+      "mean_ms": 0.23503071019900498,
+      "median_ms": 0.228959,
+      "p95_ms": 0.34027279999999993,
+      "max_ms": 0.873084
+    }
+  },
+  "scope": "board-side observations; driver timestamp position requires BSP verification; not display latency",
+  "p95_method": "linear interpolation at 0.95*(n-1)",
+  "warmup_note": "warmup removed per epoch; overall DQ fps includes any intervening recovery time"
+}

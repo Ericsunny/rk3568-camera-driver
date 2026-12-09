@@ -1,0 +1,1 @@
+Manual trace: 5 pairs; mean 434.2 us; first pair 435 us

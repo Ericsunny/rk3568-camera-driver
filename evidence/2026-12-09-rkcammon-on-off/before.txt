@@ -1,0 +1,22 @@
+4.19.232 #68 SMP Sat Nov 21 03:50:36 UTC 2026
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0
+MainPID=967
+NRestarts=0
+ActiveState=active
+967
+1751
+1796
+4d6f40d4dde858d27bc10ad7e50b927ff9bad0163672b58fb580bbc90c4b1fbc  /proc/1751/exe
+4d6f40d4dde858d27bc10ad7e50b927ff9bad0163672b58fb580bbc90c4b1fbc  /proc/1796/exe
+d31fc19c85b85f6091b2bd0f6af9d962d5264a4e410bfb536402ec92bac738e8  /proc/1796/root/usr/lib/librknnrt.so
+30fc2e568c16bc21987590b3837d1466f1bf90bd9a3f02bdde090797708fd088  /tmp/rkcammon.7l4QQyCa/rkcammon
+722d3aca582872b1b9a22ccc7cb3fee48e4c97fe725fcd138655db5ff7d1210d  /root/npu/examples/yolov8/model/yolov8n_rk3568_i8.rknn
+/opt/entrance/releases/evrec-4d6f40d4dde858d2/evrec -d /dev/video5 -w 1920 -h 1080 --fps 30 --gop 15 --pre 3 --post 2 --ring-mb 64 --kbps 4000 --max-event-sec 30 --cooldown 2 --disk-min-mb 1000 --recover 1 --max-events 0 --rtsp 8554 --rtsp-clients 2 --rtsp-deadline-s 5 --osd -o /var/lib/entrance-events/run-00000056/event --encoder-input dmabuf --detect --model /root/npu/examples/yolov8/model/yolov8n_rk3568_i8.rknn --det-score 0.45 --det-frames 3 --detect-selfpath /dev/video6 --selfpath-contiguous --selfpath-poll --selfpath-latest15 --npu-input dmabuf 
+evrec --selfpath-worker 1 /dev/video6 /root/npu/examples/yolov8/model/yolov8n_rk3568_i8.rknn 0.449999988 0.349999994 1751 neon latest15 
+nop
+default
+ee64af8e-25d7-4a12-9645-c265a1d1bbf0 ready
+active
+100
+440677476647 8266062847 393294
+/tmp/rkmon-ab.DX9FDUWr

@@ -1,0 +1,177 @@
+{
+  "mode": "ON",
+  "round": 3,
+  "start": {
+    "ns": 2996180347965,
+    "read_us": 1333.792,
+    "ticks": 47183,
+    "start": 1445,
+    "threads": 1,
+    "sched": 471833601005
+  },
+  "end": {
+    "ns": 3026185564938,
+    "read_us": 4160.042,
+    "ticks": 47674,
+    "start": 1445,
+    "threads": 1,
+    "sched": 476749417708
+  },
+  "env": [
+    {
+      "ns": 2996175081777,
+      "cpu_khz": [
+        "1416000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          89456,
+          0
+        ],
+        "rkisp_selfpath": [
+          89456,
+          0
+        ]
+      },
+      "panel_instances": [
+        "rkcammon_nPtiUE"
+      ]
+    },
+    {
+      "ns": 3001185541488,
+      "cpu_khz": [
+        "1416000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          89606,
+          0
+        ],
+        "rkisp_selfpath": [
+          89606,
+          0
+        ]
+      },
+      "panel_instances": [
+        "rkcammon_nPtiUE"
+      ]
+    },
+    {
+      "ns": 3006189031199,
+      "cpu_khz": [
+        "816000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          89756,
+          0
+        ],
+        "rkisp_selfpath": [
+          89756,
+          0
+        ]
+      },
+      "panel_instances": [
+        "rkcammon_nPtiUE"
+      ]
+    },
+    {
+      "ns": 3011185833493,
+      "cpu_khz": [
+        "1416000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          89906,
+          0
+        ],
+        "rkisp_selfpath": [
+          89906,
+          0
+        ]
+      },
+      "panel_instances": [
+        "rkcammon_nPtiUE"
+      ]
+    },
+    {
+      "ns": 3016185356329,
+      "cpu_khz": [
+        "1416000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          90056,
+          0
+        ],
+        "rkisp_selfpath": [
+          90056,
+          0
+        ]
+      },
+      "panel_instances": [
+        "rkcammon_nPtiUE"
+      ]
+    },
+    {
+      "ns": 3021186273873,
+      "cpu_khz": [
+        "1104000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          90206,
+          0
+        ],
+        "rkisp_selfpath": [
+          90206,
+          0
+        ]
+      },
+      "panel_instances": [
+        "rkcammon_nPtiUE"
+      ]
+    },
+    {
+      "ns": 3026190944959,
+      "cpu_khz": [
+        "1104000"
+      ],
+      "temp_mC": "49444",
+      "npu_hz": "600000000",
+      "rtsp_established": 0,
+      "isp": {
+        "rkisp_mainpath": [
+          90356,
+          0
+        ],
+        "rkisp_selfpath": [
+          90356,
+          0
+        ]
+      },
+      "panel_instances": [
+        "rkcammon_nPtiUE"
+      ]
+    }
+  ],
+  "rec_start": 1413
+}

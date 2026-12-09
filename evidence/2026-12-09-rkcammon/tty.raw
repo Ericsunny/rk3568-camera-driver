@@ -1,0 +1,42 @@
+[H[Jrkcammon | entrance30.service | 4.19.232 #68 | mono 488.9 s
+
+CPU busy  all n/a  0 n/a  1 n/a  2 n/a  3 n/a
+Recorder   pid 1751  cpu n/a  rss 90.1 MiB
+Detector   pid 1796  cpu n/a  rss 23.0 MiB
+NPU        NPU load: 57%  600 MHz
+RGA        n/a (no readable load counter)
+Thermal    soc-thermal 48.3 C  gpu-thermal 46.1 C
+
+rkisp_mainpath  source n/a  seq 14234  driver loss 0
+rkisp_selfpath  source n/a  seq 14234  driver loss 0
+H.264 ring input  n/a
+Detection  n/a (waiting for recent recorder stats)
+Result age n/a (frame trace off)
+[H[Jrkcammon | entrance30.service | 4.19.232 #68 | mono 489.9 s
+
+CPU busy  all 22.6%  0 22.2%  1 21.4%  2 26.0%  3 21.2%
+Recorder   pid 1751  cpu 7.0%  rss 90.1 MiB
+Detector   pid 1796  cpu 15.0%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        n/a (no readable load counter)
+Thermal    soc-thermal 47.8 C  gpu-thermal 46.1 C
+
+rkisp_mainpath  source 29.9 fps  seq 14264  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 14264  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 0.6 s)
+Result age n/a (frame trace off)
+[H[Jrkcammon | entrance30.service | 4.19.232 #68 | mono 490.9 s
+
+CPU busy  all 18.4%  0 14.6%  1 18.6%  2 19.8%  3 20.2%
+Recorder   pid 1751  cpu 6.0%  rss 90.1 MiB
+Detector   pid 1796  cpu 14.9%  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        n/a (no readable load counter)
+Thermal    soc-thermal 47.8 C  gpu-thermal 46.1 C
+
+rkisp_mainpath  source 29.9 fps  seq 14294  driver loss 0
+rkisp_selfpath  source 29.9 fps  seq 14294  driver loss 0
+H.264 ring input  30.0 fps
+Detection  15.0 accepted/s  hits 0/75  (log age 1.7 s)
+Result age n/a (frame trace off)

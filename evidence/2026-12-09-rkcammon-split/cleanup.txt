@@ -1,0 +1,6 @@
+NPU wait   37.38 ms  (run 36.20 + get 1.18, n=15)
+monitor signal=INT status=0 instances=0 events=0
+NPU wait   37.40 ms  (run 36.24 + get 1.16, n=14)
+bash：行 13: 140670 已杀死               "$d/rkcammon" --count 30 > "$d/cleanup-$sig.txt"
+monitor signal=KILL status=137 instances=0 events=0
+nop

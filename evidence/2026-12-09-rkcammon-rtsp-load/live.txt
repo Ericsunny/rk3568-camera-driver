@@ -1,0 +1,9 @@
+READY
+01-OFF complete 450 accepted 450 hits 0 cpu_ms 10.978 P95 61.003 P99 66.441
+02-ON complete 450 accepted 450 hits 0 cpu_ms 10.8 P95 60.696 P99 63.936
+03-ON complete 450 accepted 450 hits 0 cpu_ms 11.022 P95 60.861 P99 65.077
+04-OFF complete 450 accepted 450 hits 0 cpu_ms 10.933 P95 60.673 P99 63.976
+05-ON complete 450 accepted 450 hits 0 cpu_ms 10.978 P95 60.865 P99 63.375
+06-OFF complete 450 accepted 450 hits 0 cpu_ms 10.8 P95 60.556 P99 62.485
+07-OFF complete 450 accepted 450 hits 0 cpu_ms 10.867 P95 60.605 P99 61.476
+08-ON complete 451 accepted 451 hits 0 cpu_ms 10.798 P95 60.884 P99 63.674

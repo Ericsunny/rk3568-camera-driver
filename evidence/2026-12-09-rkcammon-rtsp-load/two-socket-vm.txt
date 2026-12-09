@@ -1,0 +1,2 @@
+VM socket 0 mapped Send-Q=0 ioctl=0 B
+VM socket 1 mapped Send-Q=258048 ioctl=258048 B

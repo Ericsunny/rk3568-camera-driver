@@ -1,0 +1,19 @@
+rkcammon: 成功
+/tmp/rkcam-rtsp-load.KVyOdhfY/rkcammon: 成功
+rkcammon | entrance30.service | 4.19.232 #68 | mono 4708.6 s
+
+CPU busy  all n/a  0 n/a  1 n/a  2 n/a  3 n/a
+Recorder   pid 1751  cpu n/a  rss 91.4 MiB
+Detector   pid 1796  cpu n/a  rss 23.0 MiB
+NPU        NPU load: 56%  600 MHz
+RGA        n/a (no load counter; basic mode)
+Thermal    soc-thermal 50.6 C  gpu-thermal 48.9 C
+
+rkisp_mainpath  source n/a  seq 140829  driver loss 0
+rkisp_selfpath  source n/a  seq 140829  driver loss 0
+H.264 ring input  n/a
+RTSP       0 clients
+Detection  n/a (waiting for recent recorder stats)
+Detect ms  n/a (basic mode)
+Result age n/a (frame trace off)
+

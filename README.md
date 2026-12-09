@@ -26,6 +26,12 @@ make -j2 entrance
 
 使用一个尚不存在的绝对目录。默认 RTSP 端口为 8554，客户端通过 `rtsp://板卡地址:8554/live` 观看。事件交付状态见运行目录的 `*.delivery.json`。需要无人员配合验证文件链路时，使用[手动触发模式](docs/overview/final-system.md)。
 
+## 在线监测
+
+在 Linux 上运行 `make rkcammon`，然后在板端执行 `./rkcammon --unit entrance30.service`。面板每秒显示采集、编码、检测接受率、RGA 负载估算、RKNN 等待和 CPU 后处理时间。RTSP 按连接显示发送环落后、跳帧和 TCP Send-Q。客户端布局已在 #68 的指定录像 ELF 上核验。[运行说明与权限](tools/README.md#rkcammon-板端实时监控)
+
+在 #68 空场正式服务上，保持面板开启，交错采集 8 个 30 秒窗口。板外一路 RTSP/TCP 拉流时，源帧到主路接受检测结果的 P95 从 60.714 变为 60.853 ms，P99 从 62.881 变为 63.758 ms。[测量口径与逐帧数据](evidence/2026-12-09-rkcammon-rtsp-load/README.md) · [面板自身开销](evidence/2026-12-09-rkcammon-on-off/README.md)
+
 ## 核心实现与证据
 
 | 工程问题 | 实现与验证 |

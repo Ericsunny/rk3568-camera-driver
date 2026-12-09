@@ -1,0 +1,65 @@
+{
+  "first_raw_call_ms": {
+    "infer_post": 45.838,
+    "run": 39.843,
+    "get": 4.197,
+    "post_wall": 0.928,
+    "post_cpu_est": 0.928,
+    "other": 0.87,
+    "run_wait": 36.394,
+    "get_wait": 1.15
+  },
+  "one_second": {
+    "rendered": 16,
+    "matched_per_window": [
+      15,
+      15,
+      15,
+      15,
+      16,
+      15,
+      16,
+      15,
+      15,
+      15,
+      16,
+      15,
+      15,
+      16,
+      15
+    ],
+    "calls": 229,
+    "weighted_ms": {
+      "infer_post": 47.52,
+      "run": 40.396,
+      "get": 4.926,
+      "post_wall": 1.153,
+      "other": 1.042,
+      "submit_sleep": 37.317,
+      "run_wait": 36.133,
+      "get_wait": 1.182,
+      "post_cpu_est": 1.145
+    },
+    "max_rounded_wall_sum_error_ms": 0.05
+  },
+  "five_seconds": {
+    "rendered": 3,
+    "matched_per_window": [
+      76,
+      77
+    ],
+    "calls": 153,
+    "weighted_ms": {
+      "infer_post": 47.75,
+      "run": 40.44,
+      "get": 5.13,
+      "post_wall": 1.15,
+      "other": 0.985,
+      "submit_sleep": 37.32,
+      "run_wait": 36.12,
+      "get_wait": 1.2,
+      "post_cpu_est": 1.14
+    },
+    "max_rounded_wall_sum_error_ms": 0.05
+  }
+}

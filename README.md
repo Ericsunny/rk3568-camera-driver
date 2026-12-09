@@ -1,6 +1,6 @@
 # RK3568 室内入口事件录像与实时预览
 
-单颗 IMX415 同时服务于入口巡看与人员留证。主路持续编码 1080p 视频，副路逐帧检测人员。主路在人员连续命中时保存可解码的前情片段，并通过 RTSP/TCP 提供局域网预览。
+主线使用单颗 IMX415。传感器经 ISP 输出两路图像，mainpath 持续编码 1080p 视频，selfpath 提供人员检测输入。连续命中时主路保存可解码的前情片段，并通过 RTSP/TCP 提供局域网预览。
 
 ```mermaid
 flowchart LR
@@ -31,6 +31,10 @@ make -j2 entrance
 在 Linux 上运行 `make rkcammon`，然后在板端执行 `./rkcammon --unit entrance30.service`。面板每秒显示采集、编码、检测接受率、RGA 负载估算、RKNN 等待和 CPU 后处理时间。RTSP 按连接显示发送环落后、跳帧和 TCP Send-Q。客户端布局已在 #68 的指定录像 ELF 上核验。[运行说明与权限](tools/README.md#rkcammon-板端实时监控)
 
 在 #68 空场正式服务上，保持面板开启，交错采集 8 个 30 秒窗口。板外一路 RTSP/TCP 拉流时，源帧到主路接受检测结果的 P95 从 60.714 变为 60.853 ms，P99 从 62.881 变为 63.758 ms。[测量口径与逐帧数据](evidence/2026-12-09-rkcammon-rtsp-load/README.md) · [面板自身开销](evidence/2026-12-09-rkcammon-on-off/README.md)
+
+## 双摄候选方案
+
+需要第二个视角时，IMX415 正面与 OV8858 侧面的双摄启动器、专属回归及侧摄取帧实验由独立候选分支维护。#68 侧摄短测收到 7/180 帧，出现 CSI CRC 后停止；双摄并采稳定性仍待验证。主线保留 OV8858 单传感器驱动、接入工具和历史记录。[双摄候选分支](https://github.com/Ericsunny/rk3568-camera-driver/tree/codex/candidate-ov8858-dual-camera) · [短测结果](https://github.com/Ericsunny/rk3568-camera-driver/blob/6cd0ea0b85464c585b9477d73b6dab88a524b227/evidence/2026-11-30-dual-capture/summary.json)
 
 ## 核心实现与证据
 

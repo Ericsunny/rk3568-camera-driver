@@ -46,7 +46,7 @@ endif
 TOOLS := reg_switch fi_probe fi_test streamoff_test tryfmt_test \
          focus_score st_burn rkcammon
 
-APP_BIN := evrec camd camera_demo camera_service camera_delivery camera_retention resolve_camera run_dual_camera
+APP_BIN := evrec camd camera_demo camera_service camera_delivery camera_retention resolve_camera
 
 .PHONY: all tools apps entrance spy clean
 
@@ -85,7 +85,7 @@ camera_demo camera_service camera_delivery camera_retention: %: tools/%.cpp tool
 
 camera_demo camera_service camera_retention: tools/camera_retention.h
 
-resolve_camera run_dual_camera: %: tools/%.cpp
+resolve_camera: tools/resolve_camera.cpp
 	$(CXX) $(CXXFLAGS) -pthread -o $@ $<
 
 # LD_PRELOAD 注入库(无 main)

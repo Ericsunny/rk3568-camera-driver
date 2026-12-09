@@ -38,3 +38,7 @@
 ### 2026-12-09 · 正式业务旁路监测与 RTSP 观看负载
 
 在 #68 正式入口服务按进程、驱动与发送器分段观测，分别验证 RGA、RKNN 阻塞、后处理和各 RTSP 连接。完整面板开关对照每组匹配 1800 帧；保持面板开启后，另做零路与一路拉流的 8 个交错窗口，共匹配 3601 帧。一路拉流时源帧到主路接受 P95 增加 0.140 ms，P99 增加 0.877 ms，服务零重启。提交前在独立 VM 目录按 C++17 和 -Werror 构建并通过主机回归，SDK GCC 9.3 重建的 AArch64 ELF 与此次实板映像 SHA-256 相同。[原理与五组板测入口](camera-perf-tool-design.md) · [实板映像指纹](../../evidence/2026-12-09-rkcammon-rtsp-load/after.txt)
+
+### 2026-12-09 · 单 IMX415 正式入口与双摄候选分支
+
+entrance 启动器限定 imx415-isp，ISP 主副路来自同一传感器。通用 apps 原先还构建独立的双摄启动器。将双摄 C++、Python 启动器及其专属主机测试保存在 [OV8858 双摄候选分支](https://github.com/Ericsunny/rk3568-camera-driver/tree/codex/candidate-ov8858-dual-camera)，从主线构建和 CI 移出。主线增加拒绝以 ov8858-isp 启动 entrance 的回归，保留单传感器调试路径和带版本的历史实验。候选分支记录了独立双服务和侧摄取帧的不同验证范围；#68 侧摄 7/180 帧及 CSI CRC 来自既有短测。本轮验证构建与启动边界，未运行新的板端采集。

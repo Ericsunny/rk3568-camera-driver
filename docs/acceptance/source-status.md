@@ -7,7 +7,8 @@
 | 模块 | 当前实现 | 覆盖与边界 |
 |---|---|---|
 | IMX415/ISP/3A | 厂商BSP驱动和rkaiq，V4L2 NV12 | 单路有限功能/吞吐/人员场景，不称自研ISP或本次内核部署 |
-| OV8858 | 自有subdev、BSP接入、I²C/格式/开关流/PM | 历史出图与双实例联测；参考IQ和CRC限制保留 |
+| OV8858 单传感器 | subdev、BSP 接入、I²C、格式、开关流与 PM | 主线保留驱动与单传感器接入验证。参考 IQ 和 CSI CRC 限制见[接入记录](../bringup/ov8858-isp-integration.md)。 |
+| IMX415 + OV8858 双摄候选 | 两个独立服务的启动器及 #68 侧摄取帧实验由[候选分支](https://github.com/Ericsunny/rk3568-camera-driver/tree/codex/candidate-ov8858-dual-camera)维护 | #62 有限双实例记录与 #68 侧摄出现 CRC 后停止的短测分开记账。[候选状态与证据](https://github.com/Ericsunny/rk3568-camera-driver/blob/6cd0ea0b85464c585b9477d73b6dab88a524b227/docs/pipeline/dual-camera.md) |
 | 编码共享输入 | MPP分配/V4L2导入，身份匹配后QBUF；保留copy | 有限板端对照，减少选定复制，不是全链路零拷贝 |
 | 检测输入 | RGA/RKNN RGB共享，pass_through=0 | 有输入输出对照，运行库转换保留，不是native直通 |
 | 流水线 | 两槽、单worker、八结果、来源与200ms过滤 | 合成自检、主机策略/ASan/UBSan、ABBA和r3现场；默认关，双路/恢复组合未测 |

@@ -15,12 +15,14 @@
 
 ## 驱动与历史路径
 
+IMX415 主路录像与副路检测共享一颗传感器。需要 IMX415 + OV8858 两颗传感器时，从[双摄候选分支](https://github.com/Ericsunny/rk3568-camera-driver/tree/codex/candidate-ov8858-dual-camera)查阅实现、构建方式和复核条件。
+
 - [OV8858接入](bringup/ov8858-isp-integration.md) · [I²C排障](bringup/i2c-debug.md) · [首帧](bringup/first-frame.md)
 - [驱动对照](bringup/driver-comparison.md) · [硬件操作](bringup/hardware-guide.md)
 - [启动异常与恢复](runbook/boot-recovery.md) · [内核问题](stability/kernel-issues.md)
 - [事件录像](pipeline/event-recording.md) · [事件治理](pipeline/event-governance.md) · [RTSP](pipeline/rtsp-multiclient.md)
 - [编码输入](overview/encoder-input-choice.md) · [检测输入](overview/npu-input-choice.md)
 - [服务](deployment/service.md) · [可靠性](stability/README.md) · [DRC](image/drc-validation.md) · [mini3a](../mini3a/README.md)
-- [历史验收](acceptance/summary.md) · [复现环境](acceptance/reproduction.md) · [双路](pipeline/dual-camera.md) · [旧编号](overview/document-history.md)
+- [历史验收](acceptance/summary.md) · [复现环境](acceptance/reproduction.md) · [双摄历史采集实验](pipeline/dual-camera.md) · [旧编号](overview/document-history.md)
 
 历史双路与独立工具结果保留各自版本和范围，不自动成为当前单路流水线、恢复或长期运行证明。

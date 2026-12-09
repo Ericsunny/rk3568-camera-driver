@@ -1,0 +1,7 @@
+3c04ba50d9fbfbafea2a0bf07cb28e12c60df40dd29196e0c85b9c13d47323cc  tools/side_capture.c
+3729ef6e3df46379c75ebe31157acfbfc2abc7f91a1123e82909d26177fc564e  Makefile
+cc -O2 -Wall -Wextra -Werror -o side_capture tools/side_capture.c
+1b7b23a90880ad9cd97d4dbb0fd4132d89759f19398c82ae6bd650cdb92f924d  side_capture
+front_guard_rc=1
+ioctl_failure_rc=1
+invalid_count_rc=2

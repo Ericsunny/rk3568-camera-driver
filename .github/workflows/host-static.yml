@@ -82,7 +82,9 @@ jobs:
         run: python3 tools/tests/test_camera_demo_profile.py
 
       - name: 双路服务生命周期测试(主机替身，不访问设备)
-        run: python3 tools/tests/test_dual_camera.py
+        run: |
+          make side_capture CFLAGS="-O2 -Wall -Wextra -Werror"
+          python3 tools/tests/test_dual_camera.py
 
       - name: C++ 相机服务测试（主机替身，不访问设备）
         run: |

@@ -1,0 +1,115 @@
+{
+  "front_by_dq_window": {
+    "A1": {
+      "5": {
+        "n": 95,
+        "first": 37643,
+        "last": 37737,
+        "gaps": 0,
+        "fps": 30.001,
+        "max_frame_ms": 33.412
+      },
+      "6": {
+        "n": 95,
+        "first": 37643,
+        "last": 37737,
+        "gaps": 0,
+        "fps": 30.001,
+        "max_frame_ms": 33.412
+      }
+    },
+    "B_open": {
+      "5": {
+        "n": 19,
+        "first": 37738,
+        "last": 37756,
+        "gaps": 0,
+        "fps": 30,
+        "max_frame_ms": 33.345
+      },
+      "6": {
+        "n": 19,
+        "first": 37738,
+        "last": 37756,
+        "gaps": 0,
+        "fps": 30,
+        "max_frame_ms": 33.345
+      },
+      "14": {
+        "n": 7,
+        "first": 0,
+        "last": 6,
+        "gaps": 0,
+        "fps": 30.018,
+        "max_frame_ms": 33.328
+      }
+    },
+    "A2": {
+      "5": {
+        "n": 92,
+        "first": 37757,
+        "last": 37848,
+        "gaps": 0,
+        "fps": 30.001,
+        "max_frame_ms": 33.402
+      },
+      "6": {
+        "n": 92,
+        "first": 37757,
+        "last": 37848,
+        "gaps": 0,
+        "fps": 30.001,
+        "max_frame_ms": 33.402
+      }
+    },
+    "all": {
+      "5": {
+        "n": 206,
+        "first": 37643,
+        "last": 37848,
+        "gaps": 0,
+        "fps": 30.001,
+        "max_frame_ms": 33.412
+      },
+      "6": {
+        "n": 206,
+        "first": 37643,
+        "last": 37848,
+        "gaps": 0,
+        "fps": 30.001,
+        "max_frame_ms": 33.412
+      },
+      "14": {
+        "n": 7,
+        "first": 0,
+        "last": 6,
+        "gaps": 0,
+        "fps": 30.018,
+        "max_frame_ms": 33.328
+      }
+    }
+  },
+  "phase_markers_mono_s": {
+    "A1": 1269.18748,
+    "B_open": 1272.374785,
+    "A2": 1273.015066,
+    "END": 1276.051005
+  },
+  "rtsp": {
+    "decoded": 720,
+    "duplicate_pts": 6,
+    "max_pts_gap_ms": 33.43333333333333,
+    "nonpositive_after_startup": 0
+  },
+  "side": {
+    "target": 180,
+    "received": 7,
+    "distinct_grid_hashes": 7,
+    "crc_reports": 1,
+    "crc_after_sensor_start_ms": 22.812,
+    "crc_before_first_side_driver_ts_ms": 30.785
+  },
+  "acceptance": "STOP_CSI_CRC",
+  "board_kernel": "4.19.232 #68",
+  "front_encoded_equals_captured": "unmeasured"
+}

@@ -74,6 +74,9 @@ hdr_demo: tools/hdr_demo.c
 rkcammon: tools/rkcammon.cpp tools/rkcammon_journal.h tools/rkcammon_timing.h tools/rkcammon_phases.h tools/rkcammon_rtsp.h
 	$(CXX) $(CXXFLAGS) -o $@ $<
 
+side_capture: tools/side_capture.c
+	$(CC) $(CFLAGS) -o $@ $<
+
 evrec: tools/evrec.c tools/evrec_writer.h tools/evrec_metrics.h tools/evrec_pipeline.h tools/evrec_detect_pipeline.h tools/evrec_selfpath.h tools/rtsp_hub.c tools/rtsp_hub.h
 	$(CC) $(CFLAGS) $(PTH) $(DEFS) $(INCS) -o $@ tools/evrec.c tools/rtsp_hub.c $(APP_LIBS)
 
@@ -93,4 +96,4 @@ ioctlspy.so: tools/ioctlspy.c
 	$(CC) $(CFLAGS) -shared -fPIC -o $@ $< -ldl
 
 clean:
-	rm -f $(TOOLS) $(APP_BIN) hdr_demo ioctlspy.so
+	rm -f $(TOOLS) $(APP_BIN) hdr_demo ioctlspy.so side_capture

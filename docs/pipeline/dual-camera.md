@@ -1,4 +1,11 @@
-# 双摄采集实验
+# IMX415 + OV8858 双摄候选方案
+
+| 入口 | 用途及证据 |
+|---|---|
+| 两套独立事件服务 | [C++ 启动器](../../tools/run_dual_camera.cpp) 和 [Python 启动器](../../tools/run_dual_camera.py) 以 manual 或 detect 模式分别启动 imx415-isp、ov8858-isp，默认 RTSP 端口为 8554、8555。在匹配 SDK 的 Linux 环境用 `make entrance run_dual_camera` 构建 C++ 版本及依赖。#62 的[事件记录](../../evidence/2026-11-11-dual-followup/event02-natural-close.md)和[检测进度](../../evidence/2026-11-11-dual-followup/README.md)各有自己的观测窗口。 |
+| #68 正式服务旁路取侧图 | [side_capture](../../tools/side_capture.c) 通过 V4L2 从 vir1 mainpath 采集 OV8858，校验节点身份并输出帧统计。用 `make side_capture` 单独构建。历史短测中目标 180 帧，收到 7 帧 1280×960 NV12；侧摄起流后出现一次 CSI CRC，试验按停止条件结束。并采稳定性及双视角联动留证仍待验证。[结构化结果](../../evidence/2026-11-30-dual-capture/summary.json) · [帧记录](../../evidence/2026-11-30-dual-capture/side.csv) · [CRC 记录](../../evidence/2026-11-30-dual-capture/guard.log) |
+
+两个入口对应不同程序和工作负载。下文保留更早的 ISP/CIF 采集拓扑和当时的测量条件。
 
 > **验收**:① 一张双路预览图 ② 带宽/负载数据表 ③ 两路不同格式的消费者设计
 > **历史结论的适用范围**:在本次短时对照中，两路单独和并发采集时工具显示的帧率相同；这不能证明系统不存在共享资源或相互影响。内存写入量按帧大小和帧率估算，并非 DDR 实测带宽。第 7 节双路 NPU 的逐次原始日志尚未在仓库中定位，数字仅保留为历史汇总。

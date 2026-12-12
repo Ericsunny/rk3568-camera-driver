@@ -16,19 +16,31 @@ void rtsp_hub_set_deadline(int s);	/* --rtsp-deadline-s 硬上限(§4.4), clamp 
 void rtsp_hub_set_ts_offset(uint32_t off);	/* --ts-offset: RTP ts 注入偏移(回绕测试) */
 void rtsp_hub_set_trace_path(const char *path);
 
+#ifndef ENTRANCE_NEXT
 void rtsp_scan_nals(const uint8_t *d, int n);		/* 缓存 SPS/PPS */
+#endif
 int  rtsp_has_nal(const uint8_t *d, int n, int type);
 int  rtsp_start(int port);
 void rtsp_stop(void);
+#ifdef ENTRANCE_NEXT
+/* Producer only. The source is borrowed during the call. Relative ns. */
+void pkb_push(const unsigned char *src, int len, unsigned seq,
+	      int key, uint64_t media_ns);
+#else
 /* 注意: 原型与 rtsp_hub.c 的定义一致(int key, double ts_ms)。
  * H1 的头文件曾误写为 (unsigned char, uint32_t), 与定义跨编译单元不匹配
  * (AArch64 上整数/浮点参数走不同寄存器组), 本次一并修正。 */
 void pkb_push(const unsigned char *src, int len, unsigned seq,
 	      int key, double ts_ms);
+#endif
 int  pkb_start(int depth);
 void pkb_set_stop(void);
 void pkb_stop(void);
 void rtsp_ring_report(void);
 void rtsp_stats_report(void);
+#ifdef ENTRANCE_NEXT
+struct progress_sample;
+void rtsp_sample(struct progress_sample *sample, uint64_t now);
+#endif
 
 #endif

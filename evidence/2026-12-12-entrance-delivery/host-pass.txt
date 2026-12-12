@@ -1,0 +1,112 @@
+PASS 100 fault unwinds, fd zero, release, move, no live mappings
+PASS two RTP wraps, exact byte limit, oversized rejection, IPv4 validation
+PASS concurrent DESCRIBE, 10000 paired snapshots and controlled URLs
+PASS 500 empty late-lock and 500 caught-up wait shutdowns, fd delta 0
+PASS numeric bounds, UTF-8 and 472/473 prefix limit
+PASS 20 s expiry, 1999 blocked, two confirmed 2000 MiB samples
+PASS first freshly probed sample is immediately usable
+PASS 500 -> lost -> root-only 6000 blocked, readonly/EIO/sync fault, 10000 cached reads
+PASS path replaced, wrong mount identity, owner mode change, original directory recovery
+PASS sampler stop and descriptor release
+PASS exclusive create and no-replace publish
+PASS time/epoch/driver/packet gaps, multi-packet frame, sequence wrap, 3.2 s from IDR, eviction
+PASS three hits, negative, cooldown, same-frame priorities, manual extension, max events, IDR deadline
+PASS 1920x1080 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS 640x360 NV12 padded capacity, invalid geometry/length/clock, slot ownership
+PASS pending, generation, timestamp, age 200ms inclusive, clock loss, epoch, gap, uint32 wrap
+PASS side CSV exclusive rotation, 3 x 4096 row limit
+PASS result timestamps: negative, defer, accept, stale reject
+PASS main_samples=109 negative=52 wrong_timestamp=50 accepted_old=0 false_events=0 recovered_events=1 generations=3 children=0
+PASS latest15 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS latest sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS deadline100 sampled 3 hits, wrap, loss, break, age, generation, negative and unaccounted skip
+PASS producer_us=9 total_us=520504 refused_third=1 queued_during_sync=15
+PASS rkcam-evw-v1 sealed fd, two generations, short write, recovery, closed
+PASS atomic batch rollback, short write, ENOSPC, EIO, duplicate, wrong segment, byte/packet limits, timeout retry, no extra ack. dir=/tmp/segment-test-UIpVAK
+PASS readiness across same-PID exec, unrelated executable rejected
+PASS manual argv and siblings
+PASS detect argv and siblings
+PASS entrance argv and siblings
+PASS entrance30 alias, wrong FPS, unregistered archive and reserved port
+PASS 30 Hz default, 15 Hz actual source selects all latest frames
+PASS latest15 default only for entrance and reject incompatible evrec
+PASS four sampling policies recorded in argv
+PASS reject CAMERA_ROOT
+PASS reject SELFPATH_POLICY
+PASS reject EVREC_BIN
+PASS reject RTSP_PORT_OVERRIDE
+PASS reject CAMERA_RETENTION_ROOT
+PASS reject FRAME_METRICS
+PASS reject MAX_EVENTS
+PASS reject MAX_EVENTS
+PASS reject CAMERA_SOURCE_FPS
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_STORAGE
+PASS reject CAMERA_SD_UUID
+PASS strict profile, 486/489 rejected before mkdir, UTF-8 quotes accepted
+PASS S21 unit uses private archive, cross-release retention blocked
+PASS SD missing/wrong/readonly/root, tmpfs one-event limit
+PASS private retention and redirected helper rejection
+PASS result age: 200 ms limit, freshness, clock order, offline, recovery
+PASS readiness: identity, detection, freshness, storage, preroll, progress and 31 frame cadence
+PASS clients=2 decoded=90 frame_bytes=67562 peak_bytes=2026860 ticks=3000
+PASS raw raw-files
+PASS raw prepared
+PASS raw video
+PASS raw index
+PASS raw payload-sync
+PASS raw metadata
+PASS raw sealed
+PASS delivery mp4-temp
+PASS delivery output-intent
+PASS delivery mp4
+PASS delivery receipt-temp
+PASS delivery complete
+PASS delivery clear-raw
+PASS delivery clean
+PASS protect raw-hash
+PASS protect output-hash
+PASS protect collision
+PASS protect unknown-schema
+PASS protect linked
+PASS protect unproven
+PASS manual retry preserves history
+PASS invalid bitstream produces failed receipt without auto retry
+PASS keep, unknown, hardlink, symlink, hash, failed, unproven retiring, pending, lease
+PASS retire retire-proof
+PASS retire retiring
+PASS retire .json
+PASS retire .h264
+PASS retire .mp4
+PASS retire .packets.csv
+PASS 14 commit interruptions, 6 conflicts, 6 reclaim interruptions, repeat repair
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+PASS 40 jobs including disk overflow without recorder TERM
+PASS temporary retry, permanent hold survives restart
+PASS timeout reaped delivery group before retry
+PASS backlog byte limit paused new segments then resumed
+PASS repeated snapshots cannot refresh completion, writer resumes
+PASS managed restart found previous enrolled run
+PASS v1 prefix and v2 matched result ages via supervisor JSON
+PASS status version, length, pid, unread client, JSON progress and exit
+PASS duplicate rejected, SIGTERM drained in-flight delivery
+PASS unreleased recorder prevents new instance
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+PASS real consumer 33 complete, last from prepared, no recorder TERM
+PASS 83 open faults, copy and DMA-BUF, encoder before STREAMOFF, no auto-QBUF, borrowed fd retained
+PASS copy/shared/worker/pipeline: 94 injected failures, 48 scales, 21/21 releases, no live resources
+PASS legacy vs standalone: 20 cases, 510 boxes, exact class/coordinates/scores/peak; short and NaN rejected
+PASS wait / stop / budget / QBUF / IDR / stride / preroll
+PASS 100 mmap sessions, 800 initial queues, 800 returns, 0 extra ioctl, 100 closed fds
+PASS reject short input, prepare NV12 1920x1080 stride 2048 pts 900
+PASS exact MPP input, no premature/double QBUF, failed return drops both packets, copy and shared paths
+PASS worker fd3, scale before QBUF before infer, normal=1, offset/scale/QBUF/infer failures=0 packets
+PASS drain EAGAIN, fixed parity, 100ms age budget, failed skip QBUF, bad next, bounded at 4 slots
+PASS sync_delay_ms=500 rotate_us=2 append_31_us=64 queued_until_frame=91
+PASS 92 frames, 1 event, 2 segments, no deferred early request, serial gap refused after 60s
+PASS source 0..60 then 60..91, overlap exactly once, original trigger retained
+PASS schema 2 path/reason round trip, two segments, existing .part and racing .json untouched
+PASS: RTSP ring wrap, eviction, caught-up, socket inode queues, reused slot
+PASS: RKNN run/get waits, wake-to-run exclusion, post preemption, partial hooks, failed and lost calls
+PASS: RGA caller pairing, cross-window clipping, missing IRQ partner, detection timing, lost events
+PASS: journal PID and window, counter reset, result age, partial row, PID reuse

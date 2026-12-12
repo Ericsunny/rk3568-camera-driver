@@ -3,7 +3,9 @@
 #define EVREC_DETECT_PIPELINE_H
 #define DP_MAX_AGE_NS UINT64_C(200000000)
 static struct ep_queue g_dp;
+#ifndef ENTRANCE_NEXT
 static rknn_tensor_mem *g_dp_mem[EP_SLOTS];
+#endif
 static int g_dp_started;
 static uint64_t g_dp_eligible, g_dp_applied, g_dp_stale, g_dp_epoch_reject;
 static struct ep_job g_dp_previous;
@@ -17,10 +19,18 @@ static FILE *g_dp_csv, *g_dp_meta;
 static int dp_infer(int slot, const struct ep_job *job, struct ep_detection *d, void *unused)
 {
     (void)job; (void)unused;
+#ifdef ENTRANCE_NEXT
+    return detector_run(media_io->detection,slot,1,d);
+#else
     return npu_infer(g_dp_mem[slot]->virt_addr, g_dp_mem[slot], 1, d);
+#endif
 }
 static int dp_start(void)
 {
+#ifdef ENTRANCE_NEXT
+    char *path = NULL;
+    if (detector_prefill(media_io->detection,EP_SLOTS)) return -1;
+#else
     size_t size = (size_t)g_npu_w * g_npu_h * 3;
     int i;
     char *path = NULL;
@@ -35,6 +45,7 @@ static int dp_start(void)
         if (rknn_mem_sync(g_nctx, g_dp_mem[i], RKNN_MEMORY_SYNC_TO_DEVICE) != RKNN_SUCC)
             return -1;
     }
+#endif
     if (g_frame_metrics_path) {
         path = malloc(strlen(g_frame_metrics_path) + 32);
         g_dp_rows = calloc(EVM_CAPACITY, sizeof(*g_dp_rows));
@@ -51,6 +62,9 @@ static int dp_start(void)
 }
 static void dp_reset_streak(void)
 {
+#ifdef ENTRANCE_NEXT
+    g_new_episode = 0;
+#endif
     g_streak = 0; g_det_announced = 0; g_trigger = 0;
 }
 static int dp_drain(void)
@@ -90,6 +104,9 @@ static int dp_drain(void)
 }
 static int dp_stop(void)
 {
+#ifdef ENTRANCE_NEXT
+    const size_t ring_bytes = g_history.bytes;
+#endif
     struct ep_stats s;
     int failed;
     size_t i;
@@ -139,7 +156,9 @@ static int dp_stop(void)
 static void dp_release(void)
 {
     if (dp_stop()) fprintf(stderr, "pipeline cleanup reported failure\n");
+#ifndef ENTRANCE_NEXT
     if (g_dp_mem[1]) { rknn_destroy_mem(g_nctx, g_dp_mem[1]); g_dp_mem[1] = NULL; }
+#endif
     if (g_dp_csv) { fclose(g_dp_csv); g_dp_csv = NULL; }
     if (g_dp_meta) { fclose(g_dp_meta); g_dp_meta = NULL; }
     free(g_dp_rows); g_dp_rows = NULL;
@@ -171,8 +190,13 @@ static int dp_selfcheck(void)
         if (shared_cpu_sync(fd, DMA_BUF_SYNC_START | DMA_BUF_SYNC_WRITE)) goto done;
         dp_probe_fill(source, i);
         if (shared_cpu_sync(fd, DMA_BUF_SYNC_END | DMA_BUF_SYNC_WRITE) ||
+#ifdef ENTRANCE_NEXT
+            detector_scale(media_io->detection,mpp_buffer_get_ptr(source),1920,1080,1920,fd,0) ||
+            detector_run(media_io->detection,0,1,&expected[i])) goto done;
+#else
             rga_scale_to(mpp_buffer_get_ptr(source), 1920, 1080, 1920, fd, g_npu_rgb_mem) ||
             npu_infer(g_rgb, g_npu_rgb_mem, 1, &expected[i])) goto done;
+#endif
     }
     g_detect_pipeline = 1;
     if (dp_start()) goto done;
@@ -184,7 +208,11 @@ static int dp_selfcheck(void)
         if (slot < 0 || shared_cpu_sync(fd, DMA_BUF_SYNC_START | DMA_BUF_SYNC_WRITE)) goto done;
         dp_probe_fill(source, i);
         if (shared_cpu_sync(fd, DMA_BUF_SYNC_END | DMA_BUF_SYNC_WRITE) ||
+#ifdef ENTRANCE_NEXT
+            detector_scale(media_io->detection,mpp_buffer_get_ptr(source),1920,1080,1920,fd,slot)) goto done;
+#else
             rga_scale_to(mpp_buffer_get_ptr(source), 1920, 1080, 1920, fd, g_dp_mem[slot])) goto done;
+#endif
         job.seq = i; job.dq_ns = ep_now();
         if (ep_submit(&g_dp, slot, &job)) goto done;
         until = ep_now() + UINT64_C(5000000000);
@@ -206,7 +234,11 @@ static int dp_selfcheck(void)
             if (slot < 0 || shared_cpu_sync(fd, DMA_BUF_SYNC_START | DMA_BUF_SYNC_WRITE)) goto done;
             dp_probe_fill(source, i % 12);
             if (shared_cpu_sync(fd, DMA_BUF_SYNC_END | DMA_BUF_SYNC_WRITE) ||
+#ifdef ENTRANCE_NEXT
+                detector_scale(media_io->detection,mpp_buffer_get_ptr(source),1920,1080,1920,fd,slot)) goto done;
+#else
                 rga_scale_to(mpp_buffer_get_ptr(source), 1920, 1080, 1920, fd, g_dp_mem[slot])) goto done;
+#endif
             job.seq = 100 + i; job.dq_ns = ep_now();
             if (ep_submit(&g_dp, slot, &job)) goto done;
             usleep(20000);

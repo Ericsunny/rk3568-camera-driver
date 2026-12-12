@@ -1,0 +1,124 @@
+#include "backlog.h"
+#include "lease.h"
+#include "../../tools/camera_json.h"
+#include <algorithm>
+#include <cstring>
+#include <ctime>
+#include <set>
+namespace service {
+namespace fs=std::filesystem;
+using store::exists_at;
+static bool regular(const fs::path& file,struct stat& st,dev_t dev) {
+    return !lstat(file.c_str(),&st) && S_ISREG(st.st_mode) && st.st_uid==geteuid() &&
+           st.st_nlink==1 && !(st.st_mode&0022) && st.st_dev==dev;
+}
+
+Batch scan(const fs::path& root,const fs::path& live,bool managed,
+           const std::deque<Job>& active,const std::string& cursor,bool final) {
+    Batch reply;
+    const auto limit=capacity-active.size();
+    std::set<std::string> batch;
+    struct stat root_stat{};
+    retention::private_dir(root);
+    if (stat(root.c_str(),&root_stat)) throw std::runtime_error("cannot inspect storage");
+    auto now=time(nullptr);
+    for (const auto& j:active) if (j.tries>3) {
+        auto base=root/j.key;
+        auto stem=base.filename().string();
+        store::Lease lease(base.parent_path(),stem);
+        if (!exists_at(base.string()+".delivery.json") &&
+            !exists_at(base.parent_path()/".jobs"/(stem+".hold")))
+            lease.record(stem+".hold","delivery stopped after retry budget or validation error\n");
+    }
+    auto visit=[&](const fs::path& dir) {
+        store::validate_run(dir);
+        struct stat st{};
+        if (stat(dir.c_str(),&st) || st.st_dev!=root_stat.st_dev)
+            throw std::runtime_error("archive filesystem changed");
+        auto jobs=dir/".jobs";
+        if (!exists_at(jobs)) {
+            if (dir==live && final) for (auto& e:fs::directory_iterator(dir))
+                if (e.path().filename().string().rfind("event",0)==0) reply.orphan=1;
+            return;
+        }
+        if (dir==live && final) for (auto& e:fs::directory_iterator(dir)) {
+            auto n=e.path().filename().string();
+            auto stem=n.substr(0,n.find('.'));
+            if (!journal_valid_name(stem.c_str())) continue;
+            if (exists_at(jobs/(stem+".raw")) || exists_at(jobs/(stem+".output")) ||
+                exists_at(dir/(stem+".retiring")) || exists_at(dir/(stem+".delivery.json"))) continue;
+            if (n!=stem+".keep") reply.orphan=1;
+        }
+        for (auto& e:fs::directory_iterator(jobs)) {
+            auto n=e.path().filename().string();
+            auto dot=n.find('.');
+            if (dot==n.npos) continue;
+            auto stem=n.substr(0,dot),suffix=n.substr(dot);
+            if (suffix!=".raw" && suffix!=".output") continue;
+            if (!journal_valid_name(stem.c_str())) { ++reply.conflicts; continue; }
+            if (suffix==".output" && exists_at(jobs/(stem+".raw"))) continue;
+            if (exists_at(dir/(stem+".retiring")) || exists_at(jobs/(stem+".retire"))) continue;
+            auto path=dir/(stem+".json");
+            bool complete=exists_at(dir/(stem+".delivery.json"));
+            if (!exists_at(e.path())) continue; // concurrent commit cleanup
+            bool valid=regular(e.path(),st,root_stat.st_dev) && st.st_size>0 && st.st_size<65536;
+            auto stamp=st.st_mtime;
+            // The raw intent can precede publication of metadata. A lease
+            // distinguishes an active writer from a recoverable interruption.
+            if (complete) {
+                auto report=dir/(stem+".delivery.json");
+                if (!regular(report,st,root_stat.st_dev) || st.st_size>65536) valid=false;
+                else {
+                    try {
+                        std::ifstream in(report);
+                        auto j=camera::parse_json(std::string(std::istreambuf_iterator<char>(in),{}));
+                        if (j.at("status").text=="failed") { ++reply.conflicts; continue; }
+                        if (j.at("status").text!="complete") valid=false;
+                    } catch (...) { valid=false; }
+                }
+            }
+            if (!complete) {
+                ++reply.pending;
+                for (auto ext:{".part",".h264",".packets.part",".packets.csv",".pending.mp4",".mp4"}) {
+                    if (regular(dir/(stem+ext),st,root_stat.st_dev)) {
+                        auto bytes=static_cast<uint64_t>(st.st_size);
+                        reply.bytes+=std::min(bytes,UINT64_MAX-reply.bytes);
+                    }
+                }
+                if (stamp>0 && stamp<now) reply.oldest_seconds=std::max(reply.oldest_seconds,uint64_t(now-stamp));
+            }
+            if (!valid || exists_at(jobs/(stem+".hold"))) {
+                if (exists_at(e.path())) ++reply.conflicts;
+                continue;
+            }
+            auto key=managed ? dir.filename().string()+"/"+stem : stem;
+            if (!limit || key<=cursor ||
+                std::any_of(active.begin(),active.end(),[&](auto& j){return j.key==key;})) continue;
+            if (batch.size()==limit && key>*batch.rbegin()) { reply.more=1; continue; }
+            try {
+                store::Lease check(dir,stem);
+                if (!exists_at(path)) path=dir/(stem+".pending.json");
+                if (!regular(path,st,root_stat.st_dev) || st.st_size>65536) {
+                    ++reply.conflicts; continue;
+                }
+                std::ifstream in(path);
+                auto j=camera::parse_json(std::string(std::istreambuf_iterator<char>(in),{}));
+                if (j.at("schema").number()!=2 || j.at("write_error").type!=camera::Json::Bool ||
+                    j.at("write_error").boolean || fs::path(j.at("file").text).filename()!=stem+".h264")
+                    throw std::runtime_error("invalid sealed segment");
+            } catch (const store::Busy&) { continue; }
+              catch (const std::exception&) { ++reply.conflicts; continue; }
+            if (batch.size()==limit) { batch.erase(std::prev(batch.end())); reply.more=1; }
+            batch.insert(key);
+        }
+    };
+    if (!managed) visit(live);
+    else for (auto& entry:fs::directory_iterator(root))
+        if (retention::enrolled(entry.path())) visit(entry.path());
+    for (auto& key:batch) {
+        if (key.size()>=sizeof reply.keys[0]) throw std::runtime_error("invalid candidate key");
+        std::memcpy(reply.keys[reply.count++],key.c_str(),key.size()+1);
+    }
+    return reply;
+}
+}

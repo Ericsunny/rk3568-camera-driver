@@ -48,6 +48,8 @@ __pycache__/
 /camera_retention
 /resolve_camera
 /ioctlspy.so
+/build/entrance-next/
+/build/host-next/
 /mini3a/mini3a
 
 # push 前三查脚本:本地维护,不入库(含凭据匹配模式)

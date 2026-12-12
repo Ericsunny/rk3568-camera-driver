@@ -1,15 +1,23 @@
 name: host-static-checks
 on:
   push:
-    paths: [ 'tools/**', 'driver/**', 'mini3a/**', 'config/**', '.github/**' ]
+    paths: [ 'Makefile', 'src/**', 'tests/**', 'tools/**', 'web/monitor/**', 'deploy/entrance30/**', 'driver/**', 'mini3a/**', 'config/**', '.github/**' ]
   pull_request:
-    paths: [ 'tools/**', 'driver/**', 'mini3a/**', 'config/**', '.github/**' ]
+    paths: [ 'Makefile', 'src/**', 'tests/**', 'tools/**', 'web/monitor/**', 'deploy/entrance30/**', 'driver/**', 'mini3a/**', 'config/**', '.github/**' ]
 
 jobs:
   static:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Web monitor metrics and relay contracts
+        run: |
+          node --check web/monitor/public/app.js
+          node --test web/monitor/test.mjs
+
+      - name: Candidate launcher and host contracts
+        run: make -j2 test-entrance-next
 
       - name: rkcammon 构建与主机回归
         run: |
@@ -35,6 +43,15 @@ jobs:
           while IFS= read -r -d '' f; do
             shellcheck -S warning "$f" || true
           done < <(git ls-files -z '*.sh')
+
+      - name: RTSP dual client decode
+        run: make test-rtsp-clients
+
+      - name: Segment journal interruption and retention tests
+        run: make test-journal
+
+      - name: Supervisor progress, bounded queue and group shutdown
+        run: make test-supervision test-delivery-queue
 
       - name: python 语法检查(py_compile)
         run: |

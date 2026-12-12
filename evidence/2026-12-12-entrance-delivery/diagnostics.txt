@@ -1,0 +1,35 @@
+[storage-diagnostics/board/A.log]
+[null @ 0x558ac88e40] Application provided invalid, non monotonically increasing dts to muxer in stream 0: -1 >= -1
+
+[storage-diagnostics/board/probe.log]
+librga fail to get driver version! Compatibility mode will be enabled.
+
+[storage-diagnostics/board/rga.strace]
+ioctl(16</dev/rga<char 10:58>>, _IOC(_IOC_READ, 0x72, 0x1, 0x1c), 0x55c6b4e6a4) = -1 EINVAL (Invalid argument)
+ioctl(16</dev/rga<char 10:58>>, _IOC(_IOC_NONE, 0x60, 0x1b, 0), 0x55c6b4e620) = 0
+ioctl(16</dev/rga<char 10:58>>, _IOC(_IOC_NONE, 0x50, 0x17, 0), 0x7fe4bb29a0) = 0
+
+[entrance-s20/board/manual-decode.txt]
+dup_frames=0
+drop_frames=0
+dup_frames=0
+drop_frames=0
+frame=164
+dup_frames=0
+drop_frames=0
+progress=end
+
+[entrance-s21/rollback/s21-failed.log]
+[29130.583220] yckt camera_demo[1826335]: [camera_demo] candidate requires private CAMERA_RETENTION_ROOT
+[29130.591626] yckt systemd[1]: Failed to start Entrance H.264 recording and 15 Hz detection on the 30 FPS source.
+
+[entrance-s21/board/production-journal.log]
+[29301.900622] yckt camera_demo[1837973]: selfpath worker scan=neon policy=latest15
+[29302.002956] yckt camera_demo[1837973]: latest15 gen=1 phase=0
+[29302.051591] yckt camera_demo[1837926]: selfpath health=ok gen=1 pid=1837973 ns=29302051487906 epoch=1 driver=6 packet_ns=29301996899000 main_ns=29301996899000 result=accepted last_rx=29302051480906 last_valid=29302051481490 accepted=1
+[29306.964625] yckt camera_ready[1837877]: ready owner=1837873 instance=7900640839404214 recorder=1837926 completed=138 accepted=67 preroll=1 free_mb=2476 rtsp_frames=31
+
+[entrance-s21/board/command-panel.log]
+Result age src->ready 48.99 ms  src->accept 51.65 ms  ready->accept 2.66 ms  stale 0
+Result age src->ready 53.37 ms  src->accept 53.48 ms  ready->accept 0.11 ms  stale 0
+Result age src->ready 54.19 ms  src->accept 55.63 ms  ready->accept 1.44 ms  stale 0

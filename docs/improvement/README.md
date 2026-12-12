@@ -1,5 +1,7 @@
 # 性能改进与验证
 
+[重构版实现与编译](entrance-delivery.md) · [#68 验收与局限](../../evidence/2026-12-12-entrance-delivery/README.md) · [S22 网页监控](../../web/monitor/README.md)
+
 - [rkcammon 观测原理与数据入口](camera-perf-tool-design.md)
 - [正式服务监控开关对照](../../evidence/2026-12-09-rkcammon-on-off/README.md)
 - [零路和一路 RTSP/TCP 的逐帧延迟对照](../../evidence/2026-12-09-rkcammon-rtsp-load/README.md)

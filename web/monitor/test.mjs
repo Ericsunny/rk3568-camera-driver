@@ -18,6 +18,19 @@ function record(i, props={}, instance='10000000000000001') {
     frame,host:{probe:{left:0},cores:[0,1,2,3]}}).replace('"ID"',instance)
 }
 
+test('admission masks, delayed apply, recovery and counters',()=>{
+  const c=new Samples()
+  for(const [i,[wanted,applied]] of [[0,0],[1,0],[1,1],[2,2],[3,3],[0,3],[0,0]].entries()){
+    const s=JSON.parse(record(i,{admission:applied,preroll_ready:1,throttled:0,cooldown:0,open_reject:[1,2,3,4,5,6]}))
+    Object.assign(s,{schema_version:3,admission:wanted,blocked_ms:2000})
+    const g=c.decode(JSON.stringify(s)).sample.gate
+    assert.equal(g.allowed,!(wanted|applied))
+    assert.equal(g.mismatch,wanted!==applied)
+    assert.deepEqual(g.counters,[1,2,3,4,5,6])
+    assert.equal(g.seconds,2)
+  }
+})
+
 test('monotonic delta rates, exact instance keys and separate age clocks',()=>{
   const samples=new Samples()
   const first=samples.decode(record(1),0).sample

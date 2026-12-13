@@ -15,9 +15,10 @@ struct Job {
 struct Batch {
     uint64_t bytes=0, oldest_seconds=0, pending=0, conflicts=0;
     unsigned count=0, more=0, orphan=0;
+    uint64_t orphan_bytes=0, orphan_oldest=0;
     char keys[capacity][192]{};
 };
 Batch scan(const std::filesystem::path& root, const std::filesystem::path& live,
            bool managed, const std::deque<Job>& active, const std::string& cursor,
-           bool final);
+           bool final, bool audit=true);
 }

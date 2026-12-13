@@ -1,0 +1,28 @@
+6bab0a7 + PR26 review fixes / isolated VM, Linux host cases and AArch64 cross-build
+Linux x86_64
+9.4.0
+case=0 opened=1 sealed=1 failed=0
+case=1 opened=1 sealed=1 failed=0
+case=2 opened=1 sealed=1 failed=0
+case=3 opened=0 sealed=0 failed=0
+case=4 opened=0 sealed=0 failed=0
+case=5 opened=0 sealed=0 failed=0
+case=6 opened=0 sealed=0 failed=0
+case=7 opened=0 sealed=0 failed=0
+case=8 opened=1 sealed=1 failed=0
+case=9 opened=0 sealed=0 failed=0
+PASS v1 prefix and v2 matched result ages via supervisor JSON
+PASS inactive orphan group bytes=22866
+PASS 14 commit interruptions, 6 conflicts, 6 reclaim interruptions, repeat repair
+camera_demo: OK
+resolve_camera: OK
+camera_service: OK
+camera_delivery: OK
+camera_retention: OK
+evrec: OK
+rkcammon: OK
+camera_ready: OK
+config/final-demo.env: OK
+config/imx415-isp.env: OK
+config/imx415-isp-30.env: OK
+config/ov8858-isp.env: OK

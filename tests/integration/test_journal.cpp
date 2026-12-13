@@ -167,6 +167,33 @@ static void retire_test(const char *phase,unsigned serial) {
     assert(snapshot(dir)==after);
     std::cout<<"PASS retire "<<phase<<"\n";
 }
+#include "../../src/service/backlog.h"
+static void inactive_run() {
+    auto archive=root/"audit"/"recordings";
+    auto old=archive/"run-00000001",live=archive/"run-00000002";
+    fs::create_directories(old);
+    fs::create_directory(live);
+    std::ofstream(old/retention::marker)<<"";
+    std::ofstream(live/retention::marker)<<"";
+    record(old,"raw-files");
+    uint64_t bytes=0;
+    for (auto ext:{".part",".packets.part",".pending.json"}) bytes+=fs::file_size(old/(name+ext));
+    auto before=snapshot(old);
+    for (bool final:{false,true}) {
+        auto b=service::scan(archive,live,true,{},"",final);
+        assert(b.orphan==1 && b.orphan_bytes==bytes && !b.pending && !b.count && !b.conflicts);
+    }
+    assert(before==snapshot(old));
+    assert(!service::scan(archive,old,true,{},"",false).orphan);
+    assert(!service::scan(archive,live,true,{},"",false,false).orphan);
+    {
+        store::Lease busy(old,name);
+        assert(!service::scan(archive,live,true,{},"",false).orphan);
+    }
+    std::ofstream(old/(name+".retiring"))<<"";
+    assert(!service::scan(archive,live,true,{},"",false).orphan);
+    std::cout<<"PASS inactive orphan group bytes="<<bytes<<std::endl;
+}
 int main(int argc,char **argv) {
     assert(argc==4);
     umask(0077);
@@ -180,6 +207,7 @@ int main(int argc,char **argv) {
     fs::copy_file(argv[2],cleaner);
     sample=read_file(argv[3]);
     assert(!sample.empty());
+    inactive_run();
     std::cout<<"fixture="<<root<<std::endl;
     for (auto phase:{"raw-files","prepared","video","index","payload-sync","metadata","sealed"}) {
         auto dir=root/phase;

@@ -6,7 +6,8 @@ extern "C" {
 
 /* Local, same-build SOCK_SEQPACKET protocol. A counter is cumulative over a
  * recorder instance, except the sidepath fields which reset on generation. */
-enum { PROGRESS_VERSION=2, PROGRESS_FD=4, ADMISSION_BACKLOG=1, ADMISSION_WRITER=2 };
+enum { PROGRESS_VERSION=3, PROGRESS_FD=4, ADMISSION_BACKLOG=1, ADMISSION_WRITER=2 };
+enum open_reason { BLOCK_BACKLOG, BLOCK_WRITER, BLOCK_SPACE, BLOCK_PREROLL, BLOCK_COOLDOWN, BLOCK_CAPACITY, BLOCK_COUNT };
 enum recorder_phase { STARTING=1, CAPTURING, REOPENING, DRAINING };
 struct progress_sample {
     uint32_t version, size;
@@ -23,6 +24,8 @@ struct progress_sample {
     uint32_t encoder_failures, return_failures, packet_alloc_failures, preroll_ready;
     /* Append only. Everything above this boundary is the S20B v1 wire prefix. */
     uint64_t result_source_ns, result_ready_ns;
+    /* v3 extension. Counters count reasons, both admission bits can apply. */
+    uint64_t open_reject[BLOCK_COUNT], cooldown_until_ns, throttled;
 };
 struct admission {
     uint64_t instance;

@@ -173,6 +173,7 @@ void selfpath_tick(struct side_session *s, const struct side_config *cfg)
             s->pending=1;
             break;
         }
+        if (s->mode==SIDE_FIFO && d.result!=MATCH_ACCEPT) cfg->reset();
         if (s->mode!=SIDE_FIFO) {
             if (d.result==MATCH_ACCEPT) {
                 d.restart_streak=!fresh || !side_continues(&s->prior,s->mode,m.driver_seq,

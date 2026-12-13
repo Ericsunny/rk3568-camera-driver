@@ -5,6 +5,9 @@
 #include <cstring>
 #include <ctime>
 #include <set>
+#include <map>
+#include <optional>
+#include <iostream>
 namespace service {
 namespace fs=std::filesystem;
 using store::exists_at;
@@ -14,7 +17,7 @@ static bool regular(const fs::path& file,struct stat& st,dev_t dev) {
 }
 
 Batch scan(const fs::path& root,const fs::path& live,bool managed,
-           const std::deque<Job>& active,const std::string& cursor,bool final) {
+           const std::deque<Job>& active,const std::string& cursor,bool final,bool audit) {
     Batch reply;
     const auto limit=capacity-active.size();
     std::set<std::string> batch;
@@ -36,19 +39,45 @@ Batch scan(const fs::path& root,const fs::path& live,bool managed,
         if (stat(dir.c_str(),&st) || st.st_dev!=root_stat.st_dev)
             throw std::runtime_error("archive filesystem changed");
         auto jobs=dir/".jobs";
-        if (!exists_at(jobs)) {
-            if (dir==live && final) for (auto& e:fs::directory_iterator(dir))
-                if (e.path().filename().string().rfind("event",0)==0) reply.orphan=1;
-            return;
+        if ((dir!=live && audit) || (dir==live && final)) {
+            // A crash before journal_prepare leaves several files per stem.
+            // Never enqueue or repair these files, even when the journal is absent.
+            std::map<std::string,std::vector<fs::path>> groups;
+            for (auto& e:fs::directory_iterator(dir)) {
+                auto n=e.path().filename().string();
+                auto stem=n.substr(0,n.find('.'));
+                if (journal_valid_name(stem.c_str()) && n!=stem+".keep")
+                    groups[stem].push_back(e.path());
+            }
+            for (auto& [stem,paths]:groups) {
+                auto claimed=[&] {
+                    return exists_at(jobs/(stem+".raw")) || exists_at(jobs/(stem+".output")) ||
+                        exists_at(dir/(stem+".retiring")) || exists_at(dir/(stem+".delivery.json"));
+                };
+                if (claimed()) continue;
+                std::optional<store::Lease> guard;
+                try {
+                    if (exists_at(jobs/(stem+".lock"))) guard.emplace(dir,stem);
+                } catch (const store::Busy&) { continue; }
+                if (claimed()) continue;
+                bool found=false;
+                for (const auto& path:paths) {
+                    if (!regular(path,st,root_stat.st_dev)) {
+                        if (exists_at(path)) ++reply.conflicts;
+                        continue;
+                    }
+                    found=true;
+                    reply.orphan_bytes+=std::min(uint64_t(st.st_size),UINT64_MAX-reply.orphan_bytes);
+                    if (st.st_mtime>0 && st.st_mtime<now)
+                        reply.orphan_oldest=std::max(reply.orphan_oldest,uint64_t(now-st.st_mtime));
+                }
+                if (found) {
+                    ++reply.orphan;
+                    std::cerr<<"[orphan] review with camera_delivery --plan "<<dir<<" stem="<<stem<<"\n";
+                }
+            }
         }
-        if (dir==live && final) for (auto& e:fs::directory_iterator(dir)) {
-            auto n=e.path().filename().string();
-            auto stem=n.substr(0,n.find('.'));
-            if (!journal_valid_name(stem.c_str())) continue;
-            if (exists_at(jobs/(stem+".raw")) || exists_at(jobs/(stem+".output")) ||
-                exists_at(dir/(stem+".retiring")) || exists_at(dir/(stem+".delivery.json"))) continue;
-            if (n!=stem+".keep") reply.orphan=1;
-        }
+        if (!exists_at(jobs)) return;
         for (auto& e:fs::directory_iterator(jobs)) {
             auto n=e.path().filename().string();
             auto dot=n.find('.');

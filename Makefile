@@ -281,7 +281,7 @@ test-journal: $(HOST_NEXT)/volume.o $(HOST_NEXT)/journal.o
 	$(HOST_CC) -O1 -Wall -Wextra -Werror -DENTRANCE_TEST_CRASH -c src/storage/segment_io.c -o $(HOST_NEXT)/test-commit.o
 	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tools/camera_delivery.cpp src/service/reconcile.cpp $^ -o $(HOST_NEXT)/delivery-crash
 	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tools/camera_retention.cpp $^ -o $(HOST_NEXT)/retention-crash
-	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tests/integration/test_journal.cpp $(HOST_NEXT)/test-commit.o $^ -o $(HOST_NEXT)/test_journal
+	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tests/integration/test_journal.cpp src/service/backlog.cpp $(HOST_NEXT)/test-commit.o $^ -o $(HOST_NEXT)/test_journal
 	ffmpeg -nostdin -loglevel error -y -f lavfi -i testsrc2=size=192x128:rate=25 -frames:v 1 -c:v libx264 -preset ultrafast -f h264 $(HOST_NEXT)/tiny.h264
 	timeout 180 $(HOST_NEXT)/test_journal $(HOST_NEXT)/delivery-crash $(HOST_NEXT)/retention-crash $(HOST_NEXT)/tiny.h264
 
@@ -289,6 +289,10 @@ test-event-media: test-entrance-sdk $(HOST_NEXT)/camera_delivery
 	ffmpeg -nostdin -loglevel error -y -f lavfi -i testsrc2=size=1280x720:rate=15 \
 		-frames:v 1 -c:v libx264 -preset ultrafast -qp 16 -f h264 $(HOST_NEXT)/event-idr.h264
 	$(HOST_NEXT)/test_event_json $(HOST_NEXT)/event-idr.h264
+	$(HOST_CC) $(SDK_HOST_FLAGS) -DENTRANCE_NEXT tests/unit/test_confirmation.c src/storage/volume.c \
+		$(EVENT_SRC) $(WRITER_SRC) src/detect/selfpath.c src/detect/result_match.c \
+		-Wl,--gc-sections,--wrap=clock_gettime -lm -o $(HOST_NEXT)/test_confirmation
+	for mode in 0 1 2 3 4 5 6 7 8 9; do timeout 10 $(HOST_NEXT)/test_confirmation $(HOST_NEXT)/event-idr.h264 $$mode || exit 1; done
 
 spy: ioctlspy.so
 

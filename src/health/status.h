@@ -11,13 +11,14 @@
 // Linux local ABI only. One immutable snapshot per connection, no requests.
 // A mismatched schema, length, process or uid must never be interpreted.
 namespace status_v2 {
-constexpr uint32_t schema=2;
+constexpr uint32_t schema=3;
 struct Snapshot {
     uint32_t schema_version, length;
     int32_t owner, recorder;
     uint64_t instance, now_ns, pending, pending_bytes, oldest_s, conflicts;
     uint32_t queued, peak, delivered, errors, retries, closing, admission, scanning;
     progress_sample frame;
+    uint64_t blocked_since_ns=0,orphans=0,orphan_bytes=0,orphan_oldest_s=0;
 };
 inline socklen_t address(sockaddr_un& a, pid_t owner, unsigned version=schema) {
     a.sun_family=AF_UNIX;
@@ -40,7 +41,9 @@ constexpr size_t v1_frame=offsetof(progress_sample,result_source_ns);
 constexpr size_t v1_size=offsetof(Snapshot,frame)+v1_frame;
 static_assert(v1_frame==368 && v1_size==464, "S20B wire layout changed");
 struct Publisher {
-    camera::UniqueFd current, legacy;
+    camera::UniqueFd current, previous, legacy;
+    static constexpr size_t v2_size=offsetof(Snapshot,frame)+offsetof(progress_sample,open_reject);
+    static_assert(v2_size==480 && sizeof(Snapshot)==576, "status compatibility");
     static bool bind_local(camera::UniqueFd& socket,unsigned version) {
         sockaddr_un a{};
         auto len=address(a,getpid(),version);
@@ -53,22 +56,22 @@ struct Publisher {
     }
     bool open_local() {
         if (!bind_local(current,schema)) return false;
-        return bind_local(legacy,1);
+        return bind_local(previous,2) && bind_local(legacy,1);
     }
-    static void serve(int fd,const Snapshot& value,bool compat) {
+    static void serve(int fd,const Snapshot& value,unsigned compat) {
         for (int i=0;fd>=0 && i<4;++i) {
             int client=accept4(fd,nullptr,nullptr,SOCK_CLOEXEC|SOCK_NONBLOCK);
             if (client<0) break;
             if (peer(client)) {
                 if (compat) {
                     Snapshot old=value;
-                    old.schema_version=1;
-                    old.length=v1_size;
+                    old.schema_version=compat;
+                    old.length=compat==1 ? v1_size : v2_size;
                     if (old.frame.serial) {
-                        old.frame.version=1;
-                        old.frame.size=v1_frame;
+                        old.frame.version=compat;
+                        old.frame.size=old.length-offsetof(Snapshot,frame);
                     }
-                    (void)send(client,&old,v1_size,MSG_DONTWAIT|MSG_NOSIGNAL);
+                    (void)send(client,&old,old.length,MSG_DONTWAIT|MSG_NOSIGNAL);
                 } else (void)send(client,&value,sizeof value,MSG_DONTWAIT|MSG_NOSIGNAL);
             }
             close(client);
@@ -76,7 +79,8 @@ struct Publisher {
     }
     void publish(const Snapshot& value) {
         serve(current.get(),value,false);
-        serve(legacy.get(),value,true);
+        serve(previous.get(),value,2);
+        serve(legacy.get(),value,1);
     }
 };
 inline bool valid(const Snapshot& s, pid_t pid) {

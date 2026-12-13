@@ -63,6 +63,7 @@ static int dp_start(void)
 static void dp_reset_streak(void)
 {
 #ifdef ENTRANCE_NEXT
+    g_confirmed = (struct confirmation){0};
     g_new_episode = 0;
 #endif
     g_streak = 0; g_det_announced = 0; g_trigger = 0;

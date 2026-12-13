@@ -378,6 +378,8 @@ static void print_status(const status_v2::Snapshot& s, const string& host = {}) 
     o<<",\"retries\":"<<s.retries;
     o<<",\"closing\":"<<s.closing;
     o<<",\"admission\":"<<s.admission;
+    o<<",\"blocked_ms\":"<<(s.blocked_since_ns && s.now_ns>=s.blocked_since_ns ? (s.now_ns-s.blocked_since_ns)/1000000 : 0);
+    o<<",\"orphans\":"<<s.orphans<<",\"orphan_bytes\":"<<s.orphan_bytes<<",\"orphan_oldest_s\":"<<s.orphan_oldest_s;
     o<<",\"scanning\":"<<s.scanning;
     o<<",\"rss_kib\":"<<rss<<",\"fds\":"<<fds<<",\"max_temp_mc\":"
      <<(temp==LONG_MIN ? "null" : std::to_string(temp));
@@ -417,6 +419,10 @@ static void print_status(const status_v2::Snapshot& s, const string& host = {}) 
     o<<",\"segment\":"<<p.segment;
     o<<",\"trigger_seq\":"<<p.trigger_seq;
     o<<",\"admission\":"<<p.admission;
+    o<<",\"cooldown\":"<<(p.cooldown_until_ns>s.now_ns ? 1 : 0)<<",\"throttled\":"<<p.throttled;
+    o<<",\"open_reject\":[";
+    for (unsigned i=0;i<BLOCK_COUNT;++i) o<<(i?",":"")<<p.open_reject[i];
+    o<<"]";
     o<<",\"free_mb\":"<<p.free_mb;
     o<<",\"preroll_ready\":"<<p.preroll_ready;
     o<<",\"admitted\":"<<p.admitted;

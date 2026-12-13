@@ -40,7 +40,7 @@ const phases=[
   ['post_ms','后处理墙钟'],['post_cpu_ms','后处理 CPU'],['wait_ms','NPU 等待'],['rga','RGA 忙碌估计']
 ]
 const fields={
-  storageList:{volume:'eMMC 状态',free:'可用空间',recording:'事件录像',queue:'待写入数据',deliveries:'已交付 / 待交付',clients:'RTSP 客户端',lagPackets:'预览滞后包数'},
+  storageList:{admit:'新开段准入',blocks:'要求 / 已应用 · 禁止时长',reasons:'原因与拒绝次数',orphans:'未决段 / 字节',volume:'eMMC 状态',free:'可用空间',recording:'事件录像',queue:'待写入数据',deliveries:'已交付 / 待交付',clients:'RTSP 客户端',lagPackets:'预览滞后包数'},
   videoList:{mainFps:'主路采集',sideFps:'副路采集',loss:'ISP 丢帧（主 / 副）',gaps:'主路序号缺口次数',encoder:'编码失败',returns:'回队失败'},
   detectList:{received:'收到结果',accepted:'已接受',positive:'命中结果',stale:'年龄检查拒绝',mismatch:'其他匹配拒绝',gen:'检测代次'},
   deliveryList:{sealed:'已封段',failed:'封段失败',errors:'交付错误',retries:'交付重试',refused:'拒绝开段',skipped:'预览跳过'}
@@ -246,7 +246,15 @@ function renderReadings(r){
   text('volume',['未知','可写','空间不足','不可用'][f.volume]||'—')
   $('volume').classList.toggle('alarm',!!r && f.volume!==1)
   text('free',fmt(f.free,0,' MiB'))
-  text('recording',!r?'—':f.busy||f.event?'写入中':'空闲')
+  text('recording',!r?'—':f.busy||f.event?'写入中':'未写入')
+  const g=r?f.gate:null
+  text('admit',g?.allowed==null?'未知':g.allowed?'允许':'禁止')
+  $('admit').classList.toggle('alarm',g?.allowed===false)
+  text('blocks',g?(g.wanted??'—')+' / '+(g.applied??'—')+(g.mismatch?' 待同步':'')+' · '+fmt(g.seconds,1,' s'):'—')
+  text('reasons',g?['积压','写停滞','空间','预录','冷却','写入器'].map((n,i)=>
+    (g.blocked[i]?'●':'')+n+' '+(g.counters?.[i]??'—')).join(' · '):'—')
+  text('orphans',g?.orphans==null?'—':g.orphans+' / '+g.bytes)
+  $('orphans').classList.toggle('alarm',g?.orphans>0)
   text('queue',finite(f.queue)?fmt(f.queue/1024,1,' KiB'):'—')
   text('deliveries',r?count(f.delivery)+' / '+count(f.pending):'—')
   text('mainFps',fmt(f.main?.fps,1,' fps'))

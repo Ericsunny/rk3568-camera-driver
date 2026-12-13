@@ -64,6 +64,9 @@ static struct progress_channel monitor;
 static struct preroll g_history;
 static struct event_policy g_policy;
 static int g_new_episode;
+#if defined(HAVE_RKNN) && defined(HAVE_RGA)
+static struct confirmation g_confirmed;
+#endif
 static struct volume g_volume;
 static struct progress_guard g_progress;
 #endif
@@ -1420,10 +1423,10 @@ static struct side_config side_cfg;
 static void side_apply(const struct ep_detection *d, const struct main_sample *src, uint64_t now)
 {
 	npu_apply(d);
-	if (d->hit && g_trigger && g_streak >= g_det_frames) {
-		g_dp_trigger_source = (struct ep_job){.epoch=src->epoch, .seq=src->seq, .driver_seq=src->driver_seq};
-		g_dp_trigger_applied_ns = now;
-	}
+	if (d->hit && g_trigger && g_streak >= g_det_frames && !g_confirmed.accepted)
+		g_confirmed = (struct confirmation){src->epoch, side.generation, src->seq,
+			src->driver_seq, src->stamp_ns, now, g_new_episode};
+	g_trigger = g_new_episode = 0;
 }
 
 static void side_tick(void) { selfpath_tick(&side, &side_cfg); }
@@ -2437,6 +2440,7 @@ static void report_progress(unsigned phase)
 	if (!monitor.pending && now<monitor.next_ns && phase==monitor.latest.phase) return;
 	struct progress_sample *p=&monitor.latest;
 	p->epoch=g_capture_epoch;
+	p->cooldown_until_ns=g_policy.cooldown_until_ns;
 	p->dq_ns=g_progress.last_valid_dq_ns;
 	p->event=g_ev_event_id;
 	p->segment=g_ev_segment;
@@ -2448,6 +2452,9 @@ static void report_progress(unsigned phase)
 		p->admitted=g_writer.next_ticket;
 		p->opened=g_writer.opened;
 		p->refused=g_writer.refused;
+		p->throttled=g_writer.throttled &&
+			(g_writer.bytes>g_writer.max_bytes/2 || g_writer.count>g_writer.max_count/2 ||
+			 g_writer.slot[0].error || g_writer.slot[1].error);
 		p->seal_ns=g_writer.seal_ns;
 		p->queue_bytes=g_writer.bytes;
 		p->queue_peak=g_writer.peak_bytes;
@@ -2528,6 +2535,18 @@ static enum tick_result event_tick(struct event_runtime *run, unsigned frame_seq
 		run->trig_mtime = st.st_mtim;
 		g_trigger = 1;
 	}
+#if defined(HAVE_RKNN) && defined(HAVE_RGA)
+	if (g_side_dev && g_confirmed.accepted) {
+		struct confirmation c;
+		if (consume_confirmation(&g_confirmed,g_capture_epoch,side.generation,
+		                         now_ns,MATCH_AGE_NS,&c) && g_side_available) {
+			g_dp_trigger_source = (struct ep_job){.epoch=c.epoch,.seq=c.seq,.driver_seq=c.driver};
+			g_dp_trigger_applied_ns = c.accepted;
+			g_trigger = 1;
+			g_new_episode = c.episode;
+		} else fprintf(stderr,"event cancelled source=%u stale or invalid session\n",c.driver);
+	}
+#endif
 	int request = g_trigger;
 	if (request) g_trigger = 0;
 	int due = ev_active() && g_max_event_sec > 0 &&
@@ -2554,11 +2573,16 @@ static enum tick_result event_tick(struct event_runtime *run, unsigned frame_seq
 		return g_max_events && g_events>=g_max_events ? TICK_MAX : TICK_OK;
 	}
 	if (decision.action == EVENT_REJECT) {
+		unsigned reason = !strcmp(decision.reason,"cooldown") ? BLOCK_COOLDOWN :
+		                  !strcmp(decision.reason,"disk_low") ? BLOCK_SPACE : BLOCK_PREROLL;
+		++monitor.latest.open_reject[reason];
 		fprintf(stderr, "event rejected reason=%s epoch=%u driver=%u pre=%s\n",
 			decision.reason, tail->epoch, tail->driver_seq,
 			run->pre_ready ? "ready" : preroll_reason(gap));
 	} else if (decision.action == EVENT_OPEN) {
 		if (monitor.latest.admission) {
+			if (monitor.latest.admission & ADMISSION_BACKLOG) ++monitor.latest.open_reject[BLOCK_BACKLOG];
+			if (monitor.latest.admission & ADMISSION_WRITER) ++monitor.latest.open_reject[BLOCK_WRITER];
 			fprintf(stderr,"event rejected reason=admission flags=%u seq=%u\n",
 				monitor.latest.admission,frame_seq);
 			return TICK_OK;
@@ -2574,6 +2598,7 @@ static enum tick_result event_tick(struct event_runtime *run, unsigned frame_seq
 		run->trig_ts = tail->ts_ms;
 		g_pre_seq = ring_at(pre_i)->seq;
 		if (g_wait_for_key || start_segment(run,pre_i,0)) {
+			++monitor.latest.open_reject[g_wait_for_key ? BLOCK_PREROLL : BLOCK_CAPACITY];
 			fprintf(stderr,"event rejected reason=writer_unavailable epoch=%u seq=%u\n",tail->epoch,tail->seq);
 			return TICK_OK;
 		}

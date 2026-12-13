@@ -3,6 +3,23 @@
 const valid = value => Number.isFinite(value) && value >= 0
 const round = n => valid(n) ? +n.toFixed(2) : null
 
+// Admission is independent of capture health and of an already open segment.
+export function admission(s,f,volume) {
+  const mask=v=>Number.isInteger(v)&&v>=0&&v<=3
+  const count=v=>Number.isSafeInteger(v)&&v>=0
+  const known=mask(s.admission)&&mask(f.admission)
+  const flags=known?s.admission|f.admission:0
+  const blocked=[flags&1,flags&2,volume>1,f.preroll_ready===0,f.cooldown===1,f.throttled===1]
+  const complete=known && volume===1 && f.preroll_ready===1 && f.cooldown===0 && f.throttled===0
+  const counts=f.open_reject
+  return {wanted:mask(s.admission)?s.admission:null,applied:mask(f.admission)?f.admission:null,
+    mismatch:known&&s.admission!==f.admission,
+    allowed:blocked.some(Boolean)?false:complete?true:null,blocked:blocked.map(Boolean),
+    seconds:count(s.blocked_ms)?s.blocked_ms/1000:null,
+    counters:Array.isArray(counts)&&counts.length===6&&counts.every(count)?counts:null,
+    orphans:count(s.orphans)?s.orphans:null,bytes:count(s.orphan_bytes)?s.orphan_bytes:null}
+}
+
 export class Samples {
   recent = []
   reset() { this.recent = [] }
@@ -12,7 +29,7 @@ export class Samples {
     const s = JSON.parse(line.replace(/"instance":(\d+)/, '"instance":"$1"'))
     if (s.unavailable) { this.reset(); return {state:'waiting'} }
     const {frame:f,host:h} = s
-    if (s.schema_version !== 2 || !s.instance || !f || !h?.probe ||
+    if (![2,3].includes(s.schema_version) || !s.instance || !f || !h?.probe ||
         !Array.isArray(h.cores) || !Array.isArray(f.reject) ||
         ![s.now_ns, f.sent_ns, f.serial, f.completed, f.accepted, f.received, f.stale].every(valid) ||
         f.received < f.accepted || f.sent_ns > s.now_ns || f.stale !== f.reject[1])
@@ -41,6 +58,7 @@ export class Samples {
     const age = a && f.health === 1 && f.valid_ns <= f.sent_ns && s.now_ns-f.valid_ns <= 2e9 ? a : null
     const volumeFresh = f.volume_sample_ms > 0 && Math.abs(s.now_ns/1e6 - f.volume_sample_ms) <= 20000
     return {state:'live', sample:{
+      gate:admission(s,f,volumeFresh ? f.volume_state : 0),
       at, key, owner:s.owner, pid:s.recorder, epoch:f.epoch, generation:f.generation,
       fps, hz, seconds:round(seconds), completed:f.completed, received:f.received,
       accepted:f.accepted, positive:f.positive, stale:f.stale, rejected:f.reject, gaps:f.gaps,

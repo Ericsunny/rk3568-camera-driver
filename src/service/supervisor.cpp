@@ -116,7 +116,8 @@ struct Supervisor {
     std::deque<Job> jobs;
     std::string cursor;
     Batch last{};
-    bool scan_final=false;
+    bool scan_final=false, audit_archive=true;
+    uint64_t next_audit=0,blocked_since=0;
     unsigned retiring=0;
     pid_t service_pid=getpid();
 
@@ -235,6 +236,7 @@ struct Supervisor {
     void start_scan() {
         result.open_pair();
         scan_final=finished;
+        audit_archive=finished || now_ns()>=next_audit;
         retiring=0;
         for (auto& j:jobs) if (j.tries>3) { j.tries=5; ++retiring; }
         pid_t child=fork();
@@ -246,7 +248,7 @@ struct Supervisor {
                 if (!volume_same(dir.c_str(),run.identity) ||
                     (managed && !volume_same(root.c_str(),storage.identity)))
                     throw std::runtime_error("volume changed");
-                auto b=scan(root,dir,managed,jobs,cursor,scan_final);
+                auto b=scan(root,dir,managed,jobs,cursor,scan_final,audit_archive);
                 auto n=send(result.child.get(),&b,sizeof b,MSG_NOSIGNAL|MSG_DONTWAIT);
                 _exit(n==sizeof b ? 0 : 1);
             } catch (const std::exception& e) {
@@ -280,12 +282,22 @@ struct Supervisor {
             for (auto it=jobs.begin();it!=jobs.end();) {
                 if (it->tries==5) it=jobs.erase(it); else ++it;
             }
+            if (audit_archive) {
+                next_audit=now+60*second;
+                if (b.orphan || last.orphan)
+                    std::cerr<<"[scan] orphan="<<b.orphan<<" orphan_bytes="<<b.orphan_bytes
+                             <<" oldest_s="<<b.orphan_oldest<<"\n";
+            } else {
+                b.orphan=last.orphan;
+                b.orphan_bytes=last.orphan_bytes;
+                b.orphan_oldest=last.orphan_oldest;
+            }
             if (scan_final && b.orphan) failed=true;
             const auto blocked=b.bytes>=retention_budget;
             if (blocked!=bool(flags&ADMISSION_BACKLOG) || b.conflicts!=last.conflicts)
                 std::cerr<<"[scan] bytes="<<b.bytes<<" conflicts="<<b.conflicts<<" admission_block="<<blocked<<"\n";
             if (blocked) flags|=ADMISSION_BACKLOG; else flags&=~ADMISSION_BACKLOG;
-            if (b.count || b.pending!=last.pending || b.orphan)
+            if (b.count || b.pending!=last.pending || (audit_archive && b.orphan))
                 std::cerr<<"[scan] disk="<<b.pending<<" admit="<<b.count<<" existing="<<jobs.size()
                          <<" more="<<b.more<<" orphan="<<b.orphan<<"\n";
             for (unsigned i=0;i<b.count;i++) jobs.push_back(Job{b.keys[i]});
@@ -382,6 +394,12 @@ struct Supervisor {
             service_pid,recorder.pid,instance,now_ns(),last.pending,last.bytes,last.oldest_seconds,
             last.conflicts,static_cast<unsigned>(jobs.size()),peak,delivered,errors,retries,
             closing,flags,scanner.active(),sample};
+        if (!(flags | sample.admission)) blocked_since=0;
+        else if (!blocked_since) blocked_since=view.now_ns;
+        view.blocked_since_ns=blocked_since;
+        view.orphans=last.orphan;
+        view.orphan_bytes=last.orphan_bytes;
+        view.orphan_oldest_s=last.orphan_oldest;
         publisher.publish(view);
     }
 

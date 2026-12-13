@@ -257,6 +257,13 @@ void exercise(const fs::path& root,const fs::path& service,const std::string& mo
     assert(prefix.schema_version==1 && prefix.length==464 && prefix.owner==observed &&
            prefix.frame.version==1 && prefix.frame.size==368 && prefix.frame.completed);
     close(legacy);
+    int v2=status_v2::endpoint();
+    auto l2=status_v2::address(a,observed,2);
+    assert(!connect(v2,reinterpret_cast<sockaddr*>(&a),l2));
+    pollfd p2{v2,POLLIN,0};
+    assert(poll(&p2,1,1000)>0 && recv(v2,&prefix,sizeof prefix,MSG_TRUNC)==480);
+    assert(prefix.schema_version==2 && prefix.length==480 && prefix.frame.version==2 && prefix.frame.size==384);
+    close(v2);
     auto len=status_v2::address(a,observed);
     int slow=status_v2::endpoint();
     assert(!connect(slow,reinterpret_cast<sockaddr*>(&a),len));
@@ -268,7 +275,7 @@ void exercise(const fs::path& root,const fs::path& service,const std::string& mo
     auto cut=rows.out.find('\n');
     assert(cut!=rows.out.npos);
     auto a1=parse_json(rows.out.substr(0,cut)), a2=parse_json(rows.out.substr(cut+1));
-    assert(a1.at("schema_version").number()==2 && a1.at("owner").number()==observed &&
+    assert(a1.at("schema_version").number()==3 && a1.at("owner").number()==observed &&
            a2.at("frame").at("completed").number()>a1.at("frame").at("completed").number());
     const auto& frame=a2.at("frame");
     const auto& age=frame.at("result_age");

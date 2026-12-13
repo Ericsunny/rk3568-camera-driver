@@ -9,6 +9,24 @@ struct event_policy {
     uint64_t last_hit_ns, cooldown_until_ns, idr_deadline_ns;
     unsigned ended, gap_rejections, suppressed, merged;
 };
+/* One unconsumed decision per main tick. A negative ends a streak, but
+ * only a discontinuity or expiry invalidates an already qualified source. */
+struct confirmation {
+    uint32_t epoch, generation, seq, driver;
+    uint64_t stamp, accepted;
+    int episode;
+};
+static inline int consume_confirmation(struct confirmation *pending,
+        unsigned epoch, unsigned generation, uint64_t now, uint64_t limit,
+        struct confirmation *out)
+{
+    *out = *pending;
+    *pending = (struct confirmation){0};
+    return out->accepted && out->epoch == epoch && out->generation == generation &&
+           out->stamp && out->stamp <= out->accepted && out->accepted <= now &&
+           now - out->stamp <= limit;
+}
+
 struct event_input {
     uint64_t now_ns, hit_ns, post_ns, idr_wait_ns;
     int stop, fault, writable, ready, unavailable;

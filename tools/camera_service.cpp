@@ -1,7 +1,15 @@
 // Supervise evrec and deliver finished events without blocking capture.
+#ifdef ENTRANCE_NEXT
+#include "../src/service/supervisor.h"
+int main(int argc, char **argv) { return service::supervise(argc,argv); }
+#else
 #include "camera_json.h"
 #include "camera_process.h"
 #include "camera_retention.h"
+#ifdef ENTRANCE_NEXT
+#include "../src/config/candidate.h"
+#include "../src/storage/volume.h"
+#endif
 #include <algorithm>
 #include <deque>
 #include <filesystem>
@@ -42,6 +50,15 @@ int main(int argc,char** argv) {
     fs::path dir=fs::absolute(argv[1]);
     fs::path exe=fs::canonical("/proc/self/exe");
     fs::path delivery=exe.parent_path()/"camera_delivery";
+#ifdef ENTRANCE_NEXT
+    try {
+        candidate::check_package(exe.parent_path(),argv[3]);
+        candidate::check_output(exe.parent_path(),dir);
+    } catch (const std::exception& e) {
+        std::cerr << "[service] " << e.what() << '\n';
+        return 1;
+    }
+#endif
     struct sigaction sa{}; sa.sa_handler=on_signal; sigemptyset(&sa.sa_mask);
     sigaction(SIGINT,&sa,nullptr); sigaction(SIGTERM,&sa,nullptr);
     std::vector<std::string> command;
@@ -56,6 +73,27 @@ int main(int argc,char** argv) {
     auto sweep_at=Clock::now();
     fs::path delivering;
     try {
+#ifdef ENTRANCE_NEXT
+        unsigned minimum = VOL_LIMIT_MB;
+        for (size_t i=1; i<command.size(); ++i) {
+            if (command[i]!="--disk-min-mb") continue;
+            if (++i==command.size() || !recorder_number("--disk-min-mb",command[i].c_str()))
+                throw std::runtime_error("invalid recording watermarks");
+            minimum=std::stoul(command[i]);
+        }
+        volume run{}, store{};
+        if (volume_open(&run,dir.c_str(),minimum) ||
+            setenv("ENTRANCE_RUN_IDENTITY",run.identity,1) ||
+            setenv("ENTRANCE_VOLUME_MIN_MB",std::to_string(minimum).c_str(),1))
+            throw std::runtime_error("recording directory preflight failed");
+        if (archive && (volume_open(&store,archive,minimum) ||
+                        setenv("ENTRANCE_ARCHIVE_IDENTITY",store.identity,1)))
+            throw std::runtime_error("archive preflight failed");
+        auto present = [&]() {
+            return volume_same(dir.c_str(),run.identity) &&
+                   (!archive || volume_same(archive,store.identity));
+        };
+#endif
         if(archive) {
             sweep_seconds=retention::Policy{}.interval;
             if(access((exe.parent_path()/"camera_retention").c_str(),X_OK))
@@ -128,12 +166,21 @@ int main(int argc,char** argv) {
                     sweep_at=Clock::now()+std::chrono::seconds(sweep_seconds);
                 } else if(done<0 && errno!=EINTR) throw std::runtime_error("retention wait failed");
             }
+#ifdef ENTRANCE_NEXT
+            if (!present()) {
+                std::this_thread::sleep_for(std::chrono::milliseconds(200));
+                continue;
+            }
+#endif
             if(archive && cleaner<0 && !stopping && Clock::now()>=sweep_at)
                 cleaner=spawn({(exe.parent_path()/"camera_retention").string(),archive},-1,-1,true);
             scan(false); step(); std::this_thread::sleep_for(std::chrono::milliseconds(200));
         }
         if(cleaner>0 && !terminate_group(cleaner)) throw std::runtime_error("retention helper did not exit");
         cleaner=-1;
+#ifdef ENTRANCE_NEXT
+        if (!present()) throw std::runtime_error("volume changed, leaving delivery pending");
+#endif
         scan(true); auto deadline=Clock::now()+std::chrono::seconds(120);
         while(worker>0 || !pending.empty()) {
             if(Clock::now()>deadline) throw std::runtime_error("delivery shutdown deadline exceeded");
@@ -168,3 +215,4 @@ int main(int argc,char** argv) {
         return 1;
     }
 }
+#endif

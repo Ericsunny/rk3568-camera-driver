@@ -14,3 +14,5 @@
 
 # Board/terminal captures retain their line endings and padding for checksum verification.
 evidence/2026-12-09-rkcammon*/**/*.txt -text -whitespace linguist-generated
+evidence/2026-12-12-entrance-delivery/* -text linguist-generated
+evidence/2026-12-12-entrance-delivery/README.md text eol=lf -linguist-generated

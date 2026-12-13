@@ -2,6 +2,8 @@
 
 ## rkcammon 板端实时监控
 
+**S22 网页入口** · [使用说明](../web/monitor/README.md) · [实板记录](../evidence/2026-12-12-entrance-delivery/README.md)。新版工具的 `--dashboard` 按约 1 Hz 写出带主机指标的 v2 JSON 行。默认不开探针，标准输入字节 `1` 开启最多 60 秒分段计时，`0` 提前停止，EOF 退出。#68 使用单独安装的 `rkcammon-web`，原终端程序保持 S21。
+
 在仓库根目录用 `make rkcammon` 单独构建 Linux C++17 程序。在板上运行 `./rkcammon`，默认每秒原地刷新，Ctrl+C 结束。程序读取现役服务的 cgroup、procfs、驱动节点和 journal。发现 selfpath worker 后默认开启实时计时，需要可写的 tracefs。监控创建自己的 tracing 实例与临时 uprobe 事件，退出时清理。用 `./rkcammon --basic` 可以只读已有指标。默认目标为 `entrance30.service`，也可用 `--unit entrance15.service` 选择另一个位于 system.slice 的入口单元。
 
 需要保存短窗时，可在板上运行 `./rkcammon --count 16 > camera-samples.txt`。`--count 16` 指打印 16 屏，`>` 把纯文本输出写入指定文件并覆盖其旧内容。`--interval 2` 可把刷新间隔改为两秒。第一屏的差分指标从第二个样本开始有值。
@@ -17,7 +19,7 @@
 | RKNN ms | 每个完整成功调用分四段，均为墙钟毫秒。run 是 rknn_run，get 是 rknn_outputs_get，post wall 从成功取回输出到开始释放，包含输出检查、YOLO 解码和 NMS。other 包含输入准备与同步、两次 API 间隔、释放输出及最终命中判断。四项的和可与同批调用的 infer+post 对账。 |
 | NPU wait | 每帧在上述两次 API 内，worker 进入 RKNPU 提交 ioctl 后因阻塞被切出、直到被唤醒的累计毫秒。括号给出 run 和 get 各贡献多少。排除唤醒后的排队时间。该读数已经包含在 run 和 get 的墙钟里。芯片实际执行周期需要硬件侧计数。 |
 | CPU post | post wall 扣除 worker 被切出到下次切回的时间，估算输出检查、解码和 NMS 在 CPU 上花的毫秒。仍包含极短的中断及探针开销。n 是当前窗口该项成功配对的调用数；跨窗口调用归到返回的一侧。 |
-| Result age | 独立运行的 evrec 已开启 --frame-metrics 并写出 .side.csv 时，显示最新可读的已接受源帧从驱动时间戳到结果就绪和被接受的两段年龄。只读文件尾且忽略半行和过期数据。它包含取帧、预处理和推理等阶段，单独的 NPU 执行时长需要其他打点。 |
+| Result age | S21 由监督器快照给出同一条已接受结果的源帧到就绪、源帧到接受、就绪到接受三段时间。stale 为本代次的年龄检查拒绝数。--basic 同样可用。超过 2 秒、离线或时序无效不显示数值。没有 v2 状态接口的旧版可从 --frame-metrics 对应的 .side.csv 读取。 |
 
 RTSP 行在基础和详细模式都可见。当前客户端布局适配正式录像 ELF 的 build ID `d288ca83220899955699ae5ac859ae1afb63d4b2`，运行用户需能读取该进程的 /proc/PID/mem 与 fd。其他构建、权限不足和连接切换分别显示状态或 n/a。发布新版录像程序时需重新核对布局。[逐客户端字段与对照测量](../evidence/2026-12-09-rkcammon-rtsp-load/README.md)
 

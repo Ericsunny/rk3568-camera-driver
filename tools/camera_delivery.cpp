@@ -12,6 +12,7 @@
 
 namespace fs = std::filesystem;
 using namespace camera;
+#ifndef ENTRANCE_NEXT
 static std::string read_file(const fs::path& p, size_t max = 4*1024*1024) {
     std::ifstream f(p, std::ios::binary);
     if (!f) throw std::runtime_error("cannot read " + p.string());
@@ -26,14 +27,40 @@ static std::string sha(const fs::path& p) {
         throw std::runtime_error("invalid sha256sum output");
     return hash;
 }
-static long frame_count(const std::string& probe, const fs::path& p) {
+#else
+#include "../src/service/reconcile.h"
+#endif
+#ifndef ENTRANCE_NEXT
+static
+#endif
+long frame_count(const std::string& probe, const fs::path& p) {
     auto r = run({probe,"-v","error","-count_frames","-select_streams","v:0",
                   "-show_entries","stream=codec_name,nb_read_frames","-of","compact=p=0:nk=0",p.string()});
     if (r.status || !r.err.empty()) throw std::runtime_error("ffprobe failed: " + r.err);
     std::istringstream lines(r.out); std::string line, row; int rows=0;
+#ifdef ENTRANCE_NEXT
+    bool compatibility=false;
+#endif
     while (std::getline(lines,line)) {
         if (line.rfind("codec_name=",0)==0) { row=line; ++rows; }
-        else if (!line.empty()) std::cerr << "[ffprobe] " << line << '\n';
+        else if (!line.empty()) {
+#ifdef ENTRANCE_NEXT
+            // Rockchip ffprobe prints these startup diagnostics to stdout on
+            // each decode. Only coalesce the known probe. Never mask stderr.
+            if (line=="librga fail to get driver version! Compatibility mode will be enabled.") {
+                static bool reported=false;
+                compatibility=true;
+                if (!reported) std::cerr<<"[ffprobe] RGA legacy version probe, compatibility mode\n";
+                reported=true;
+                continue;
+            }
+            if (compatibility && line.find("im2d_rga_impl rga_version_below_minimun_range_user_driver(")!=line.npos &&
+                line.find("The driver may be compatible, but it is best to update the driver")!=line.npos)
+                continue;
+            if (compatibility && line.rfind("rga_api version ",0)==0) continue;
+#endif
+            std::cerr << "[ffprobe] " << line << '\n';
+        }
     }
     if (rows != 1 || row.rfind("codec_name=h264|nb_read_frames=",0)!=0)
         throw std::runtime_error("expected one H.264 stream with a decoded frame count");
@@ -55,14 +82,34 @@ static double decimal(const std::string& s) {
     if(n!=s.size() || !std::isfinite(v)) throw std::runtime_error("invalid timestamp");
     return v;
 }
+#ifdef ENTRANCE_NEXT
+PacketSpan inspect_packets(const fs::path& p, long long size) {
+    PacketSpan span;
+#else
 static long packet_frames(const fs::path& p, long long size) {
+#endif
     std::ifstream f(p); std::string line;
     if (!std::getline(f,line) || line != "frame_seq,packet_index,media_ms,capture_ms,bytes,decodable_start")
         throw std::runtime_error("invalid packet log header");
     long frames=0; long long bytes=0, previous_seq=-1; double previous=-1; bool first=true;
+#ifdef ENTRANCE_NEXT
+    long long previous_packet=-1;
+    if (size<=0) throw std::runtime_error("empty video");
+#endif
     while (std::getline(f,line)) {
         auto a=split(line); if(a.size()!=6) throw std::runtime_error("invalid packet log");
         auto seq=integer(a[0]), len=integer(a[4]); auto media=decimal(a[2]), capture=decimal(a[3]);
+#ifdef ENTRANCE_NEXT
+        auto packet=integer(a[1]);
+        if (first) span.first=media;
+        if ((first && packet!=0) || capture<0 ||
+            (!first && (seq<previous_seq || seq-previous_seq>1)) ||
+            (!first && seq!=previous_seq && (packet!=0 || capture<=previous)) ||
+            (!first && seq==previous_seq && (packet!=previous_packet+1 || capture!=previous)) ||
+            (a[5]!="0" && a[5]!="1") || packet<0 || packet>UINT32_MAX || seq>UINT32_MAX)
+            throw std::runtime_error("packet cursor mismatch");
+        previous_packet=packet;
+#endif
         if (seq < 0 || len <= 0 || bytes > size-len || std::abs(media-capture)>0.001 ||
             (!first && capture < previous) || (first && a[5]!="1"))
             throw std::runtime_error("invalid packet timing, size, or start");
@@ -70,8 +117,23 @@ static long packet_frames(const fs::path& p, long long size) {
         first=false; previous=capture; previous_seq=seq; bytes+=len;
     }
     if (f.bad() || first || bytes!=size) throw std::runtime_error("packet record does not match video byte count");
-    return frames;
+#ifdef ENTRANCE_NEXT
+    span.frames=frames;
+    span.last=previous;
+    return span;
 }
+long packet_frames(const fs::path& p, long long size, double start_ms, double end_ms) {
+    auto span=inspect_packets(p,size);
+    if (std::abs(span.first-start_ms)>0.051) throw std::runtime_error("first timestamp mismatch");
+    if (std::abs(span.last-end_ms)>0.051) throw std::runtime_error("last timestamp mismatch");
+    return span.frames;
+#else
+    return frames;
+#endif
+}
+#ifdef ENTRANCE_NEXT
+int main(int argc, char **argv) { return delivery_main(argc,argv); }
+#else
 static void publish(const fs::path& path, const std::string& text) {
     auto pending=path.string()+".part";
     int fd=open(pending.c_str(),O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC,0600);
@@ -156,3 +218,4 @@ int main(int argc,char** argv) {
     try { return finalize(argv[1]); }
     catch(const std::exception& e) { std::cerr << "[delivery] " << e.what() << '\n'; return 1; }
 }
+#endif

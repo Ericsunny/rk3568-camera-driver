@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>入口相机 · rkcammon</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/monitor.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="shell mast">
+    <div class="brand"><img src="/mark.svg" width="33" height="33" alt="">rkcammon</div>
+    <nav aria-label="监控分区">
+      <a href="#overview" class="current">运行总览</a><a href="#timing">性能分析</a><a href="#quality">数据质量</a>
+    </nav>
+    <div class="connection"><i id="signal"></i><span id="status" role="status">正在连接</span><time id="clock">--:--:--</time></div>
+  </div>
+</header>
+<main class="shell" id="overview">
+  <div class="titlebar">
+    <div><div class="row"><h1>入口相机</h1><span class="chip">RK3568 · #68</span></div>
+    <div class="sub line">entrance30.service <span>/</span> IMX415 <span>/</span> 1920 × 1080 <span>/</span> latest15</div></div>
+    <div class="actions"><button id="pause" title="暂停画面，后台继续采样"><i data-icon="pause"></i><span>暂停刷新</span></button><button id="export" title="导出所选时间范围内的全部指标"><i data-icon="download"></i>导出 CSV</button></div>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <section class="kpis" id="kpis" aria-label="选择趋势指标"></section>
+  <div class="grid">
+    <section class="panel trends">
+      <div class="heading"><h2 id="plotTitle">实时趋势</h2><div class="segments" id="ranges" aria-label="时间范围">
+        <button data-span="60" aria-pressed="true">1 分钟</button><button data-span="300" aria-pressed="false">5 分钟</button><button data-span="900" aria-pressed="false">15 分钟</button>
+      </div></div>
+      <div id="keys"></div>
+      <div class="plot" id="plot"><canvas id="graph" role="img" aria-label="指标趋势图"></canvas><output id="tip" hidden></output><span id="nothing">等待采样…</span></div>
+      <div class="plotFooter"><span id="duration">等待数据</span><span id="summary"></span></div>
+    </section>
+    <section class="panel resources">
+      <div class="heading"><h2>硬件资源</h2><span class="minor"><i data-icon="thermo"></i><b id="temp">—</b></span></div>
+      <div class="meter"><div><span>CPU 总负载</span><strong id="cpu">—</strong></div><progress id="cpuBar" max="100" value="0" aria-label="CPU 总负载"></progress></div>
+      <div id="cores"></div>
+      <div class="meter"><div><span>NPU 负载 <small id="mhz"></small></span><strong id="npu">—</strong></div><progress id="npuBar" max="100" value="0" aria-label="NPU 负载"></progress></div>
+      <div class="meter"><div><span>系统内存</span><strong id="memory">—</strong></div><progress id="memBar" max="100" value="0" aria-label="系统已用内存"></progress></div>
+      <div class="process"><div>进程</div><div>PID</div><div>CPU</div><div>RSS</div>
+        <span>录像</span><span id="recPid">—</span><span id="recCpu">—</span><span id="recRss">—</span>
+        <span>检测</span><span id="detPid">—</span><span id="detCpu">—</span><span id="detRss">—</span>
+      </div>
+    </section>
+    <section id="timing" class="panel">
+      <div class="heading"><h2>检测时序</h2><button id="probe" class="primary"><i data-icon="pulse"></i><span>采样 60 秒</span></button></div>
+      <div class="timingRow">
+        <div><span>源帧 → 结果就绪</span><b id="ready">—</b></div>
+        <div><span>就绪 → 主路接受</span><b id="lag">—</b></div>
+        <div><span>源帧 → 主路接受</span><b id="age">—</b></div>
+      </div>
+      <div class="breakdown"><h3>RKNN 分段计时</h3><span id="probeInfo">按需开启追踪</span></div>
+      <div id="phases"></div>
+      <p class="hint" id="probeHint">上方取最近一条有效结果。分段计时按采样窗口统计，采样结束自动释放探针。</p>
+    </section>
+    <section class="panel storage">
+      <div class="heading"><h2>录像与存储</h2><span class="pill" id="preroll">预录 —</span></div>
+      <dl id="storageList"></dl>
+    </section>
+    <section class="panel wide" id="quality">
+      <div class="heading"><h2>数据质量</h2><span id="owner" class="minor">—</span></div>
+      <div class="qgrid"><div><h3>采集与编码</h3><dl id="videoList"></dl></div><div><h3>检测与匹配</h3><dl id="detectList"></dl></div><div><h3>预览与交付</h3><dl id="deliveryList"></dl></div></div>
+    </section>
+  </div>
+  <footer>rkcammon Web · S22<span>本机内存保留最近 15 分钟 · 约 1 秒采样一次</span></footer>
+</main>
+</body>
+</html>

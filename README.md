@@ -15,7 +15,13 @@ flowchart LR
   E --> F[事件文件] --> MP[MP4 交付]
 ```
 
-## 在目标板上运行
+## #68 上的重构版本
+
+当前运行组合为 S21 录像服务和独立的 S22 网页监控。IMX415 以 30 FPS 送入主路，副路以 latest15 采样。主路确认 MPP 归还输入并成功回队后才发布编码包。检测只传结果，按来源和时间匹配。写盘与 MP4 交付分离，监督器检查本次实例的实际进度。
+
+[实现、编译与运行边界](docs/improvement/entrance-delivery.md) · [同板性能、正式验收与日志](evidence/2026-12-12-entrance-delivery/README.md) · [本机看板](web/monitor/README.md) · [部署配置](deploy/entrance30/91-s21.conf)
+
+## #62 上的原构建入口
 
 已验证环境为 RK3568、IMX415、Rockchip Linux 4.19.232 #62，板上已有匹配的 rkaiq、MPP、RGA、RKNN 与模型。先核对[依赖、模型指纹与停止方法](docs/overview/final-system.md)。在仓库根目录执行：
 
@@ -26,7 +32,7 @@ make -j2 entrance
 
 使用一个尚不存在的绝对目录。默认 RTSP 端口为 8554，客户端通过 `rtsp://板卡地址:8554/live` 观看。事件交付状态见运行目录的 `*.delivery.json`。需要无人员配合验证文件链路时，使用[手动触发模式](docs/overview/final-system.md)。
 
-## 在线监测
+## 终端监测与历史数据
 
 在 Linux 上运行 `make rkcammon`，然后在板端执行 `./rkcammon --unit entrance30.service`。面板每秒显示采集、编码、检测接受率、RGA 负载估算、RKNN 等待和 CPU 后处理时间。RTSP 按连接显示发送环落后、跳帧和 TCP Send-Q。客户端布局已在 #68 的指定录像 ELF 上核验。[运行说明与权限](tools/README.md#rkcammon-板端实时监控)
 

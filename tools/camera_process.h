@@ -100,5 +100,19 @@ inline std::string checked(const std::vector<std::string>& args, int seconds = 1
     if (r.status) throw std::runtime_error(args[0] + " failed: " + r.err);
     return r.out;
 }
+#ifdef ENTRANCE_NEXT
+// GNU sha256sum prefixes the line with a backslash when escaping a file
+// name. BusyBox may print the same name unescaped. Validate the digest in
+// both cases and never interpret the displayed filename as another path.
+inline std::string file_digest(const std::string& path, int timeout = 120) {
+    auto line = checked({"sha256sum","--",path},timeout);
+    size_t start = !line.empty() && line.front()=='\\' ? 1 : 0;
+    auto digest = line.substr(start,64);
+    if (line.size() <= start+64 || line[start+64]!=' ' ||
+        digest.find_first_not_of("0123456789abcdef") != std::string::npos)
+        throw std::runtime_error("invalid sha256sum output");
+    return digest;
+}
+#endif
 }
 #endif

@@ -1,5 +1,9 @@
 # 单路事件服务维护记录
 
+## 2026-12-12 · #68 入口录像与网页监控交付
+
+[实现](entrance-delivery.md) · [验收与复编](../../evidence/2026-12-12-entrance-delivery/README.md)。将主路回队、检测匹配、事件前情、交付恢复和健康检查分开验证。S19 出现性能回退，恢复 NEON 后 S20 重新进行三组对照。S21 首次启动因目录检查回退，修正后完成独立目录切换。S22 沿用现有终端，网页按需采集。主机和 AArch64 干净复编通过，核对运行 ELF 和网页采集器摘要。首次宽泛校验包含目录，改按生成的 SHA256SUMS 严格校验 12 项。未重新启动正式业务。
+
 ## 2026-11-17 输入与测量
 
 原阶段日志无法独立回答吞吐、序号缺口和归还顺序。增加默认关闭、4096条容量的逐帧内存观测，退出输出CSV/meta，显式保留截断和写入失败。记录DQ、编码输出、输入归还与QBUF，避免用媒体标签推算延迟。
@@ -42,3 +46,29 @@
 ### 2026-12-09 · 单 IMX415 正式入口与双摄候选分支
 
 entrance 启动器限定 imx415-isp，ISP 主副路来自同一传感器。通用 apps 原先还构建独立的双摄启动器。将双摄 C++、Python 启动器及其专属主机测试保存在 [OV8858 双摄候选分支](https://github.com/Ericsunny/rk3568-camera-driver/tree/codex/candidate-ov8858-dual-camera)，从主线构建和 CI 移出。主线增加拒绝以 ov8858-isp 启动 entrance 的回归，保留单传感器调试路径和带版本的历史实验。候选分支记录了独立双服务和侧摄取帧的不同验证范围；#68 侧摄 7/180 帧及 CSI CRC 来自既有短测。本轮验证构建与启动边界，未运行新的板端采集。
+
+## 2026-12-13 · 旧 MP4 和交付回执为空
+
+助手只读清点旧库、S20 和 S21，复核历史清单、日志行号与媒体摘要。旧库 15 份空回执，13 份终态 MP4 为空。旧回收器曾告警。虚拟机以同一组 4 帧输入复测板端交付 ELF，旧版无同步调用，S21 有 15 次。首次链接缺 pthread，重编旧 ELF 哈希不符，改用留存原件。S21 隔离样本因目录权限和缺少凭据两次拒绝，由封段流程创建新样本后成功。复刻无意图的目录结构，PR26 识别 18 组残件，漏掉 15 组空回执。见[调查、证据与修复判据](delivery-incident.md)。未改程序或原件，未部署，未实测断电。
+
+## 2026-12-13 · S23 历史保全
+
+助手以 122 份历史事件文件的既有哈希为基线，分七批读取 147 份已关闭事件文件（含对照），板上历史文件重核全部一致。私有副本中保留 2 份原 MP4、另封装 7 份，共 5,108 帧逐帧 SHA-256 相同。run-45 完整输入校验失败，另取包表确定的前缀，742 帧严格解码并比对通过，只标残片。未回填正式目录。
+
+## 2026-12-13 · S24 完整性巡检
+
+以 3e712f0 为基线，补充回执轻量检查与显式离线深查。初版在副本核对 38 组。补充错误回执、错误关联、同长篡改、忙锁和回收回归后，又在有意图的路径拦截媒体为空的成功声明。最终版本在真实副本复验 15 组空回执、18 组其他残件、5 组完整，受管副本两次扫描零入队。主机三项回归、ARM 交叉编译、QEMU 离线输出比较、干净源码应用补丁及文件指纹核对通过。未部署。见[分步记录及验收范围](s23-s24.md)。
+
+## 2026-12-13 · S25 / S26
+
+助手在 3e712f0 加 S24 的本地工作树上验证受控恢复。先做离线分类，38 组全部匹配历史基准，147 个副本摘要不变。仅允许显式恢复有凭据的组，保留空回执或挂起记录。12 个新增恢复场景、提交与回收中断和 33 个实际交付任务通过。详见 [S25](s25-recovery.md)。
+
+S26 用独立本机 v4 端点联动 EdgeScope，旧端点不变。第一次受管测试指定了发布目录外的临时根，启动器拒绝。把测试数据放回临时包的 recordings 后通过，未放宽保护。Linux Node 首次漏打包 examples 和配对 CSV，补齐后 48/48。联动数据来自历史副本、健康对照和模拟过期。实板约 719 秒首尾核对同一服务实例，无重启、驱动序号缺口、超龄、编码或归还失败。未部署新程序。见 [S26](s26-storage.md) 与 [记录](../../evidence/2026-12-13-s25-s26/results.json)。
+
+The local S24 baseline on 3e712f0 passed 12 recovery cases and 33 actual deliveries. All 38 groups matched their expected class and all 147 copy hashes remained intact. The initial managed test used an invalid archive root. Moving the fixture into the package's recordings directory preserved the production guard. Adding missing example inputs and the paired CSV fixed the initial Linux test packaging failure. All 48 Linux Node tests passed. S26 used copies, healthy controls and injected expiry. The existing board service remained on the same instance across about 719 seconds without new deployment, restarts, gaps, stale results, encoding or return failures.
+
+## 2026-12-13 · [S25–S26 实板专项 / Board checks](s25-s26-board.md)
+
+助手以真实交付程序、监督器及采集器配合进度替身完成隔离验收。12 个恢复用例通过。38 与 256 组完整巡检 p95 分别为 12.52 和 155.70 ms。第 60 条实板样本才解除告警。残件保留到末次扫描时退出 1，健康对照退出 0。旧监督器读取 4 组恢复副本，32 个文件摘要一致。首次管道解码计数、静态目录命名、补充回放时间错位均保留于[复测记录](../../evidence/2026-12-13-s25-s26-board/README.md)。生产实例 603.320 秒内未切换，787 条目录记录一致。
+
+Assistant-run isolated tests paired real delivery, supervisor and agent binaries with a progress double. All 12 recovery cases passed. The 38 and 256 group p95s were 12.52 and 155.70 ms. Sample 60 cleared the alert. Final orphan detection returned 1 and the clean control returned 0. Four restored groups retained 32 file hashes under the old supervisor. See the [retests](../../evidence/2026-12-13-s25-s26-board/README.md) for the initial decode count, directory naming and replay clock discrepancy. The production instance and 787 metadata entries were unchanged across 603.320 seconds.

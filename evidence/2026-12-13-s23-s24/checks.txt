@@ -1,0 +1,75 @@
+Linux x86_64 GCC 9.4.0 | FFmpeg 4.2.7 | AArch64 GCC 9.3.0 | QEMU 4.2.1
+Source SHA-256, overlay on 3e712f0
+5c1af4f703301fa77ce47751d970500b0e9e5824fb2919dc15eac4b21a8e47cd  Makefile
+96d8b293e8f0fad90b5c6078c0e27b32a593189b6851bc3c87c18cd02be6567a  src/service/receipt.h
+349920a37777b2f56489c4dad1598f2b56294d07f8023775972cdd4e4122762a  src/service/backlog.cpp
+265063f78202122a5c20ffab3d1e1739bf45713532c3179130caf898e9f319aa  src/service/backlog.h
+dc7b33eef1c53e40c8c553edd4aeb73e217d2c834403e078affdfc9a0bc42209  src/service/reconcile.cpp
+eded3073ca179fc105888d5ad20985348b4e3a51162b43683924914db06439cd  src/service/supervisor.cpp
+858cfa0cd4c25595a9e405f2f5f71921b79716f8b0618167c2e4eda10e700bea  tests/integration/test_journal.cpp
+Binary SHA-256
+eb0ab56ced9d8d0dd9a2eecd238789b9cdfd6162b2bc697300755f1de3809de8  build/host-next/camera_delivery
+61fda5f210f4319a66eb44a1eaecc33b711d5f38e0da0d757c3b068679b84675  build/host-next/camera_service
+2d55c481fed9593ec45eb6051b79a4b8517e243a9129170a2e435ec43081819c  build/entrance-next/camera_delivery
+e48e0ed2de10c720d3ef62e9890f3ddaff4916b2701f1ad71ce420bb3c3bfe04  build/entrance-next/camera_service
+Portable patch SHA-256
+eaa06feced719bc0eb889de84f0b1fe65bf442549653f73ad2a420a3c998ea38
+
+[journal3]
+PASS inactive orphan group bytes=22866
+PASS receipt audit, failed, damaged, digest, packet count, closed copies, locks and retirement
+PASS raw raw-files
+PASS raw prepared
+PASS raw video
+PASS raw index
+PASS raw payload-sync
+PASS raw metadata
+PASS raw sealed
+PASS delivery mp4-temp
+PASS delivery output-intent
+PASS delivery mp4
+PASS delivery receipt-temp
+PASS delivery complete
+PASS delivery clear-raw
+PASS delivery clean
+PASS protect raw-hash
+PASS protect output-hash
+PASS protect collision
+PASS protect unknown-schema
+PASS protect linked
+PASS protect unproven
+PASS manual retry preserves history
+PASS invalid bitstream produces failed receipt without auto retry
+PASS keep, unknown, hardlink, symlink, hash, failed, unproven retiring, pending, lease
+PASS retire retire-proof
+PASS retire retiring
+PASS retire .json
+PASS retire .h264
+PASS retire .mp4
+PASS retire .packets.csv
+PASS 14 commit interruptions, 6 conflicts, 6 reclaim interruptions, repeat repair
+
+[queue3]
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+PASS real consumer 33 complete, last from prepared, no recorder TERM
+
+[super3]
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+PASS 40 jobs including disk overflow without recorder TERM
+PASS temporary retry, permanent hold survives restart
+PASS timeout reaped delivery group before retry
+PASS backlog byte limit paused new segments then resumed
+PASS repeated snapshots cannot refresh completion, writer resumes
+PASS managed restart found previous enrolled run
+PASS v1 prefix and v2 matched result ages via supervisor JSON
+PASS status version, length, pid, unread client, JSON progress and exit
+PASS duplicate rejected, SIGTERM drained in-flight delivery
+PASS unreleased recorder prevents new instance
+
+[isolated managed duplicates]
+var/lib/entrance-events pass=1 members=122 invalid=15 orphan=18 media=0 failed=0 conflicts=0 queued=0 pending=0
+var/lib/entrance-events pass=2 members=122 invalid=15 orphan=18 media=0 failed=0 conflicts=0 queued=0 pending=0
+opt/entrance/releases/s20/recordings pass=1 members=20 invalid=0 orphan=0 media=0 failed=0 conflicts=0 queued=0 pending=0
+opt/entrance/releases/s20/recordings pass=2 members=20 invalid=0 orphan=0 media=0 failed=0 conflicts=0 queued=0 pending=0
+opt/entrance/releases/s21/recordings pass=1 members=5 invalid=0 orphan=0 media=0 failed=0 conflicts=0 queued=0 pending=0
+opt/entrance/releases/s21/recordings pass=2 members=5 invalid=0 orphan=0 media=0 failed=0 conflicts=0 queued=0 pending=0

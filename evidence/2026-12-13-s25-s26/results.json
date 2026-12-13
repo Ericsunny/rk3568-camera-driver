@@ -1,0 +1,69 @@
+{
+  "base": "3e712f0 + S24",
+  "stage": "S25-S26",
+  "tests": {
+    "recovery": 12,
+    "commit_interruptions": 14,
+    "retirement_interruptions": 6,
+    "consumer": 33
+  },
+  "copies": {
+    "groups": 38,
+    "media_only": 9,
+    "review_partial": 1,
+    "no_video": 23,
+    "none": 5,
+    "sha256_unchanged": 147,
+    "first_second_identical": true
+  },
+  "deployed": false,
+  "edge_base": "2216ed5",
+  "s26": {
+    "native_camera": true,
+    "monitor_version_bytes": [
+      464,
+      480,
+      576,
+      616
+    ],
+    "legacy_fallback": [
+      3,
+      2
+    ],
+    "agent_native": true,
+    "agent_qemu": true,
+    "linux_node_tests": {
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0
+    },
+    "windows_node_tests": {
+      "passed": 44,
+      "failed": 0,
+      "skipped": 4
+    },
+    "browser": [
+      "zh-CN",
+      "en"
+    ],
+    "board_upgraded": false
+  },
+  "board": {
+    "legacy_inventory_unchanged": true,
+    "all_inventory_unchanged": true,
+    "same_instance": true,
+    "ready": true,
+    "armed": "default",
+    "zero_restarts": true,
+    "window_s": 719.049307414,
+    "frames": 21572,
+    "accepted": 10785,
+    "gaps": 0,
+    "stale": 0,
+    "encoder": 0,
+    "returns": 0,
+    "preroll": 1,
+    "recoveries": 0,
+    "events": 0
+  }
+}

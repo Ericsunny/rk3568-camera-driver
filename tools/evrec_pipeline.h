@@ -14,12 +14,7 @@ struct ep_job {
     uint64_t dq_ns;
     double media_ms;
 };
-struct ep_detection {
-    int hit, nd;
-    float score, maxscore;
-    double mean;
-    uint64_t input_hash, output_hash;
-};
+#include "../src/detect/detection.h"
 struct ep_result {
     struct ep_job job;
     struct ep_detection detection;
@@ -45,12 +40,6 @@ static inline uint64_t ep_now(void)
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
     return (uint64_t)t.tv_sec * UINT64_C(1000000000) + (uint64_t)t.tv_nsec;
-}
-static inline uint64_t ep_hash(uint64_t h, const void *data, size_t n)
-{
-    const unsigned char *p = data;
-    while (n--) { h ^= *p++; h *= UINT64_C(1099511628211); }
-    return h;
 }
 static void *ep_worker(void *arg)
 {

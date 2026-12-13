@@ -1,0 +1,155 @@
+{
+  "board_tuple": [
+    "collector_processes_including_guard",
+    "rkcammon_trace_instances",
+    "entrance30_main_pid"
+  ],
+  "autoStop": {
+    "log": [
+      {
+        "twoTabs": [
+          1,
+          0,
+          1837873
+        ]
+      },
+      {
+        "probe": "预处理到结果\n46.49 ms\n推理与后处理\n45.38 ms\nRKNN run\n38.86 ms\n获取输出\n4.45 ms\n后处理墙钟\n0.83 ms\n后处理 CPU\n0.83 ms\nNPU 等待\n37.32 ms\nRGA 忙碌估计\n0.67%",
+        "shared": "停止采样 · 59 s",
+        "board": [
+          2,
+          1,
+          1837873
+        ]
+      },
+      {
+        "tooltip": "19:16:15\n源帧到接受   54.77 ms\n源帧到就绪   50.66 ms\n传递与等待   4.11 ms"
+      },
+      {
+        "pauseAndResume": true
+      },
+      {
+        "downloadRows": 16
+      },
+      {
+        "width": 1280,
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "overflow": false
+      },
+      {
+        "width": 900,
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "width": 430,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "expired": [
+          1,
+          0,
+          1837873
+        ]
+      },
+      {
+        "idle": [
+          0,
+          0,
+          1837873
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "manualStop": {
+    "log": [
+      {
+        "mockDisconnect": "与采集器的连接已中断，正在重连。 曲线保留断开前的历史数据。"
+      },
+      {
+        "mockResume": "55.23"
+      },
+      {
+        "age": "56.53",
+        "cpu": "19.0%",
+        "hz": "15.1",
+        "fps": "30.0",
+        "run": "38.68 ms"
+      },
+      {
+        "afterManualStop": "上次 19:21:28 · 15 次推理",
+        "board": [
+          1,
+          0,
+          1837873
+        ]
+      },
+      {
+        "rows": 19,
+        "columns": 40
+      },
+      {
+        "width": 1280,
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "overflow": false
+      },
+      {
+        "width": 900,
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "overflow": false
+      },
+      {
+        "width": 430,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "width": 320,
+        "overflow": false
+      },
+      {
+        "idle": [
+          0,
+          0,
+          1837873
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "service_delta": {
+    "delta_seconds": 639.718485735,
+    "completed_delta": 19192,
+    "accepted_delta": 9596,
+    "completed_fps": 30.000696287445077,
+    "accepted_hz": 15.000348143722539,
+    "final_stale": 0,
+    "final_gaps": 0,
+    "final_encoder_failures": 0,
+    "final_return_failures": 0
+  }
+}

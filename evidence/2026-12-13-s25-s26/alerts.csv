@@ -1,0 +1,7 @@
+sample,version,evidence,level,transition,open,invalid_receipts,orphans
+1,4,fresh,critical,raised,true,15,18
+2,4,fresh,critical,,true,15,18
+3,4,expired,unknown,,true,,
+4,4,fresh,clear,cleared,false,0,0
+5,3,unsupported,unknown,,false,,0
+6,2,unsupported,unknown,,false,,

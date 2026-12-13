@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-13",
+  "scope": "Remaining event stems only. No estimate of all-time event or person loss.",
+  "legacy": {
+    "stems": 33,
+    "runs_with_files": 14,
+    "bytes": 161878297,
+    "members": 122,
+    "empty_members": 91,
+    "s18_sha256_matches": 122,
+    "empty_receipts": 15,
+    "empty_final_mp4": 13,
+    "groups_with_complete_log_and_empty_receipt": 9,
+    "retention_invalid_json_matches": 15,
+    "media_only_hash_pairs": 9,
+    "s18_matching_frames": 5108,
+    "all_empty_stems": 19
+  },
+  "groups": {
+    "media_only_candidate": 7,
+    "empty_raw_and_receipt": 6,
+    "empty_pending": 5,
+    "empty_parts": 12,
+    "keep_verified": 2,
+    "truncated": 1,
+    "control": 5
+  },
+  "controls": {
+    "s20": 4,
+    "s21": 1,
+    "verified_referenced_files": 20
+  },
+  "tests": {
+    "isolated_user_emulation": {
+      "old_sha256": "926afdda7f4cf5e5b7f3280ffc2df7c54bb95185fe25bf56ec764b5a5071a366",
+      "s21_sha256": "0ef0d2de517e784cfdb78a01af0ccaf6c2b67927bd8bd36a7270bd6bebabeb59",
+      "sync_calls_old": 0,
+      "sync_calls_s21": 15,
+      "output_mp4_sha256": "5f3b4743cf6baea928d1a6673dfaf3bad2ac36613a63a9180e0b47e7fad48f96"
+    },
+    "inactive_synthetic_no_intents": {
+      "s21_orphans": 0,
+      "pr26_orphans": 18,
+      "conflicts_both": 0,
+      "requeued_both": 0
+    },
+    "add_one_raw_intent": {
+      "conflicts_each": 1
+    },
+    "empty_receipt_plan_and_repair": "protected, 5/5 hashes unchanged",
+    "physical_power_loss_tested": false
+  },
+  "health": {
+    "same_instance": true,
+    "secs": 548.130679866,
+    "frames": 16444,
+    "accept": 8223,
+    "driver_gaps": 0,
+    "stale": 0,
+    "preroll": 1,
+    "encoder_failures": 0,
+    "return_failures": 0,
+    "recovery": 0
+  }
+}

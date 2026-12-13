@@ -1,0 +1,12 @@
+✔ monotonic delta rates, exact instance keys and separate age clocks (2.9326ms)
+✔ invalid progress, offline detector and stale values do not become zero (0.5438ms)
+✔ one SSH stream, partial lines, shared controls, reconnect and session isolation (1708.7985ms)
+✔ loopback relay rejects unexpected host, cross-origin, and unauthorised probe requests (37.0091ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1880.1861

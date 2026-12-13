@@ -1,0 +1,92 @@
+Ubuntu x86_64 GCC 9.4 | FFmpeg 4.2.7 | AArch64 GCC 9.3 | QEMU user 4.2.1 | Node 22.14.0 on Linux
+03c0482a8864df9db5c72728502f7807baffcc613d31b2f93aa8d30ed876b3f3  camera/build/host-next/camera_delivery
+2007a828d959e509c79e2cff82c0c80d80bfe1e895a660ca805202fe874045bb  camera/build/host-next/camera_service
+fc0bd8bea906bd79dd69fced1444a766eb9945bca34784549bfc2f697bf7f633  camera/build/entrance-next/camera_delivery
+c442e3ef0716ef42afd2ffff209bb0b013ea8f50a31fdb3bb5c70d1b6f4fbb51  camera/build/entrance-next/camera_service
+61f59e63e370991100628271ce1d4c6038e739e51f17da5ba6359e7e5706e21d  edge/build/edgescope
+0a9d438a1b0cfa766c1ac2a536425169459fbc38a78d1b151db6e6c9a786c45a  edge/arm/edgescope
+
+c699fa9afa938c80d380a20af120995527b790b86f6a27f0f48c283835cca980  src/health/status.h
+7ff54cc1f1a6bf330ef8059cf52e7e068d6fdf4e4dfc6a57152a3d158cdee11e  src/service/backlog.cpp
+d0b7fad6e3ee937f8ac451879a25ddd9c0fa835fbbfd7022c35c4f8135c33208  src/service/backlog.h
+4041577dd297b8b7f449d2c869d8c36627d2ecc791a752c877ac18a029ea4821  src/service/reconcile.cpp
+fb489f4485578e40fa34afd98c6af0a535d021584228b1641d4850cc796b5227  src/service/supervisor.cpp
+db91ddad67a228a5222fd6e659a3af55398cbb0662a8b1773c58401391616f3f  tests/integration/test_journal.cpp
+c0f27eed89c85b0006e0fdfa2fe87602b74fa21ae3d81c21f1ede5fde5e9ddd6  tests/integration/test_supervisor.cpp
+
+[journal26]
+PASS inactive orphan group bytes=22866
+PASS receipt audit, failed, damaged, digest, packet count, closed copies, locks and retirement
+PASS recovery empty
+PASS recovery held
+PASS recovery archived-empty
+PASS recovery archived-hold
+PASS recovery missing-raw
+PASS recovery missing-output
+PASS recovery wrong-hash
+PASS recovery bad-receipt
+PASS recovery retiring
+PASS recovery busy
+PASS recovery archive-collision
+PASS recovery foreign-hold
+PASS raw raw-files
+PASS raw prepared
+PASS raw video
+PASS raw index
+PASS raw payload-sync
+PASS raw metadata
+PASS raw sealed
+PASS delivery mp4-temp
+PASS delivery output-intent
+PASS delivery mp4
+PASS delivery receipt-temp
+PASS delivery complete
+PASS delivery clear-raw
+PASS delivery clean
+PASS protect raw-hash
+PASS protect output-hash
+PASS protect collision
+PASS protect unknown-schema
+PASS protect linked
+PASS protect unproven
+PASS manual retry preserves history
+PASS invalid bitstream produces failed receipt without auto retry
+PASS keep, unknown, hardlink, symlink, hash, failed, unproven retiring, pending, lease
+PASS retire retire-proof
+PASS retire retiring
+PASS retire .json
+PASS retire .h264
+PASS retire .mp4
+PASS retire .packets.csv
+PASS 14 commit interruptions, 6 conflicts, 6 reclaim interruptions, repeat repair
+
+[managed26c]
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+PASS 40 jobs including disk overflow without recorder TERM
+PASS temporary retry, permanent hold survives restart
+PASS timeout reaped delivery group before retry
+PASS backlog byte limit paused new segments then resumed
+PASS repeated snapshots cannot refresh completion, writer resumes
+PASS managed restart found previous enrolled run
+PASS v4 managed audit and unchanged v1/v2/v3 readers
+PASS v1 prefix and v2 matched result ages via supervisor JSON
+PASS status version, length, pid, unread client, JSON progress and exit
+PASS duplicate rejected, SIGTERM drained in-flight delivery
+PASS unreleased recorder prevents new instance
+
+[queue25b]
+PASS stale, instance, length, fd4 CLOEXEC, saturation latest
+PASS real consumer 33 complete, last from prepared, no recorder TERM
+
+[linux26b]
+# tests 48
+# pass 48
+# fail 0
+# skipped 0
+
+[edgeFinal]
+PASS v2 peer, lengths, lifetime, clock and supervisor change
+PASS selectors, sparse cores, rates, PID reuse, counter reset and target exit
+PASS compatible tokens, generic fallback and changing per-sample sources
+PASS generic Linux fallback, multi-core NPU fixture, unknown loads, ISP resets
+PASS core fields, escaping and argument bounds

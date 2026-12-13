@@ -233,9 +233,18 @@ void exercise(const fs::path& root,const fs::path& service,const std::string& mo
     unsetenv("CAMERA_RETENTION_ROOT");
     assert(fs::exists(old/"event-002.delivery.json"));
     std::cout<<"PASS managed restart found previous enrolled run\n";
-    auto monitored=root/"monitored";
+    fs::rename(archive,root/"prior-managed-test");
+    auto audit_root=root/"recordings", damaged=audit_root/"run-00000001";
+    fs::create_directories(damaged);
+    std::ofstream(damaged/".camera-retention-v1")<<"";
+    std::ofstream(damaged/"event-001.delivery.json")<<"";
+    auto monitored=audit_root/"run-00000003";
     prepare(monitored,0);
+    setenv("CAMERA_STORAGE","local",1);
+    setenv("CAMERA_RETENTION_ROOT",audit_root.c_str(),1);
     int observed=spawn(cmd(monitored));
+    unsetenv("CAMERA_STORAGE");
+    unsetenv("CAMERA_RETENTION_ROOT");
     for (int i=0;i<200 && !fs::exists(monitored/"started");++i) usleep(20000);
     assert(fs::exists(monitored/"started"));
     status_v2::Snapshot view{};
@@ -264,6 +273,19 @@ void exercise(const fs::path& root,const fs::path& service,const std::string& mo
     assert(poll(&p2,1,1000)>0 && recv(v2,&prefix,sizeof prefix,MSG_TRUNC)==480);
     assert(prefix.schema_version==2 && prefix.length==480 && prefix.frame.version==2 && prefix.frame.size==384);
     close(v2);
+    int v4=status_v2::endpoint();
+    auto l4=status_v2::address(a,observed,4);
+    assert(!connect(v4,reinterpret_cast<sockaddr*>(&a),l4));
+    pollfd p4{v4,POLLIN,0};
+    status_v2::Extended ext{};
+    assert(poll(&p4,1,1000)>0 && recv(v4,&ext,sizeof ext,MSG_TRUNC)==616);
+    assert(ext.base.schema_version==4 && ext.base.length==616 &&
+           ext.base.frame.version==3 && ext.base.frame.size==448 &&
+           ext.base.owner==observed && ext.archive.audited_ns>0 &&
+           ext.archive.audited_ns<=ext.base.now_ns && ext.archive.invalid_receipts==1 &&
+           !ext.base.pending && !ext.base.conflicts);
+    std::cout<<"PASS v4 managed audit and unchanged v1/v2/v3 readers\n";
+    close(v4);
     auto len=status_v2::address(a,observed);
     int slow=status_v2::endpoint();
     assert(!connect(slow,reinterpret_cast<sockaddr*>(&a),len));

@@ -1,0 +1,101 @@
+[01-smoke.txt]
+PASS recovery empty
+
+[02-recovery.txt]
+PASS recovery held
+PASS recovery archived-empty
+PASS recovery archived-hold
+
+[03-recovery.txt]
+PASS recovery missing-raw
+PASS recovery missing-output
+PASS recovery wrong-hash
+PASS recovery bad-receipt
+
+[04-recovery.txt]
+PASS recovery retiring
+PASS recovery busy
+PASS recovery archive-collision
+PASS recovery foreign-hold
+
+[05b-decode.txt]
+empty
+0,          4,          4,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          5,          5,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          6,          6,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          7,          7,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+held
+0,          4,          4,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          5,          5,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          6,          6,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          7,          7,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+archived-empty
+0,          4,          4,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          5,          5,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          6,          6,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          7,          7,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+archived-hold
+0,          4,          4,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          5,          5,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          6,          6,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+0,          7,          7,        1,    36864, c15f0f607624c6bc17e70587c80810b8
+
+[12-service.txt]
+service_rc=1
+[scan] orphan=18 orphan_bytes=198 oldest_s=101
+[scan] disk=0 admit=0 existing=0 more=0 orphan=18
+[service] peak=0 delivered=0 retries=0 errors=0 scans=9 failed=1
+locks_released
+
+[13-service.txt]
+69 sweep.ndjson
+service_rc=0
+[audit] invalid_receipts=15 invalid_media=0 failed_receipts=0
+[scan] orphan=18 orphan_bytes=198 oldest_s=121
+[scan] disk=0 admit=0 existing=0 more=0 orphan=18
+[audit] invalid_receipts=0 invalid_media=0 failed_receipts=0
+[scan] orphan=0 orphan_bytes=0 oldest_s=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=72 failed=0
+locks_released
+
+[14-service.txt]
+service_rc=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=10 failed=0
+locks_released
+
+[16-legacy.txt]
+service_rc=0
+[service] peak=0 delivered=0 retries=0 errors=0 scans=8 failed=0
+locks_released
+inputs_unchanged
+
+[Relay, 6 samples including injected expiry]
+2 2 unsupported
+3 2 unsupported
+3 2 unsupported
+1 fresh critical true raised
+2 fresh critical true null
+3 expired unknown true null
+4 fresh clear false cleared
+5 unsupported unknown false null
+6 unsupported unknown false null
+
+[Chromium, both languages]
+zh-CN 6 {
+  n: 3,
+  missing: 3,
+  mean: 1.3333333333333333,
+  p50: 2,
+  p95: 2,
+  p99: 2,
+  max: 2
+} error []
+en 6 {
+  n: 3,
+  missing: 3,
+  mean: 1.3333333333333333,
+  p50: 2,
+  p95: 2,
+  p99: 2,
+  max: 2
+} error []

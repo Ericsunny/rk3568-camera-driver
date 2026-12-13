@@ -99,7 +99,7 @@ $(NEXT)/journal.o: src/storage/journal.c $(STORAGE_HEADERS) FORCE | $(NEXT)
 
 $(NEXT)/camera_service $(NEXT)/camera_retention $(NEXT)/camera_delivery: $(NEXT)/volume.o $(NEXT)/journal.o
 SUPERVISION := src/service/supervisor.cpp src/service/backlog.cpp
-SUPERVISION_HEADERS := src/storage/target.h src/resource/unique.h src/service/supervisor.h src/service/backlog.h src/service/lease.h src/health/channel.h src/health/status.h
+SUPERVISION_HEADERS := src/storage/target.h src/resource/unique.h src/service/supervisor.h src/service/backlog.h src/service/lease.h src/service/receipt.h src/health/channel.h src/health/status.h
 $(NEXT)/channel.o: src/health/channel.c src/health/channel.h FORCE | $(NEXT)
 	$(CC) $(CFLAGS) $(PTH) -c -o $@ $<
 $(HOST_NEXT)/channel.o: src/health/channel.c src/health/channel.h | $(HOST_NEXT)
@@ -107,7 +107,7 @@ $(HOST_NEXT)/channel.o: src/health/channel.c src/health/channel.h | $(HOST_NEXT)
 $(NEXT)/camera_service: $(NEXT)/channel.o
 $(HOST_NEXT)/camera_service: $(HOST_NEXT)/channel.o
 $(NEXT)/camera_service $(HOST_NEXT)/camera_service: $(SUPERVISION) $(SUPERVISION_HEADERS)
-$(NEXT)/camera_delivery $(HOST_NEXT)/camera_delivery: src/service/reconcile.cpp src/service/reconcile.h src/service/lease.h
+$(NEXT)/camera_delivery $(HOST_NEXT)/camera_delivery: src/service/reconcile.cpp src/service/reconcile.h src/service/lease.h src/service/receipt.h src/resource/unique.h
 $(NEXT)/camera_retention $(HOST_NEXT)/camera_retention: src/service/lease.h
 $(addprefix $(NEXT)/,$(NEXT_CXX)): $(NEXT)/%: tools/%.cpp $(NEXT_CPP_HEADERS) $(STORAGE_HEADERS) FORCE | $(NEXT)
 	$(CXX) $(CXXFLAGS) $(PTH) -DENTRANCE_NEXT -o $@ $(strip tools/$*.cpp $(filter src/%.cpp %.o,$^))

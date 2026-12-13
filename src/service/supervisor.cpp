@@ -116,6 +116,7 @@ struct Supervisor {
     std::deque<Job> jobs;
     std::string cursor;
     Batch last{};
+    status_v2::Archive storage_audit{};
     bool scan_final=false, audit_archive=true;
     uint64_t next_audit=0,blocked_since=0;
     unsigned retiring=0;
@@ -274,6 +275,8 @@ struct Supervisor {
             result.reset();
             if (!ok) {
                 flags|=ADMISSION_BACKLOG;
+                storage_audit.audited_ns=0;
+                next_audit=0;
                 std::cerr<<"[scan] unavailable, retain disk tasks\n";
                 if (finished) failed=true;
                 next_scan=now+second;
@@ -283,11 +286,22 @@ struct Supervisor {
                 if (it->tries==5) it=jobs.erase(it); else ++it;
             }
             if (audit_archive) {
+                // Only a successful, managed archive sweep supplies evidence.
                 next_audit=now+60*second;
+                storage_audit={managed ? scanner.started : 0,b.invalid_receipts,b.invalid_media,
+                         b.failed_receipts,b.holds};
+                if (b.invalid_receipts!=last.invalid_receipts || b.invalid_media!=last.invalid_media ||
+                    b.failed_receipts!=last.failed_receipts)
+                    std::cerr<<"[audit] invalid_receipts="<<b.invalid_receipts
+                             <<" invalid_media="<<b.invalid_media
+                             <<" failed_receipts="<<b.failed_receipts<<"\n";
                 if (b.orphan || last.orphan)
                     std::cerr<<"[scan] orphan="<<b.orphan<<" orphan_bytes="<<b.orphan_bytes
                              <<" oldest_s="<<b.orphan_oldest<<"\n";
             } else {
+                b.invalid_receipts=last.invalid_receipts;
+                b.invalid_media=last.invalid_media;
+                b.failed_receipts=last.failed_receipts;
                 b.orphan=last.orphan;
                 b.orphan_bytes=last.orphan_bytes;
                 b.orphan_oldest=last.orphan_oldest;
@@ -400,7 +414,7 @@ struct Supervisor {
         view.orphans=last.orphan;
         view.orphan_bytes=last.orphan_bytes;
         view.orphan_oldest_s=last.orphan_oldest;
-        publisher.publish(view);
+        publisher.publish(view,storage_audit);
     }
 
     void release() {

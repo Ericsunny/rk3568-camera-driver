@@ -1,0 +1,62 @@
+{
+  "base": "3e712f0",
+  "published": false,
+  "camera_changed": false,
+  "s23": {
+    "date": "2026-12-13",
+    "legacy_hashes_verified_on_board": 122,
+    "inventory_unchanged": true,
+    "copy_hash_matches_including_controls": 147,
+    "existing_mp4_verified": 2,
+    "salvaged_mp4": 7,
+    "verified_frames": 5108,
+    "additional_partial": {
+      "frames": 742,
+      "bytes_used": 12446714,
+      "discarded_unfinished_bytes": 5126,
+      "full_media": false
+    },
+    "no_usable_video_bytes": 23
+  },
+  "s24": {
+    "offline": {
+      "invalid_receipt": 15,
+      "orphan": 18,
+      "verified": 5
+    },
+    "expected_groups": 38,
+    "repeat_identical": true,
+    "managed_passes": 2,
+    "managed_enqueue": 0,
+    "managed_pending": 0,
+    "managed_normal_control_false_positives": 0,
+    "exit_codes": {
+      "journal3": 0,
+      "queue3": 0,
+      "super3": 0,
+      "compile3": 0,
+      "arm3": 0
+    },
+    "arm_qemu_matches_host": true,
+    "copy_hashes_after": 147,
+    "offline_input_write_open_or_mutation_syscalls": 0,
+    "hardware_installation": false
+  },
+  "health": {
+    "same_boot": true,
+    "ready": true,
+    "armed": "default",
+    "same_instance": true,
+    "zero_restarts": true,
+    "window_s": 607.356239901,
+    "completed": 18221,
+    "accepted": 9111,
+    "gaps": 0,
+    "stale": 0,
+    "encoder_failures": 0,
+    "return_failures": 0,
+    "recoveries": 0,
+    "preroll": 1,
+    "events": 0
+  }
+}

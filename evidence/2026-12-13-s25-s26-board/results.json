@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-13",
+  "board": "RK3568 #68, 4.19.232, AArch64",
+  "baseline": {
+    "camera": "3e712f0 + S24-S26",
+    "edge": "2216ed5 + S26",
+    "s21_scanner": "6bab0a7",
+    "rollback": "S21 + P13 from installed executables"
+  },
+  "hashes": {
+    "new/camera_service": "c442e3ef0716ef42afd2ffff209bb0b013ea8f50a31fdb3bb5c70d1b6f4fbb51",
+    "new/camera_delivery": "fc0bd8bea906bd79dd69fced1444a766eb9945bca34784549bfc2f697bf7f633",
+    "new/edgescope": "0a9d438a1b0cfa766c1ac2a536425169459fbc38a78d1b151db6e6c9a786c45a",
+    "new/evrec": "7d1b34c23afe37cbc23341f560d12f14800cffd107a83990883e6774386065f4",
+    "old/camera_service": "64fb89da9feb7ab90a5714f09070d1c76aab92d5f946853b95edb04e08756d53",
+    "old/camera_delivery": "0ef0d2de517e784cfdb78a01af0ccaf6c2b67927bd8bd36a7270bd6bebabeb59",
+    "old/edgescope": "d13a46aa6e476dd6cc925972686f24d783a7d25746915422a9cffcf6a0a17cee",
+    "old/evrec": "4ded65c89f8ed50d9b66435ad8495c3fcfd3dc8e2ac5f984e8894d03c895f087"
+  },
+  "recovery": {
+    "tests": [
+      "empty",
+      "held",
+      "archived-empty",
+      "archived-hold",
+      "missing-raw",
+      "missing-output",
+      "wrong-hash",
+      "bad-receipt",
+      "retiring",
+      "busy",
+      "archive-collision",
+      "foreign-hold"
+    ],
+    "pass": 12,
+    "frame_md5_entries": 16,
+    "assess_copy": {
+      "verified": 1,
+      "invalid_receipts": 15,
+      "orphans": 18
+    }
+  },
+  "benchmark": {
+    "medium": "tmpfs",
+    "order": "s21 old camera camera old s21, 1 warm-up + 10 measured per leg, tick tested separately",
+    "n_per_profile": 20,
+    "columns": [
+      "median_ms",
+      "p95_ms",
+      "max_ms",
+      "mean_process_cpu_ms",
+      "mean_cpu_pct_if_once_per_minute"
+    ],
+    "results": {
+      "small-s21": [
+        1.02929,
+        1.21421,
+        1.41517,
+        0.98388,
+        0.00164
+      ],
+      "small-old": [
+        5.97042,
+        7.88696,
+        8.74825,
+        5.92273,
+        0.00987
+      ],
+      "small-camera": [
+        11.78246,
+        12.52329,
+        12.53204,
+        11.54589,
+        0.01924
+      ],
+      "large-s21": [
+        30.89567,
+        31.70125,
+        33.32321,
+        30.72869,
+        0.05121
+      ],
+      "large-old": [
+        63.06432,
+        63.99255,
+        64.10309,
+        62.19143,
+        0.10365
+      ],
+      "large-camera": [
+        152.65354,
+        155.70364,
+        156.22514,
+        149.73631,
+        0.24956
+      ],
+      "small-tick": [
+        1.09244,
+        1.48458,
+        2.51796,
+        1.11851,
+        0.00186
+      ],
+      "large-tick": [
+        31.16852,
+        32.06059,
+        32.51325,
+        30.90147,
+        0.0515
+      ]
+    },
+    "estimates": [
+      {
+        "size": "small",
+        "full_pct": 0.01924,
+        "full_plus_59_regular_pct": 0.12923
+      },
+      {
+        "size": "large",
+        "full_pct": 0.24956,
+        "full_plus_59_regular_pct": 3.28821
+      }
+    ],
+    "gates": {
+      "managed_sweep_p95_ms_lt": 250,
+      "full_sweep_cpu_pct_one_core_lt": 0.5,
+      "admissions": 0
+    }
+  },
+  "alerts": {
+    "input": "69 native AArch64 samples, real supervisor, synthetic progress",
+    "raised_at": 1,
+    "cleared_at": 60,
+    "audit_interval_ms": 60373.697608,
+    "expired_at_131s": "injected replay only, unknown, unresolved",
+    "browser": {
+      "zh-CN": 1440,
+      "en": 412,
+      "missing_csv": 3
+    }
+  },
+  "rollback": {
+    "scope": "isolated selector, no systemd or sensor changes",
+    "legacy_exit": 0,
+    "legacy_scans": 8,
+    "files_preserved": 32,
+    "remaining_orphans_at_final_scan_exit": 1,
+    "clean_at_final_scan_exit": 0,
+    "old_schema": 2
+  },
+  "live": {
+    "sameElf": true,
+    "sameList": true,
+    "entries": 787,
+    "nfiles": 704,
+    "fr": 30.000648610973183,
+    "hz": 15.000324305486592,
+    "checks": 22,
+    "elapsed_s": 603.320289328,
+    "frames": 18100,
+    "accepted": 9050,
+    "peak_sample_mc": 53125,
+    "inventory_comparison": "path type size blocks inode links mtime ctime mode, no media reread",
+    "production_switched": false
+  }
+}

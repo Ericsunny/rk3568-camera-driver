@@ -40,8 +40,14 @@ inline int endpoint() {
 constexpr size_t v1_frame=offsetof(progress_sample,result_source_ns);
 constexpr size_t v1_size=offsetof(Snapshot,frame)+v1_frame;
 static_assert(v1_frame==368 && v1_size==464, "S20B wire layout changed");
+// v4 extends the supervisor packet only. The recorder still sends v3 frames.
+struct Archive {
+    uint64_t audited_ns=0, invalid_receipts=0, invalid_media=0, failed_receipts=0, holds=0;
+};
+struct Extended { Snapshot base; Archive archive; };
+static_assert(offsetof(Extended,archive)==576 && sizeof(Extended)==616,"archive status ABI");
 struct Publisher {
-    camera::UniqueFd current, previous, legacy;
+    camera::UniqueFd current, previous, legacy, extended;
     static constexpr size_t v2_size=offsetof(Snapshot,frame)+offsetof(progress_sample,open_reject);
     static_assert(v2_size==480 && sizeof(Snapshot)==576, "status compatibility");
     static bool bind_local(camera::UniqueFd& socket,unsigned version) {
@@ -56,14 +62,21 @@ struct Publisher {
     }
     bool open_local() {
         if (!bind_local(current,schema)) return false;
-        return bind_local(previous,2) && bind_local(legacy,1);
+        if (!bind_local(previous,2) || !bind_local(legacy,1)) return false;
+        if (!bind_local(extended,4)) extended.reset();
+        return true;
     }
-    static void serve(int fd,const Snapshot& value,unsigned compat) {
+    static void serve(int fd,const Snapshot& value,unsigned compat,const Archive* extra=nullptr) {
         for (int i=0;fd>=0 && i<4;++i) {
             int client=accept4(fd,nullptr,nullptr,SOCK_CLOEXEC|SOCK_NONBLOCK);
             if (client<0) break;
             if (peer(client)) {
-                if (compat) {
+                if (extra) {
+                    Extended v4{value,*extra};
+                    v4.base.schema_version=4;
+                    v4.base.length=sizeof v4;
+                    (void)send(client,&v4,sizeof v4,MSG_DONTWAIT|MSG_NOSIGNAL);
+                } else if (compat) {
                     Snapshot old=value;
                     old.schema_version=compat;
                     old.length=compat==1 ? v1_size : v2_size;
@@ -77,10 +90,11 @@ struct Publisher {
             close(client);
         }
     }
-    void publish(const Snapshot& value) {
+    void publish(const Snapshot& value,const Archive& archive={}) {
         serve(current.get(),value,false);
         serve(previous.get(),value,2);
         serve(legacy.get(),value,1);
+        serve(extended.get(),value,0,&archive);
     }
 };
 inline bool valid(const Snapshot& s, pid_t pid) {

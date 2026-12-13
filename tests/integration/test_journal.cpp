@@ -168,6 +168,152 @@ static void retire_test(const char *phase,unsigned serial) {
     std::cout<<"PASS retire "<<phase<<"\n";
 }
 #include "../../src/service/backlog.h"
+static void receipt_audit() {
+    auto archive=root/"integrity"/"recordings";
+    auto old=archive/"run-00000001",live=archive/"run-00000002";
+    auto copy=root/"offline"/"run-00000001";
+    fs::create_directories(old);
+    fs::create_directory(live);
+    fs::create_directories(copy);
+    std::ofstream(old/retention::marker)<<"";
+    std::ofstream(live/retention::marker)<<"";
+    record(old);
+    invoke({delivery,old/(name+".json")},0);
+    for (auto ext:{".json",".delivery.json",".h264",".mp4",".packets.csv"})
+        fs::copy_file(old/(name+ext),copy/(name+ext));
+    auto offline=[&](const std::string& status) {
+        auto before=snapshot(copy);
+        auto out=invoke({delivery,"--audit-copy",copy},status=="verified"?0:1);
+        assert(parse_json(out.out).at("status").text==status);
+        assert(before==snapshot(copy) && !fs::exists(copy/".jobs"));
+    };
+    auto light=[&](unsigned bad,unsigned media,unsigned failed) {
+        auto before=snapshot(old);
+        auto b=service::scan(archive,live,true,{},"",false);
+        assert(!b.count && !b.pending && !b.conflicts && !b.orphan);
+        assert(b.invalid_receipts==bad && b.invalid_media==media && b.failed_receipts==failed);
+        assert(before==snapshot(old));
+    };
+    auto receipt=name+".delivery.json",video=name+".mp4";
+    auto report=read_file(copy/receipt),mp4=read_file(copy/video);
+    auto set=[&](const std::string& leaf,const std::string& data) {
+        for (auto dir:{old,copy}) std::ofstream(dir/leaf,std::ios::binary)<<data;
+    };
+    light(0,0,0);
+    offline("verified");
+    invoke({delivery,"--audit-copy",old},2);
+    auto wrong=report;
+    wrong.replace(wrong.find(name+".mp4"),name.size(),"another");
+    for (auto broken:std::vector<std::string>{"","{","{}",wrong,std::string(65537,'X')}) {
+        set(receipt,broken);
+        light(1,0,0);
+        offline("invalid_receipt");
+    }
+    assert(!service::scan(archive,old,true,{},"",false).invalid_receipts);
+    assert(!service::scan(archive,live,true,{},"",false,false).invalid_receipts);
+    {
+        store::Lease busy(old,name);
+        light(0,0,0);
+    }
+    std::ofstream(old/".jobs"/(name+".retire"))<<"test";
+    light(0,0,0);
+    fs::remove(old/".jobs"/(name+".retire"));
+    std::ofstream(old/(name+".retiring"))<<"test";
+    light(0,0,0);
+    fs::remove(old/(name+".retiring"));
+    auto failed=report;
+    failed.replace(failed.find("\"complete\""),10,"\"failed\",\"error\":\"encode failed\"");
+    set(receipt,failed);
+    light(0,0,1);
+    offline("failed");
+    set(receipt,report);
+    set(video,"");
+    // A ticket and a structurally valid receipt cannot authorize a broken MP4.
+    auto ticket=old/".jobs"/(name+".raw");
+    std::ofstream(ticket)<<"test";
+    auto blocked=service::scan(archive,live,true,{},"",false);
+    assert(blocked.conflicts==1 && !blocked.count && !blocked.pending &&
+           blocked.invalid_media==1 && !blocked.orphan);
+    fs::remove(ticket);
+    light(0,1,0);
+    offline("invalid_media");
+    auto changed=mp4;
+    changed.back()^=1;
+    set(video,changed);
+    light(0,0,0); // Byte-for-byte comparison belongs to the offline path.
+    offline("invalid_media");
+    set(video,mp4);
+    auto incorrect=report;
+    auto at=incorrect.find("\"video_frames\":4");
+    assert(at!=std::string::npos);
+    incorrect[at+15]='5';
+    set(receipt,incorrect);
+    offline("invalid_media");
+    set(receipt,report);
+    std::ofstream(copy/(name+".retiring"))<<"test";
+    invoke({delivery,"--audit-copy",copy},2);
+    fs::remove(copy/(name+".retiring"));
+    fs::remove(copy/video);
+    fs::create_symlink(old/video,copy/video);
+    invoke({delivery,"--audit-copy",copy},2);
+    fs::remove(copy/video);
+    fs::create_hard_link(old/video,copy/video);
+    invoke({delivery,"--audit-copy",copy},2);
+    fs::remove(copy/video);
+    fs::copy_file(old/video,copy/video);
+    offline("verified");
+    std::cout<<"PASS receipt audit, failed, damaged, digest, packet count, closed copies, locks and retirement\n";
+}
+
+static void recovery_tests() {
+    for (auto trial:{"empty","held","archived-empty","archived-hold","missing-raw","missing-output",
+                     "wrong-hash","bad-receipt","retiring","busy","archive-collision","foreign-hold"}) {
+        std::string mode=trial;
+        auto dir=root/("recovery-"+mode);
+        fs::create_directory(dir);
+        auto meta=dir/(name+".json"),receipt=dir/(name+".delivery.json"),jobs=dir/".jobs";
+        auto hold=jobs/(name+".hold");
+        bool held=mode=="held" || mode=="archived-hold" || mode=="foreign-hold";
+        record(dir);
+        if (held) {
+            std::ofstream(hold)<<(mode=="foreign-hold"?"other\n":
+                "delivery stopped after retry budget or validation error\n");
+        } else {
+            invoke({delivery,meta},86,"mp4");
+            std::ofstream(receipt)<<(mode=="bad-receipt"?"{":"");
+        }
+        if (mode=="missing-raw") fs::remove(jobs/(name+".raw"));
+        if (mode=="missing-output") fs::remove(jobs/(name+".output"));
+        if (mode=="wrong-hash") std::ofstream(dir/(name+".mp4"))<<"bad";
+        if (mode=="retiring") std::ofstream(jobs/(name+".retire"))<<"retire";
+        if (mode=="archive-collision") std::ofstream(jobs/(name+".failure-empty"))<<"earlier";
+        auto before=snapshot(dir);
+        auto recover=std::vector<std::string>{delivery,"--recover",meta};
+        if (mode=="busy") {
+            store::Lease guard(dir,name);
+            invoke(recover,75);
+            assert(snapshot(dir)==before);
+        } else if (mode=="empty" || mode=="held" || mode.rfind("archived-",0)==0) {
+            invoke({delivery,"--repair",dir},1);
+            assert(snapshot(dir)==before);
+            if (mode.rfind("archived-",0)==0) invoke(recover,86,trial);
+            invoke(recover,0);
+            auto saved=snapshot(dir);
+            auto evidence=jobs/(name+(held?".failure-hold":".failure-empty"));
+            assert(before.at(held?hold:receipt)==saved.at(evidence));
+            assert(parse_json(read_file(receipt)).at("status").text=="complete");
+            assert(!fs::exists(hold) && !fs::exists(jobs/(name+".raw")) &&
+                   !fs::exists(jobs/(name+".output")));
+            invoke(recover,0);
+            assert(saved==snapshot(dir));
+        } else {
+            invoke(recover,1);
+            assert(snapshot(dir)==before);
+        }
+        std::cout<<"PASS recovery "<<mode<<"\n";
+    }
+}
+
 static void inactive_run() {
     auto archive=root/"audit"/"recordings";
     auto old=archive/"run-00000001",live=archive/"run-00000002";
@@ -208,6 +354,8 @@ int main(int argc,char **argv) {
     sample=read_file(argv[3]);
     assert(!sample.empty());
     inactive_run();
+    receipt_audit();
+    recovery_tests();
     std::cout<<"fixture="<<root<<std::endl;
     for (auto phase:{"raw-files","prepared","video","index","payload-sync","metadata","sealed"}) {
         auto dir=root/phase;
@@ -248,6 +396,11 @@ int main(int argc,char **argv) {
     auto saved=snapshot(retry);
     invoke({delivery,"--repair",retry},0);
     assert(snapshot(retry)==saved);
+    invoke({delivery,"--retry",retry/(name+".json")},1);
+    assert(snapshot(retry)==saved);
+    std::ofstream(retry/(name+".delivery.json"))<<"{\"schema\":1,\"status\":\"failed\",\"error\":\"old\","
+        "\"source_json\":\""<<name<<".json\",\"source_video\":\""<<name<<".h264\","
+        "\"output_video\":\""<<name<<".mp4\"}";
     invoke({delivery,"--retry",retry/(name+".json")},0);
     assert(store::has_work(retry/name));
     std::cout<<"PASS manual retry preserves history\n";

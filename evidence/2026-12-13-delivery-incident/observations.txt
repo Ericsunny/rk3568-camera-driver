@@ -1,0 +1,83 @@
+2026-12-13 | Linux VM 5.4.0-216-generic | GCC 9.4.0 | ffmpeg 4.2.7 | strace 5.5
+Source references 929700c / 6bab0a7 / 3e712f0. Board ELF hashes in results.json.
+Trace excerpts from test data only. Private VM prefixes replaced with TEST.
+strace -qq -f -y -e trace=fsync,fdatasync,sync,syncfs,link,linkat,unlink,unlinkat,renameat2 -o TRACE qemu-aarch64-static -L SYSROOT DELIVERY METADATA
+Detailed legacy trace additionally includes openat,write,close (-s 30).
+
+[detailold.out]
+[delivery] complete event_20261212-120000-01.json
+
+[detailold.trace]
+50939 openat(AT_FDCWD, "detailoldcase/event_20261212-120000-01.pending.mp4", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 6<TEST/detailoldcase/event_20261212-120000-01.pending.mp4>
+50939 openat(AT_FDCWD, "detailoldcase/event_20261212-120000-01.pending.mp4", O_RDONLY) = 7<TEST/detailoldcase/event_20261212-120000-01.pending.mp4>
+50939 close(7<TEST/detailoldcase/event_20261212-120000-01.pending.mp4>) = 0
+50939 close(6<TEST/detailoldcase/event_20261212-120000-01.pending.mp4>) = 0
+50941 openat(AT_FDCWD, "detailoldcase/event_20261212-120000-01.pending.mp4", O_RDONLY) = 5<TEST/detailoldcase/event_20261212-120000-01.pending.mp4>
+50941 close(5<TEST/detailoldcase/event_20261212-120000-01.pending.mp4>) = 0
+50933 linkat(AT_FDCWD, "detailoldcase/event_20261212-120000-01.pending.mp4", AT_FDCWD, "detailoldcase/event_20261212-120000-01.mp4", 0) = 0
+50933 unlinkat(AT_FDCWD, "detailoldcase/event_20261212-120000-01.pending.mp4", 0) = 0
+50933 openat(AT_FDCWD, "detailoldcase/event_20261212-120000-01.delivery.json.part", O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC, 0600) = 3<TEST/detailoldcase/event_20261212-120000-01.delivery.json.part>
+50933 write(3<TEST/detailoldcase/event_20261212-120000-01.delivery.json.part>, "{\n  \"schema\": 1,\n  \"status\": \""..., 751) = 751
+50933 close(3<TEST/detailoldcase/event_20261212-120000-01.delivery.json.part>) = 0
+50933 linkat(AT_FDCWD, "detailoldcase/event_20261212-120000-01.delivery.json.part", AT_FDCWD, "detailoldcase/event_20261212-120000-01.delivery.json", 0) = 0
+50933 unlinkat(AT_FDCWD, "detailoldcase/event_20261212-120000-01.delivery.json.part", 0) = 0
+50933 write(1<TEST/detailold.out>, "[delivery] complete event_2026"..., 50) = 50
+
+[actual21.out]
+[delivery] expected canonical private directory owned by service: TEST/actual21case
+
+[private21.out]
+[delivery] unproven raw files
+
+[positive21.out]
+[delivery] complete event_20261212-120000-01.json frames=4
+
+[positive21.trace]
+50621 fsync(3<TEST/positive/newcase>) = 0
+50621 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50623, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+50621 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50625, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+50621 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50627, si_uid=1000, si_status=0, si_utime=0, si_stime=1} ---
+50621 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50629, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+50621 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50631, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+50621 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50633, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+50621 fsync(6<TEST/positive/newcase>) = 0
+50621 fsync(6<TEST/positive/newcase>) = 0
+50621 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50635, si_uid=1000, si_status=0, si_utime=0, si_stime=6} ---
+50621 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50637, si_uid=1000, si_status=0, si_utime=1, si_stime=8} ---
+50621 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50639, si_uid=1000, si_status=0, si_utime=0, si_stime=7} ---
+50621 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=50641, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+50621 fsync(6<TEST/positive/newcase/event_20261212-120000-01.pending.mp4>) = 0
+50621 fsync(6<TEST/positive/newcase>) = 0
+50621 fdatasync(6<TEST/positive/newcase/.jobs/event_20261212-120000-01.output.tmp>) = 0
+50621 renameat2(4<TEST/positive/newcase/.jobs>, "event_20261212-120000-01.output.tmp", 4<TEST/positive/newcase/.jobs>, "event_20261212-120000-01.output", RENAME_NOREPLACE) = 0
+50621 fsync(4<TEST/positive/newcase/.jobs>) = 0
+50621 renameat2(3<TEST/positive/newcase>, "event_20261212-120000-01.pending.mp4", 3<TEST/positive/newcase>, "event_20261212-120000-01.mp4", RENAME_NOREPLACE) = 0
+50621 fsync(3<TEST/positive/newcase>) = 0
+50621 fsync(6<TEST/positive/newcase>) = 0
+50621 fdatasync(6<TEST/positive/newcase/event_20261212-120000-01.delivery.json.part.tmp>) = 0
+50621 renameat2(3<TEST/positive/newcase>, "event_20261212-120000-01.delivery.json.part.tmp", 3<TEST/positive/newcase>, "event_20261212-120000-01.delivery.json.part", RENAME_NOREPLACE) = 0
+50621 fsync(3<TEST/positive/newcase>) = 0
+50621 fsync(6<TEST/positive/newcase/event_20261212-120000-01.delivery.json.part>) = 0
+50621 renameat2(3<TEST/positive/newcase>, "event_20261212-120000-01.delivery.json.part", 3<TEST/positive/newcase>, "event_20261212-120000-01.delivery.json", RENAME_NOREPLACE) = 0
+50621 fsync(3<TEST/positive/newcase>) = 0
+50621 unlinkat(4<TEST/positive/newcase/.jobs>, "event_20261212-120000-01.raw", 0) = 0
+50621 fsync(4<TEST/positive/newcase/.jobs>) = 0
+50621 unlinkat(4<TEST/positive/newcase/.jobs>, "event_20261212-120000-01.output", 0) = 0
+50621 fsync(4<TEST/positive/newcase/.jobs>) = 0
+
+[s21/scan.log]
+legacy_shape pending=0 candidates=0 conflicts=0 orphan=0
+one_raw_ticket_with_empty_receipt pending=0 candidates=0 conflicts=1 orphan=0
+
+[review/scan.log]
+legacy_shape pending=0 candidates=0 conflicts=0 orphan=18
+one_raw_ticket_with_empty_receipt pending=0 candidates=0 conflicts=1 orphan=18
+
+[s21/baseline-plan.txt]
+[plan] event_20261212-120000-01 complete
+
+[s21/empty-plan.txt]
+[protected] event_20261212-120000-01 invalid JSON at byte 0
+
+[s21/empty-repair.txt]
+[protected] event_20261212-120000-01 invalid JSON at byte 0

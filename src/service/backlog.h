@@ -15,6 +15,8 @@ struct Job {
 struct Batch {
     uint64_t bytes=0, oldest_seconds=0, pending=0, conflicts=0;
     unsigned count=0, more=0, orphan=0;
+    // Observations only. Never affect admission, retry or the public wire format.
+    uint64_t invalid_receipts=0, invalid_media=0, failed_receipts=0, holds=0;
     uint64_t orphan_bytes=0, orphan_oldest=0;
     char keys[capacity][192]{};
 };

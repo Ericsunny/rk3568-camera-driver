@@ -1,12 +1,13 @@
 #include "backlog.h"
 #include "lease.h"
+#include "receipt.h"
 #include "../../tools/camera_json.h"
 #include <algorithm>
 #include <cstring>
 #include <ctime>
 #include <set>
 #include <map>
-#include <optional>
+#include <sys/file.h>
 #include <iostream>
 namespace service {
 namespace fs=std::filesystem;
@@ -52,14 +53,35 @@ Batch scan(const fs::path& root,const fs::path& live,bool managed,
             for (auto& [stem,paths]:groups) {
                 auto claimed=[&] {
                     return exists_at(jobs/(stem+".raw")) || exists_at(jobs/(stem+".output")) ||
-                        exists_at(dir/(stem+".retiring")) || exists_at(dir/(stem+".delivery.json"));
+                        exists_at(dir/(stem+".retiring")) || exists_at(jobs/(stem+".retire"));
                 };
                 if (claimed()) continue;
-                std::optional<store::Lease> guard;
-                try {
-                    if (exists_at(jobs/(stem+".lock"))) guard.emplace(dir,stem);
-                } catch (const store::Busy&) { continue; }
+                // A read-only audit must not create a missing lease or journal.
+                camera::UniqueFd lock;
+                auto key=jobs/(stem+".lock");
+                if (exists_at(key)) {
+                    lock.reset(open(key.c_str(),O_RDONLY|O_NOFOLLOW|O_NONBLOCK|O_CLOEXEC));
+                    struct stat pinned{};
+                    if (lock.get()<0 || fstat(lock.get(),&pinned) ||
+                        !regular(key,st,root_stat.st_dev) || pinned.st_dev!=st.st_dev ||
+                        pinned.st_ino!=st.st_ino) { ++reply.conflicts; continue; }
+                    if (flock(lock.get(),LOCK_SH|LOCK_NB)) {
+                        if (errno!=EWOULDBLOCK) ++reply.conflicts;
+                        continue;
+                    }
+                }
                 if (claimed()) continue;
+                auto finding=audit::inspect(dir,stem,root_stat.st_dev,paths);
+                if (claimed() || (lock.get()<0 && exists_at(key))) continue;
+                if (finding.status!="orphan") {
+                    if (finding.status=="present") continue;
+                    if (finding.status=="invalid_receipt") ++reply.invalid_receipts;
+                    else if (finding.status=="failed") ++reply.failed_receipts;
+                    else ++reply.invalid_media;
+                    std::cerr<<"[audit] "<<dir<<" stem="<<stem<<" "<<finding.status
+                             <<" "<<finding.detail<<"\n";
+                    continue;
+                }
                 bool found=false;
                 for (const auto& path:paths) {
                     if (!regular(path,st,root_stat.st_dev)) {
@@ -94,16 +116,15 @@ Batch scan(const fs::path& root,const fs::path& live,bool managed,
             auto stamp=st.st_mtime;
             // The raw intent can precede publication of metadata. A lease
             // distinguishes an active writer from a recoverable interruption.
+            // A leftover journal may request post-commit cleanup. A bare
+            // "complete" string does not establish that the payload exists.
             if (complete) {
-                auto report=dir/(stem+".delivery.json");
-                if (!regular(report,st,root_stat.st_dev) || st.st_size>65536) valid=false;
-                else {
-                    try {
-                        std::ifstream in(report);
-                        auto j=camera::parse_json(std::string(std::istreambuf_iterator<char>(in),{}));
-                        if (j.at("status").text=="failed") { ++reply.conflicts; continue; }
-                        if (j.at("status").text!="complete") valid=false;
-                    } catch (...) { valid=false; }
+                auto check=audit::inspect(dir,stem,root_stat.st_dev,{});
+                if (check.status!="present") {
+                    valid=false;
+                    if (check.status=="failed") ++reply.failed_receipts;
+                    if (check.status=="invalid_receipt") ++reply.invalid_receipts;
+                    if (check.status=="invalid_media") ++reply.invalid_media;
                 }
             }
             if (!complete) {
@@ -116,7 +137,9 @@ Batch scan(const fs::path& root,const fs::path& live,bool managed,
                 }
                 if (stamp>0 && stamp<now) reply.oldest_seconds=std::max(reply.oldest_seconds,uint64_t(now-stamp));
             }
-            if (!valid || exists_at(jobs/(stem+".hold"))) {
+            bool held=exists_at(jobs/(stem+".hold"));
+            if (held) ++reply.holds;
+            if (!valid || held) {
                 if (exists_at(e.path())) ++reply.conflicts;
                 continue;
             }
@@ -126,6 +149,8 @@ Batch scan(const fs::path& root,const fs::path& live,bool managed,
             if (batch.size()==limit && key>*batch.rbegin()) { reply.more=1; continue; }
             try {
                 store::Lease check(dir,stem);
+                if (!exists_at(e.path()) || exists_at(jobs/(stem+".retire")) ||
+                    exists_at(dir/(stem+".retiring"))) continue;
                 if (!exists_at(path)) path=dir/(stem+".pending.json");
                 if (!regular(path,st,root_stat.st_dev) || st.st_size>65536) {
                     ++reply.conflicts; continue;

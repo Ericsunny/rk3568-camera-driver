@@ -16,3 +16,13 @@
 - [受管录像保留](recording-retention.md)：原生服务接入、事件保护、重启续清与同板短测。
 
 完整控制记录和影像另行保留；公开数据不包含可识别人员录像或本地操作材料。失败、版本差异和协议偏差保留，不将历史、替身或局部优化扩展为整机证明。
+
+- [PR26 复审与回归](pr26-review.md) · 短事件确认、旧轮次巡检、准入状态及 v2/v3 兼容。
+
+- [旧 MP4 与空回执调查](delivery-incident.md) · 持久化、回收保护、恢复范围和离线导出判据。
+
+- [S23 历史保全与 S24 完整性巡检](s23-s24.md) · 已验证媒体、残片和回执巡检边界。
+
+- [S25 受控恢复 / Controlled recovery](s25-recovery.md) · [S26 存储告警 / Storage alerts](s26-storage.md)
+
+- [S25–S26 发布前实板专项 / Pre-release board checks](s25-s26-board.md) · 恢复、开销、告警和隔离回退 / Recovery, overhead, alerts and isolated rollback.

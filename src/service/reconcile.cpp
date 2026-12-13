@@ -2,6 +2,7 @@
 // A work record is immutable. Missing proof is never repaired by guessing.
 #include "reconcile.h"
 #include "lease.h"
+#include "receipt.h"
 #include "../storage/target.h"
 #include "../../tools/camera_json.h"
 #include "../../tools/camera_process.h"
@@ -46,15 +47,10 @@ void sync_file(const fs::path& p) {
     require(!close(fd) && ok,"file sync failed");
 }
 unsigned number(const Json& object, const char *key) {
-    const auto& v=object.at(key);
-    require(v.type==Json::Number && v.text.find_first_not_of("0123456789")==v.text.npos &&
-            v.number()<=UINT32_MAX, "invalid unsigned field");
-    return static_cast<unsigned>(v.number());
+    return audit::integer(object,key);
 }
 std::string field(const Json& object,const char *key) {
-    const auto& v=object.at(key);
-    require(v.type==Json::String,"expected text");
-    return v.text;
+    return audit::text(object,key);
 }
 
 std::string playback_rate(long frames,double span) {
@@ -135,7 +131,7 @@ struct Segment {
     Segment(const fs::path& path,std::string stem):dir(path),name(std::move(stem)) {
         require(journal_valid_name(name.c_str()),"unrecognized segment name");
     }
-    void inventory() const {
+    void inventory(bool manual=false) const {
         static const std::set<std::string> allowed={".part",".packets.part",".pending.json",
             ".h264",".packets.csv",".json",".pending.mp4",".mp4",".delivery.json.part",
             ".delivery.json",".keep"};
@@ -150,7 +146,7 @@ struct Segment {
                 auto n=e.path().filename().string();
                 if (n.rfind(name+".",0)!=0) continue;
                 auto ext=n.substr(name.size());
-                require(ext==".lock" || ext==".raw" || ext==".output" ||
+                require(ext==".lock" || ext==".raw" || ext==".output" || (manual && ext==".hold") ||
                         ext.rfind(".failure-",0)==0,"unfinished or unknown work record "+n);
                 trusted(e.path());
             }
@@ -289,9 +285,26 @@ struct Segment {
         std::cout<<"[delivery] "<<(complete?"verified ":"complete ")<<name<<".json frames="<<frames<<"\n";
     }
 
-    std::string classify() {
+    std::string media_option() const {
+        if (!has(".h264") || !fs::file_size(file(".h264"))) {
+            for (auto suffix:{".mp4",".part",".pending.mp4"})
+                if (has(suffix) && fs::file_size(file(suffix))) return "review_partial";
+            return "no_video";
+        }
+        try {
+            require(has(".packets.csv") && !has(".part") && !has(".retiring") &&
+                    fs::file_size(file(".packets.csv"))<=4*1024*1024 &&
+                    fs::file_size(file(".h264"))<=UINT32_MAX,"incomplete");
+            auto span=inspect_packets(file(".packets.csv"),fs::file_size(file(".h264")));
+            playback_rate(span.frames,span.last-span.first);
+            if (frame_count("ffprobe",file(".h264"))==span.frames) return "media_only";
+        } catch (const std::runtime_error&) {}
+        return "review_partial";
+    }
+
+    std::string classify(bool manual=false) {
         if (has(".retiring") || work(".retire")) return "retiring";
-        inventory();
+        inventory(manual);
         if (has(".delivery.json")) {
             auto report=parse_json(read_small(file(".delivery.json")));
             if (number(report,"schema")==1 && field(report,"status")=="failed") return "failed";
@@ -313,6 +326,70 @@ struct Segment {
                 "unproven output");
         return has(".json") ? "deliver" : "resume-raw";
     }
+    // A stopped job needs explicit operator action. Do not take a lease
+    // (which may create files) on unjournaled or legacy recordings.
+    void recover() {
+        store::validate_run(dir);
+        require(work(".lock"),"no existing journal lock");
+        Lease lease(dir,name);
+        require(!has(".retiring") && !work(".retire"),"retiring");
+        inventory(true);
+        bool held=work(".hold");
+        bool empty=has(".delivery.json") && fs::file_size(file(".delivery.json"))==0;
+        if (!empty && !held && !work(".raw") && !work(".output")) {
+            require(classify()=="complete","no recoverable intent");
+            std::cout<<"[recovery] already verified "<<name<<"\n";
+            return;
+        }
+        require(work(".raw") || (!empty && !held && work(".output") && has(".delivery.json")),
+                "raw proof missing");
+        raw(nullptr);
+        long frames=packets();
+        require(frames>=2 && frame_count("ffprobe",file(".h264"))==frames,"invalid source");
+        if (held) {
+            require(read_small(job(".hold"))=="delivery stopped after retry budget or validation error\n",
+                    "unknown hold reason");
+        }
+        require(!held || !work(".failure-hold"),"hold archive already exists");
+        if (empty) {
+            require(work(".output") && has(".mp4") && !has(".pending.mp4") &&
+                    !has(".delivery.json.part"),"missing or ambiguous output proof");
+        } else {
+            // Reject failed records, collisions and unproven partial muxes.
+            auto state=classify(true);
+            require(state=="deliver" || state=="resume-output" || state=="cleanup",
+                    "not an eligible retry");
+        }
+        if (work(".output")) {
+            auto output=file(has(".mp4")?".mp4":".pending.mp4");
+            auto rate=playback_rate(frames,metadata.at("last_ts_ms").number()-
+                                    metadata.at("first_ts_ms").number());
+            auto expected=receipt(frames,rate,digest(output));
+            require(read_small(job(".output"))==expected && frame_count("ffprobe",output)==frames &&
+                    (!has(".delivery.json.part") || read_small(file(".delivery.json.part"))==expected),
+                    "output proof mismatch");
+        }
+        // Preserve the actual old inode. An existing history entry is never
+        // overwritten. After a crash, the original intents still drive replay.
+        auto archive=[&](int from,const std::string& suffix,const std::string& history) {
+            lease.check(dir);
+            auto leaf=name+suffix;
+            require(journal_regular(from,leaf.c_str()) &&
+                    !renameat2(from,leaf.c_str(),lease.state.jobs,(name+history).c_str(),RENAME_NOREPLACE)
+                    && !fsync(lease.state.jobs) && !fsync(lease.fd),"cannot preserve recovery evidence");
+        };
+        if (empty) {
+            archive(lease.fd,".delivery.json",".failure-empty");
+            commit_point("archived-empty");
+        }
+        if (held) {
+            archive(lease.state.jobs,".hold",".failure-hold");
+            commit_point("archived-hold");
+        }
+        raw(&lease);
+        deliver(lease);
+    }
+
     void apply(bool retry=false) {
         Lease lease(dir,name);
         auto status=classify();
@@ -322,6 +399,10 @@ struct Segment {
                     !has(".pending.mp4") && !has(".delivery.json.part"),"failed record protected");
             raw(nullptr);
             auto report=file(".delivery.json");
+            struct stat pinned{};
+            require(!fstat(lease.fd,&pinned) &&
+                    audit::inspect(dir,name,pinned.st_dev,{}).status=="failed",
+                    "unverified failure identity");
             auto old=read_small(report);
             auto failure=name+".failure-"+digest(report);
             if (!work(failure.substr(name.size()))) lease.record(failure,old);
@@ -352,6 +433,61 @@ struct Segment {
         }
     }
 };
+
+// Deep checks are explicit and run only on event-only, closed copies.
+// No lease acquisition, marker creation, repair or publication in this path.
+int audit_copy(const fs::path& dir,bool assess) {
+    retention::private_dir(dir);
+    require(retention::run_name(dir) && dir.string().rfind("/var/lib/entrance-events/",0)!=0 &&
+            !exists_at(dir/retention::marker) && !exists_at(dir/".jobs"),
+            "expected an isolated run-NNNNNNNN copy without management files");
+    struct stat before{};
+    require(!lstat(dir.c_str(),&before),"cannot inspect copy");
+    std::map<std::string,std::vector<fs::path>> groups;
+    for (const auto& entry:fs::directory_iterator(dir)) {
+        auto leaf=entry.path().filename().string();
+        auto dot=leaf.find('.');
+        auto stem=leaf.substr(0,dot);
+        require(dot!=leaf.npos && journal_valid_name(stem.c_str()),"unexpected file in copy");
+        require(leaf.substr(dot)!=".retiring" && leaf.substr(dot)!=".lock",
+                "omit live or retiring groups from the offline copy");
+        audit::member(entry.path(),before.st_dev);
+        groups[stem].push_back(entry.path());
+    }
+    require(!groups.empty(),"no event files");
+    int result=0;
+    for (const auto& [stem,paths]:groups) {
+        auto finding=audit::inspect(dir,stem,before.st_dev,paths);
+        if (finding.status=="present") {
+            try {
+                Segment item(dir,stem);
+                item.raw(nullptr);
+                auto count=item.packets();
+                auto j=audit::record(item.file(".delivery.json"),before.st_dev);
+                item.verify(j,digest(item.file(".mp4")),count);
+                finding={"verified","four hashes and packet ledger match"};
+            } catch (const std::runtime_error& e) {
+                finding={"invalid_media",e.what()};
+            }
+        }
+        if (finding.status!="verified") result=1;
+        std::cout<<"{\"run\":"<<json_quote(dir.filename().string())
+                 <<",\"stem\":"<<json_quote(stem)<<",\"status\":"<<json_quote(finding.status)
+                 <<",\"detail\":"<<json_quote(finding.detail);
+        if (assess) {
+            auto option=finding.status=="verified" ? "none" : Segment(dir,stem).media_option();
+            std::cout<<",\"recovery\":"<<json_quote(option);
+        }
+        std::cout<<"}\n";
+    }
+    struct stat after{};
+    require(!lstat(dir.c_str(),&after) && before.st_dev==after.st_dev &&
+            before.st_ino==after.st_ino && before.st_ctim.tv_sec==after.st_ctim.tv_sec &&
+            before.st_ctim.tv_nsec==after.st_ctim.tv_nsec,"copy changed during audit");
+    std::cout.flush();
+    require(std::cout.good(),"cannot write audit result");
+    return result;
+}
 
 int reconcile(const fs::path& dir,bool repair) {
     store::validate_run(dir);
@@ -396,16 +532,26 @@ int delivery_main(int argc,char **argv) {
     umask(0077);
     try {
         std::string option=argc>1?argv[1]:"";
+        if (option=="--audit-copy" || option=="--assess-copy") {
+            if (argc!=3) return 2;
+            try { return audit_copy(fs::absolute(argv[2]),option=="--assess-copy"); }
+            catch (const std::exception& e) {
+                std::cerr<<"[audit] "<<e.what()<<"\n";
+                return 2;
+            }
+        }
         if (argc==4 && option=="--salvage") return salvage(argv[2],argv[3]);
         if (argc==3 && (option=="--plan" || option=="--repair"))
             return reconcile(fs::absolute(argv[2]),option=="--repair");
-        if (argc!=2 && !(argc==3 && option=="--retry")) {
-            std::cerr<<"usage: camera_delivery [--retry] EVENT.json | --plan RUN | --repair RUN | --salvage SOURCE.h264 PRIVATE_TMPFS_DIR\n";
+        if (argc!=2 && !(argc==3 && (option=="--retry" || option=="--recover"))) {
+            std::cerr<<"usage: camera_delivery [--retry|--recover] EVENT.json | --audit-copy RUN | --assess-copy RUN | --plan RUN | --repair RUN | --salvage SOURCE.h264 PRIVATE_TMPFS_DIR\n";
             return 2;
         }
         auto path=fs::absolute(argv[argc-1]);
         require(path.extension()==".json","expected event metadata");
-        Segment(path.parent_path(),path.stem().string()).apply(argc==3);
+        Segment item(path.parent_path(),path.stem().string());
+        if (option=="--recover") item.recover();
+        else item.apply(argc==3);
         return 0;
     } catch (const store::Busy& e) {
         std::cerr<<"[delivery] "<<e.what()<<"\n";

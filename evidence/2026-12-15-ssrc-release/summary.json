@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-15",
+  "camera_version": "s26-ssrc-r1",
+  "camera_baseline": "c8c531216452e07323c81a6b87279571e8fd7729",
+  "camera_current_worktree": "e35e41c5b318e4d3bfd550e8ff6ff00b2c762200",
+  "old_evrec": "1f8fd341cfa728a2c8b493d15ec336677d9f3c6c4d9795f8be308ae0604466ae",
+  "new_evrec": "ead6137a9af7af1e2f8d04f17808a276a1666b2ec96e57af9978bf3de6d823f5",
+  "edgescope": "p38-072d11b-r1",
+  "package": "072d11b0619e8b37220cf5e499c25d7fda39c73698460b457a5925a0fe2c9905",
+  "before": {
+    "units": 167,
+    "wire": 0,
+    "packets": 2231,
+    "advertised": 210241480
+  },
+  "control": [
+    {
+      "scenario": "alone",
+      "connection": 0,
+      "ssrc": 1243938453,
+      "advertised": 1243938453,
+      "ssrc_mismatch": 0,
+      "packets": 10710,
+      "decoded": 210,
+      "total": 210,
+      "matched": 210,
+      "evict": 0,
+      "skip": 0,
+      "catchup": null
+    },
+    {
+      "scenario": "dual",
+      "connection": 1,
+      "ssrc": 2487148883,
+      "advertised": 2487148883,
+      "ssrc_mismatch": 0,
+      "packets": 9180,
+      "decoded": 180,
+      "total": 210,
+      "matched": 180,
+      "evict": 30,
+      "skip": 0,
+      "catchup": {
+        "age_budget_ms": 41.557,
+        "recovery_s": 0.271
+      }
+    },
+    {
+      "scenario": "dual",
+      "connection": 0,
+      "ssrc": 4078497193,
+      "advertised": 4078497193,
+      "ssrc_mismatch": 0,
+      "packets": 10710,
+      "decoded": 210,
+      "total": 210,
+      "matched": 210,
+      "evict": 0,
+      "skip": 0,
+      "catchup": null
+    }
+  ],
+  "production": [
+    {
+      "run": "real1",
+      "advertised": 2096058385,
+      "format": "hex8",
+      "wire": [
+        2096058385
+      ],
+      "packets": 2091,
+      "units": 165,
+      "complete": 165,
+      "incomplete": 0,
+      "last_complete": true,
+      "rtp_seq_gaps": 0.0,
+      "ssrc_mismatches": 0,
+      "source_mapped": 0,
+      "record_aligned": true
+    },
+    {
+      "run": "timeline",
+      "advertised": 3585340610,
+      "format": "hex8",
+      "wire": [
+        3585340610
+      ],
+      "packets": 2104,
+      "units": 165,
+      "complete": 164,
+      "incomplete": 1,
+      "last_complete": false,
+      "rtp_seq_gaps": 0.0,
+      "ssrc_mismatches": 0,
+      "source_mapped": 0,
+      "record_aligned": true
+    }
+  ],
+  "stop_to_ready_s": 12.13,
+  "startup": {
+    "fps": 30.000859688498778,
+    "gaps": 0,
+    "frames": 120
+  },
+  "ffmpeg": {
+    "intervals_after_first": 89,
+    "ticks_max": 3007,
+    "ticks_min": 2993,
+    "frames": 91
+  },
+  "service": {
+    "same_instance_after_switch": true,
+    "elapsed_s": 486.090672507,
+    "frames": 14583,
+    "fps": 30.000575663771855,
+    "accepted": 7291,
+    "accepted_hz": 14.99925921720912,
+    "preroll": 1,
+    "driver_gaps": 0,
+    "encoder_failures": 0,
+    "return_failures": 0,
+    "stale": 0,
+    "opened": 0,
+    "delivery_tested": false,
+    "clients_at_end": 0,
+    "old_archive_files_unchanged": 37,
+    "restart_count": 0,
+    "preserved_3a": true,
+    "armed": "default",
+    "tcp_modules_loaded": false,
+    "diagnostic_temperature_peak_C": 51.25,
+    "new_sweep": true
+  },
+  "p37": {
+    "schema": "edgescope-packet-report/1",
+    "reason": "time",
+    "records": 3088,
+    "incomplete": 0,
+    "drops": 0,
+    "events": {
+      "handshake": false,
+      "repeat_bytes": 0,
+      "unseen_ranges": 0,
+      "late_ranges": 0,
+      "sack_gaps": 0,
+      "zero_events": 0,
+      "reopened": 0,
+      "duplicate_records": 0,
+      "behind_clock_records": 2,
+      "network_loss": null
+    },
+    "quality": "no_reported_drops"
+  },
+  "p37_arm_x86_report": "210a6e59de7b87ffe5f88572af0be7f14b56b9644b9271bd777f45d175b5895c",
+  "clients_off_bytes": 0,
+  "web": {
+    "http": 200,
+    "redirect": 302,
+    "sample": 21,
+    "detail": 10,
+    "play": 5,
+    "final_detail_left": 0,
+    "timing_windows": 11,
+    "timing_pairs": 157.0,
+    "timing_exit": true,
+    "timing_failed": false,
+    "timing_loss": false
+  },
+  "common_fields": {
+    "frame": 51,
+    "top": 15,
+    "pairs": 16,
+    "pass": 16
+  },
+  "tests": {
+    "linux": {
+      "fail": 0,
+      "skip": 1,
+      "pass": 80
+    },
+    "agent_native": "pass",
+    "windows": {
+      "fail": 0,
+      "skip": 7,
+      "pass": 74
+    },
+    "camera_native": "pass"
+  }
+}

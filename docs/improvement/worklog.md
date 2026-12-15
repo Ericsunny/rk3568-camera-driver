@@ -72,3 +72,7 @@ The local S24 baseline on 3e712f0 passed 12 recovery cases and 33 actual deliver
 助手以真实交付程序、监督器及采集器配合进度替身完成隔离验收。12 个恢复用例通过。38 与 256 组完整巡检 p95 分别为 12.52 和 155.70 ms。第 60 条实板样本才解除告警。残件保留到末次扫描时退出 1，健康对照退出 0。旧监督器读取 4 组恢复副本，32 个文件摘要一致。首次管道解码计数、静态目录命名、补充回放时间错位均保留于[复测记录](../../evidence/2026-12-13-s25-s26-board/README.md)。生产实例 603.320 秒内未切换，787 条目录记录一致。
 
 Assistant-run isolated tests paired real delivery, supervisor and agent binaries with a progress double. All 12 recovery cases passed. The 38 and 256 group p95s were 12.52 and 155.70 ms. Sample 60 cleared the alert. Final orphan detection returned 1 and the clean control returned 0. Four restored groups retained 32 file hashes under the old supervisor. See the [retests](../../evidence/2026-12-13-s25-s26-board/README.md) for the initial decode count, directory naming and replay clock discrepancy. The production instance and 787 metadata entries were unchanged across 603.320 seconds.
+
+## 2026-12-15　SSRC 统一及 P38 验收
+
+[修复前定位](../../evidence/2026-12-15-edgescope-p38/README.md)发现通告值和 RTP 头不符。统一单 NAL 与 FU-A 的 SSRC，SETUP 输出八位十六进制。[发布与恢复](../../evidence/2026-12-15-ssrc-release/README.md)保留旧版复现及 #68 复测。随后完成[环与断开复盘](../../evidence/2026-12-15-p38-field/README.md)及[同板隔离回放与预览](../../evidence/2026-12-15-p38-event-preview/README.md)。现役预览 2070 帧，隔离事件交付 226 帧。没有当天真人触发和 eMMC 并发实测。发布前从 c8c5312 的独立检出核对正式归档，Linux 下 test-rtsp-next 通过。

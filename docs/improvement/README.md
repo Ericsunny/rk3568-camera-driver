@@ -1,5 +1,9 @@
 # 性能改进与验证
 
+## 2026-12-15 · RTSP 与 EdgeScope P38
+
+[修复前的跨端定位](../../evidence/2026-12-15-edgescope-p38/README.md) · [SSRC 修复、发布及回退](../../evidence/2026-12-15-ssrc-release/README.md) · [环淘汰与断开复盘](../../evidence/2026-12-15-p38-field/README.md) · [隔离事件与现役预览验收](../../evidence/2026-12-15-p38-event-preview/README.md)
+
 [重构版实现与编译](entrance-delivery.md) · [#68 验收与局限](../../evidence/2026-12-12-entrance-delivery/README.md) · [S22 网页监控](../../web/monitor/README.md)
 
 - [rkcammon 观测原理与数据入口](camera-perf-tool-design.md)

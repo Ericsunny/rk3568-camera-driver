@@ -16,3 +16,4 @@
 evidence/2026-12-09-rkcammon*/**/*.txt -text -whitespace linguist-generated
 evidence/2026-12-12-entrance-delivery/* -text linguist-generated
 evidence/2026-12-12-entrance-delivery/README.md text eol=lf -linguist-generated
+evidence/2026-12-15-p38-event-preview/summary.json -text whitespace=cr-at-eol

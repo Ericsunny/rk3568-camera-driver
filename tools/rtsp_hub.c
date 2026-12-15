@@ -18,6 +18,7 @@
 #include <pthread.h>
 #include <signal.h>
 #include <sys/socket.h>
+#include <sys/random.h>
 #include <sys/ioctl.h>
 #include <netinet/in.h>
 #include <netinet/tcp.h>
@@ -594,7 +595,19 @@ static int rtsp_send_interleaved(int fd, int ch, const uint8_t *rtp, int len,
 	return RTSP_TX_OK;
 }
 
-/* A2: RTP 状态(seq)全部经 rtsp_cli* 传入, 无 g_ 全局(docs/38 §4.2a) */
+/* RFC 3550 §5.1: same source for every packet, including all FU-A fragments. */
+static void rtp_header(uint8_t *pkt, uint16_t seq, uint32_t ts, uint32_t ssrc, int marker)
+{
+	uint32_t stamp = htonl(ts), source = htonl(ssrc);
+
+	pkt[0] = RTP_V2_HEADER;
+	pkt[1] = RTP_H264_PAYLOAD_TYPE | (marker ? RTP_MARKER_BIT : 0);
+	pkt[2] = (uint8_t)(seq >> 8);
+	pkt[3] = (uint8_t)seq;
+	memcpy(pkt + 4, &stamp, sizeof(stamp));
+	memcpy(pkt + 8, &source, sizeof(source));
+}
+
 static int rtsp_send_nal(struct rtsp_cli *c, const uint8_t *nal, int len,
 			 uint32_t ts, int marker, struct txdiag *dg)
 {
@@ -605,15 +618,7 @@ static int rtsp_send_nal(struct rtsp_cli *c, const uint8_t *nal, int len,
 		uint8_t pkt[12 + MAXP];
 		uint16_t sq = c->seq;
 
-		memset(pkt, 0, 12);
-		pkt[0] = RTP_V2_HEADER;
-		pkt[1] = RTP_H264_PAYLOAD_TYPE | (marker ? RTP_MARKER_BIT : 0);
-		pkt[2] = (uint8_t)(sq >> 8);
-		pkt[3] = (uint8_t)sq;
-		pkt[4] = (uint8_t)(ts >> 24);
-		pkt[5] = (uint8_t)(ts >> 16);
-		pkt[6] = (uint8_t)(ts >> 8);
-		pkt[7] = (uint8_t)ts;
+		rtp_header(pkt, sq, ts, c->ssrc, marker);
 		memcpy(pkt + 12, nal, (size_t)len);
 		c->seq++;
 		rc = rtsp_send_interleaved(c->fd, c->ch, pkt, 12 + len, dg);
@@ -633,15 +638,7 @@ static int rtsp_send_nal(struct rtsp_cli *c, const uint8_t *nal, int len,
 			if (n > MAXP - 2)
 				n = MAXP - 2;
 			end = (off + n >= len);
-			memset(pkt, 0, 12);
-			pkt[0] = RTP_V2_HEADER;
-			pkt[1] = RTP_H264_PAYLOAD_TYPE | ((end && marker) ? RTP_MARKER_BIT : 0);
-			pkt[2] = (uint8_t)(sq >> 8);
-			pkt[3] = (uint8_t)sq;
-			pkt[4] = (uint8_t)(ts >> 24);
-			pkt[5] = (uint8_t)(ts >> 16);
-			pkt[6] = (uint8_t)(ts >> 8);
-			pkt[7] = (uint8_t)ts;
+			rtp_header(pkt, sq, ts, c->ssrc, end && marker);
 			pkt[12] = (uint8_t)((nal[0] & 0xe0) | 28);	/* FU indicator */
 			pkt[13] = (uint8_t)((nal[0] & 0x1f) |
 					    (first ? H264_FU_START_BIT : 0) | (end ? 0x40 : 0));
@@ -660,6 +657,28 @@ static int rtsp_send_nal(struct rtsp_cli *c, const uint8_t *nal, int len,
 		}
 	}
 	return RTSP_TX_OK;
+}
+
+/* Choose once at SETUP. Do not expose the client pointer or reuse a live ID. */
+static int rtsp_assign_ssrc(struct rtsp_cli *c)
+{
+	for (int attempt = 0; attempt < 8; ++attempt) {
+		uint32_t id;
+		int i;
+
+		if (getrandom(&id, sizeof(id), GRND_NONBLOCK) != sizeof(id) || !id)
+			continue;
+		pthread_mutex_lock(&g_rtsp_lock);
+		for (i = 0; i < RTSP_CLI_MAX; ++i)
+			if (g_cli[i].used && g_cli[i].ssrc == id)
+				break;
+		if (i == RTSP_CLI_MAX)
+			c->ssrc = id;
+		pthread_mutex_unlock(&g_rtsp_lock);
+		if (i == RTSP_CLI_MAX)
+			return 0;
+	}
+	return -1;
 }
 
 /* 把整帧(Annex-B, 多个 NAL)按 RTP 发出; 最后一个包打 marker。
@@ -1118,14 +1137,14 @@ static void *rtsp_client_thread(void *arg)
 			/* A2: 每客户端独立 ssrc/session(原来共用固定值) */
 			snprintf(c->session, sizeof(c->session), "%08x",
 				 (unsigned)(now_ms_mono() ^ (uintptr_t)c));
-			c->ssrc = (uint32_t)(now_ms_mono() * 2654435761u) ^
-				  (uint32_t)(uintptr_t)c;
+			if (rtsp_assign_ssrc(c) < 0)
+				break;
 			c->ch = ch_rtp;
 			dl = now_ms_mono() + 10 * 1000;	/* A3: 10s 内必须 PLAY */
 			snprintf(out, sizeof(out),
 				 "RTSP/1.0 200 OK\r\nCSeq: %d\r\n"
 				 "Session: %s\r\n"
-				 "Transport: RTP/AVP/TCP;unicast;interleaved=%d-%d;ssrc=%u\r\n\r\n",
+				 "Transport: RTP/AVP/TCP;unicast;interleaved=%d-%d;ssrc=%08X\r\n\r\n",
 				 cseq, c->session, ch_rtp, ch_rtcp,
 				 (unsigned)c->ssrc);
 			rc = rtsp_xwrite(c->fd, out, strlen(out));

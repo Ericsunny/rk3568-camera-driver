@@ -1,0 +1,728 @@
+{
+  "date": "2026-12-15",
+  "status": "independent candidate",
+  "formal": "P36 #68 S26 entrance30",
+  "test": {
+    "linux_node": {
+      "fail": 0,
+      "skip_history": 1,
+      "pass": 80
+    },
+    "windows_node": {
+      "fail": 0,
+      "skip_linux": 7,
+      "pass": 74
+    },
+    "native": "pass",
+    "asan_ubsan": "pass",
+    "build_identical_to_p36": [
+      "agent_x86_64",
+      "agent_arm64"
+    ]
+  },
+  "vm": {
+    "host": "Linux 5.4.0-216-generic x86_64",
+    "input": "1280x720 IDR 67562 bytes x 210 @ 30",
+    "clock": "CLOCK_MONOTONIC",
+    "endpoint": "avcodec_receive_frame",
+    "alone": {
+      "connection": 0,
+      "endpoint": "decode",
+      "units": 210,
+      "matched": 210,
+      "unmatched": 0,
+      "incomplete": 0,
+      "ssrc_mismatches": 210,
+      "packets": 10710,
+      "decoded": 210,
+      "unique_source": 210,
+      "source_total": 210,
+      "source_missing": 0,
+      "evict": 0,
+      "skip": 0,
+      "age_ms": {
+        "valid": 210,
+        "total": 210,
+        "p50": 4.949,
+        "p95": 5.901,
+        "p99": 6.989,
+        "max": 10.078
+      },
+      "gap_ms": {
+        "valid": 209,
+        "total": 210,
+        "p50": 30.784,
+        "p95": 46.624,
+        "p99": 49.411,
+        "max": 52.619
+      },
+      "catchup": null,
+      "screen": null,
+      "receive_before_send_stamp": 17,
+      "stages": {
+        "source_to_ring_ms": {
+          "valid": 210,
+          "total": 210,
+          "p50": 0.272,
+          "p95": 0.404,
+          "p99": 0.448,
+          "max": 0.559
+        },
+        "ring_ms": {
+          "valid": 210,
+          "total": 210,
+          "p50": 0.061,
+          "p95": 0.531,
+          "p99": 1.051,
+          "max": 1.453
+        },
+        "take_to_send_ms": {
+          "valid": 210,
+          "total": 210,
+          "p50": 0.696,
+          "p95": 1.059,
+          "p99": 1.259,
+          "max": 1.417
+        },
+        "send_to_receive_ms": {
+          "valid": 193,
+          "total": 210,
+          "p50": 0.044,
+          "p95": 0.172,
+          "p99": 0.368,
+          "max": 0.545
+        },
+        "decode_ms": {
+          "valid": 210,
+          "total": 210,
+          "p50": 3.731,
+          "p95": 4.345,
+          "p99": 5.217,
+          "max": 6.772
+        },
+        "display_sync_ms": {
+          "valid": 0,
+          "total": 210,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "stalls": []
+    },
+    "dual": [
+      {
+        "connection": 0,
+        "endpoint": "decode",
+        "units": 210,
+        "matched": 210,
+        "unmatched": 0,
+        "incomplete": 0,
+        "ssrc_mismatches": 210,
+        "packets": 10710,
+        "decoded": 210,
+        "unique_source": 210,
+        "source_total": 210,
+        "source_missing": 0,
+        "evict": 0,
+        "skip": 0,
+        "age_ms": {
+          "valid": 210,
+          "total": 210,
+          "p50": 5.246,
+          "p95": 7.432,
+          "p99": 9.17,
+          "max": 9.527
+        },
+        "gap_ms": {
+          "valid": 209,
+          "total": 210,
+          "p50": 30.916,
+          "p95": 46.711,
+          "p99": 49.093,
+          "max": 52.873
+        },
+        "catchup": null,
+        "screen": null,
+        "receive_before_send_stamp": 34,
+        "stages": {
+          "source_to_ring_ms": {
+            "valid": 210,
+            "total": 210,
+            "p50": 0.291,
+            "p95": 0.395,
+            "p99": 0.432,
+            "max": 0.453
+          },
+          "ring_ms": {
+            "valid": 210,
+            "total": 210,
+            "p50": 0.174,
+            "p95": 0.51,
+            "p99": 0.84,
+            "max": 1.154
+          },
+          "take_to_send_ms": {
+            "valid": 210,
+            "total": 210,
+            "p50": 0.891,
+            "p95": 1.121,
+            "p99": 1.234,
+            "max": 1.297
+          },
+          "send_to_receive_ms": {
+            "valid": 176,
+            "total": 210,
+            "p50": 0.01,
+            "p95": 0.242,
+            "p99": 4.122,
+            "max": 4.206
+          },
+          "decode_ms": {
+            "valid": 210,
+            "total": 210,
+            "p50": 3.77,
+            "p95": 5.659,
+            "p99": 5.936,
+            "max": 6.29
+          },
+          "display_sync_ms": {
+            "valid": 0,
+            "total": 210,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "stalls": []
+      },
+      {
+        "connection": 1,
+        "endpoint": "decode",
+        "units": 180,
+        "matched": 180,
+        "unmatched": 0,
+        "incomplete": 0,
+        "ssrc_mismatches": 180,
+        "packets": 9180,
+        "decoded": 180,
+        "unique_source": 180,
+        "source_total": 210,
+        "source_missing": 30,
+        "evict": 30,
+        "skip": 0,
+        "age_ms": {
+          "valid": 180,
+          "total": 180,
+          "p50": 5.487,
+          "p95": 924.836,
+          "p99": 2181.953,
+          "max": 2207.866
+        },
+        "gap_ms": {
+          "valid": 179,
+          "total": 180,
+          "p50": 30.166,
+          "p95": 46.514,
+          "p99": 49.237,
+          "max": 2235.803
+        },
+        "catchup": {
+          "age_budget_ms": 41.139,
+          "recovery_s": 0.284
+        },
+        "screen": null,
+        "receive_before_send_stamp": 0,
+        "stages": {
+          "source_to_ring_ms": {
+            "valid": 180,
+            "total": 180,
+            "p50": 0.293,
+            "p95": 0.399,
+            "p99": 0.436,
+            "max": 0.453
+          },
+          "ring_ms": {
+            "valid": 180,
+            "total": 180,
+            "p50": 0.128,
+            "p95": 727.825,
+            "p99": 986.755,
+            "max": 1006.071
+          },
+          "take_to_send_ms": {
+            "valid": 180,
+            "total": 180,
+            "p50": 0.757,
+            "p95": 2.563,
+            "p99": 10.931,
+            "max": 2034.79
+          },
+          "send_to_receive_ms": {
+            "valid": 180,
+            "total": 180,
+            "p50": 0.07,
+            "p95": 11.053,
+            "p99": 2176.38,
+            "max": 2201.865
+          },
+          "decode_ms": {
+            "valid": 180,
+            "total": 180,
+            "p50": 3.691,
+            "p95": 5.839,
+            "p99": 6.111,
+            "max": 6.13
+          },
+          "display_sync_ms": {
+            "valid": 0,
+            "total": 180,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          }
+        },
+        "stalls": [
+          {
+            "at_s": 4.219,
+            "rtp90": 180000,
+            "source_missing": 0,
+            "skip": 0,
+            "evict": 0,
+            "rtp_gap": 0,
+            "complete": true,
+            "tcp_blocking": null,
+            "take_to_send_ms": 0.262,
+            "receive_gap_ms": 2232.817,
+            "decode_gap_ms": 2235.803,
+            "decode_ms": 5.45,
+            "display_sync_ms": null,
+            "endpoint_gap_ms": 2235.803,
+            "hold_ms": null,
+            "bytes": 68459,
+            "serialization_scale_ms": null,
+            "evidence": [
+              "receive"
+            ],
+            "classification": "receive"
+          },
+          {
+            "at_s": 4.233,
+            "rtp90": 195000,
+            "source_missing": 0,
+            "skip": 0,
+            "evict": 0,
+            "rtp_gap": 0,
+            "complete": true,
+            "tcp_blocking": true,
+            "take_to_send_ms": 2034.79,
+            "receive_gap_ms": 1.925,
+            "decode_gap_ms": 1.482,
+            "decode_ms": 1.326,
+            "display_sync_ms": null,
+            "endpoint_gap_ms": 1.482,
+            "hold_ms": null,
+            "bytes": 68459,
+            "serialization_scale_ms": null,
+            "evidence": [
+              "possible-tcp"
+            ],
+            "classification": "possible-tcp"
+          },
+          {
+            "at_s": 4.235,
+            "rtp90": 288000,
+            "source_missing": 30,
+            "skip": 0,
+            "evict": 30,
+            "rtp_gap": 0,
+            "complete": true,
+            "tcp_blocking": null,
+            "take_to_send_ms": 10.931,
+            "receive_gap_ms": 1.491,
+            "decode_gap_ms": 2.045,
+            "decode_ms": 1.88,
+            "display_sync_ms": null,
+            "endpoint_gap_ms": 2.045,
+            "hold_ms": null,
+            "bytes": 68459,
+            "serialization_scale_ms": null,
+            "evidence": [
+              "source-gap"
+            ],
+            "classification": "source-gap"
+          }
+        ]
+      }
+    ],
+    "pause_ms": 2015.619,
+    "viewer_included_in_cost": true,
+    "alone_cost": {
+      "user_s": 0.44,
+      "elapsed_s": 7.44,
+      "peak_kib": 26564,
+      "sys_s": 0.49
+    },
+    "dual_cost": {
+      "user_s": 1.03,
+      "elapsed_s": 7.43,
+      "peak_kib": 32008,
+      "sys_s": 0.91
+    }
+  },
+  "board": {
+    "clock": "frame.complete_ns",
+    "elapsed_s": 53.898524333,
+    "fps": 30.000821358479623,
+    "accepted_hz": 15.009687371063707,
+    "sampled_peak_c": 51.25,
+    "instance_unchanged": true,
+    "start": {
+      "completed": 254169,
+      "accepted": 127082,
+      "complete_ns": "8486770416001",
+      "preroll_ready": 1,
+      "opened": 0,
+      "gaps": 0,
+      "stale": 0,
+      "return_failures": 0,
+      "encoder_failures": 0,
+      "clients": 0
+    },
+    "end": {
+      "completed": 255786,
+      "accepted": 127891,
+      "complete_ns": "8540668940334",
+      "preroll_ready": 1,
+      "opened": 0,
+      "gaps": 0,
+      "stale": 0,
+      "return_failures": 0,
+      "encoder_failures": 0,
+      "clients": 0
+    },
+    "recording_delivery": "not tested",
+    "armed": "default",
+    "diagnostics_modules_loaded": false,
+    "player": {
+      "connection": 0,
+      "endpoint": "receive",
+      "units": 167,
+      "matched": 0,
+      "unmatched": 167,
+      "incomplete": 0,
+      "ssrc_mismatches": 167,
+      "packets": 2231,
+      "decoded": 0,
+      "unique_source": 0,
+      "source_total": null,
+      "source_missing": null,
+      "evict": null,
+      "skip": null,
+      "age_ms": {
+        "valid": 0,
+        "total": 167,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "gap_ms": {
+        "valid": 166,
+        "total": 167,
+        "p50": 32.607,
+        "p95": 43.532,
+        "p99": 46.829,
+        "max": 52.306
+      },
+      "catchup": null,
+      "screen": null,
+      "receive_before_send_stamp": 0,
+      "stages": {
+        "source_to_ring_ms": {
+          "valid": 0,
+          "total": 167,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "ring_ms": {
+          "valid": 0,
+          "total": 167,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "take_to_send_ms": {
+          "valid": 0,
+          "total": 167,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "send_to_receive_ms": {
+          "valid": 0,
+          "total": 167,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "decode_ms": {
+          "valid": 0,
+          "total": 167,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "display_sync_ms": {
+          "valid": 0,
+          "total": 167,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        }
+      },
+      "stalls": []
+    },
+    "record_aligned": true,
+    "advertised": 210241480,
+    "wire_ssrc": 0,
+    "off_cost": {
+      "elapsed_s": 5.03,
+      "peak_kib": 3712,
+      "user_s": 0,
+      "sys_s": 0.06,
+      "output_bytes": 0,
+      "read_bytes": 2721652
+    },
+    "on_cost": {
+      "elapsed_s": 5.56,
+      "peak_kib": 4080,
+      "user_s": 0,
+      "sys_s": 0.06,
+      "output_bytes": 80245,
+      "read_bytes": 2957271
+    }
+  },
+  "history": {
+    "date": "2026-12-11",
+    "anchors": [
+      {
+        "board": 1804.795656117,
+        "offset": 38907.390236133,
+        "error_ms": 0.58085
+      },
+      {
+        "board": 1878.030517142,
+        "offset": 38907.391965008,
+        "error_ms": 0.68265
+      },
+      {
+        "board": 1901.841720076,
+        "offset": 38907.392554174,
+        "error_ms": 0.63625
+      },
+      {
+        "board": 1965.693937741,
+        "offset": 38907.394023909,
+        "error_ms": 0.64575
+      }
+    ],
+    "normal_range": 31,
+    "weak_range": 2,
+    "normal_limited": {
+      "window_s": [
+        15,
+        41
+      ],
+      "frames": 780,
+      "age_ms": {
+        "valid": 780,
+        "total": 780,
+        "p50": 34.193,
+        "p95": 50.4,
+        "p99": 67.308,
+        "max": 152.862
+      },
+      "decode_age_ms": {
+        "valid": 780,
+        "total": 780,
+        "p50": 24.515,
+        "p95": 42.916,
+        "p99": 51.496,
+        "max": 122.102
+      },
+      "onscreen_ms": {
+        "valid": 2600,
+        "total": 2600,
+        "p50": 53.432,
+        "p95": 66.809,
+        "p99": 83.466,
+        "max": 180.088
+      },
+      "longest_hold_ms": 152.402,
+      "socket_mbps": 4.104,
+      "source_missing": 0,
+      "corrupt": 0,
+      "display_errors": 0
+    },
+    "normal_hold": {
+      "at_s": 33.956,
+      "rtp90": 169650729,
+      "source_missing": 0,
+      "skip": null,
+      "evict": null,
+      "rtp_gap": 0,
+      "complete": null,
+      "tcp_blocking": null,
+      "take_to_send_ms": null,
+      "receive_gap_ms": 36.611,
+      "decode_gap_ms": 33.148,
+      "decode_ms": 1.794,
+      "display_sync_ms": 127.246,
+      "endpoint_gap_ms": 152.402,
+      "hold_ms": 152.402,
+      "bytes": 8226,
+      "key": false,
+      "serialization_scale_ms": 16.033,
+      "evidence": [
+        "display"
+      ],
+      "classification": "display"
+    },
+    "weak_limited": {
+      "window_s": [
+        15,
+        41
+      ],
+      "frames": 70,
+      "age_ms": {
+        "valid": 70,
+        "total": 70,
+        "p50": 3717.947,
+        "p95": 5717.775,
+        "p99": 6053.284,
+        "max": 6053.284
+      },
+      "decode_age_ms": {
+        "valid": 70,
+        "total": 70,
+        "p50": 3699.874,
+        "p95": 5714.87,
+        "p99": 6036.42,
+        "max": 6036.42
+      },
+      "onscreen_ms": {
+        "valid": 2600,
+        "total": 2600,
+        "p50": 5843.449,
+        "p95": 6523.434,
+        "p99": 6773.439,
+        "max": 7033.439
+      },
+      "longest_hold_ms": 1084.081,
+      "socket_mbps": 1.189,
+      "source_missing": 533,
+      "corrupt": 0,
+      "display_errors": 0
+    },
+    "weak_key": {
+      "at_s": 33.254,
+      "rtp90": 169086742,
+      "source_missing": 29,
+      "skip": null,
+      "evict": null,
+      "rtp_gap": 0,
+      "complete": null,
+      "tcp_blocking": null,
+      "take_to_send_ms": null,
+      "receive_gap_ms": 1074.916,
+      "decode_gap_ms": 1076.149,
+      "decode_ms": 8.95,
+      "display_sync_ms": 16.401,
+      "endpoint_gap_ms": 1084.081,
+      "hold_ms": 1084.081,
+      "bytes": 157952,
+      "key": true,
+      "serialization_scale_ms": 1063.046,
+      "evidence": [
+        "receive",
+        "source-gap"
+      ],
+      "classification": "mixed"
+    },
+    "weak_catchup": {
+      "age_budget_ms": 101.343,
+      "recovery_s": 1.037
+    },
+    "total_missing": 678,
+    "evicted": 497,
+    "skipped": 181,
+    "recordings": [
+      {
+        "rows": 239,
+        "gaps": 0,
+        "mp4_frames": "239",
+        "packet_hash_ok": true
+      },
+      {
+        "rows": 658,
+        "gaps": 0,
+        "mp4_frames": "658",
+        "packet_hash_ok": true
+      },
+      {
+        "rows": 240,
+        "gaps": 0,
+        "mp4_frames": "240",
+        "packet_hash_ok": true
+      }
+    ]
+  },
+  "rfc4571": {
+    "date": "2026-12-07",
+    "matched": 62,
+    "unmatched": 2,
+    "first": {
+      "target_rtp_seq": 2969,
+      "later_rtp_seq": 2970,
+      "hole": [
+        2114002,
+        2115204
+      ],
+      "later_bytes": [
+        2115204,
+        2116406
+      ],
+      "sack": "2115204|2116406",
+      "cumulative_ack": 2114002,
+      "repair_seen_ms": 27.438,
+      "sack_to_app_ms": 19.905
+    },
+    "anchors": [
+      {
+        "board": 2488.188970575,
+        "offset": 14836.890524775,
+        "error_ms": 0.32825
+      },
+      {
+        "board": 2519.539680642,
+        "offset": 14836.891200758,
+        "error_ms": 0.3208
+      }
+    ],
+    "no_sack": [
+      6786,
+      8349
+    ]
+  }
+}

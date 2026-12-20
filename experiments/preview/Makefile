@@ -6,6 +6,8 @@ LIB := -L$(DEP)/lib -Wl,--allow-shlib-undefined
 test:
 	$(CC) -std=gnu11 -Wall -Wextra -Werror $(LAB)/test_policy.c -o test_policy
 	./test_policy
+	$(CXX) -std=c++17 -Wall -Wextra -Werror $(LAB)/test_rate.cpp -o test_rate
+	./test_rate
 
 prepare:
 	test ! -e .git && test -f .preview-sandbox
@@ -27,3 +29,8 @@ board:
 player:
 	$(CC) -O2 -Wall -Wextra -Werror -fPIC -shared $(LAB)/render_probe.c -ldl -o render_probe.so
 	$(CC) -O2 -Wall -Wextra -Werror $(LAB)/replay.c -o replay
+
+.PHONY: replay-ts
+TS_FLAGS ?= $(shell pkg-config --cflags --libs libavformat libavcodec libavutil)
+replay-ts:
+	$(CC) -O2 -Wall -Wextra -Werror -DREPLAY_TS $(LAB)/replay.c $(TS_FLAGS) -o replay-ts

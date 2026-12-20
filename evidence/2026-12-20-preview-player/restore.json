@@ -1,0 +1,44 @@
+{
+  "boot_same": true,
+  "kernel": "4.19.232 #68",
+  "service": "entrance30",
+  "armed": "default",
+  "ready": true,
+  "active": true,
+  "restarts": 0,
+  "threeA_unchanged": true,
+  "original_restored_and_checked": true,
+  "original_evrec_sha256": "ead6137a9af7af1e2f8d04f17808a276a1666b2ec96e57af9978bf3de6d823f5",
+  "test": {
+    "opened": 8,
+    "sealed": 8,
+    "delivered": 8,
+    "errors": 0,
+    "retries": 0,
+    "encoder_failures": 0,
+    "return_failures": 0
+  },
+  "after": {
+    "same_instance": true,
+    "samples": [
+      {
+        "sent_ns": 4805157273835,
+        "completed": 462,
+        "accepted": 228,
+        "gaps": 0,
+        "pending": 1,
+        "delivered": 0,
+        "errors": 0
+      },
+      {
+        "sent_ns": 5202147940390,
+        "completed": 12372,
+        "accepted": 6184,
+        "gaps": 0,
+        "pending": 0,
+        "delivered": 15,
+        "errors": 0
+      }
+    ]
+  }
+}

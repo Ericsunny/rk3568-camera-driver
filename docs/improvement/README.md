@@ -1,5 +1,9 @@
 # 性能改进与验证
 
+## 2026-12-20 · 高清 IDR 降速和实际播放
+
+[实拍与 ffplay 对照](preview-player-20261220.md) · [独立测试程序](../../experiments/preview/README.md) · [分窗数据与复核方法](../../evidence/2026-12-20-preview-player/README.md) · [BSP 补丁](../../evidence/2026-12-20-preview-player/bsp.md)
+
 ## 2026-12-15 · RTSP 与 EdgeScope P38
 
 [修复前的跨端定位](../../evidence/2026-12-15-edgescope-p38/README.md) · [SSRC 修复、发布及回退](../../evidence/2026-12-15-ssrc-release/README.md) · [环淘汰与断开复盘](../../evidence/2026-12-15-p38-field/README.md) · [隔离事件与现役预览验收](../../evidence/2026-12-15-p38-event-preview/README.md)

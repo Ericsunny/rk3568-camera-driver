@@ -1,5 +1,7 @@
 # RK3568 室内入口事件录像与实时预览
 
+[最新验证](docs/improvement/preview-player-20261220.md)记录录像包校验、高清降档和播放器实测。双档预览仅在[独立实验](experiments/preview/README.md)中启用，不改变默认 RTSP 服务。
+
 主线使用单颗 IMX415。传感器经 ISP 输出两路图像，mainpath 持续编码 1080p 视频，selfpath 提供人员检测输入。连续命中时主路保存可解码的前情片段，并通过 RTSP/TCP 提供局域网预览。
 
 ```mermaid

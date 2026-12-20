@@ -1,0 +1,43 @@
+--- a/src/detect/worker.c
++++ b/src/detect/worker.c
+@@ -11,1 +11,5 @@
+-struct sample {
++void lab_init(unsigned);
++void lab_copy(int,int,unsigned,long);
++int lab_pulse(unsigned,long,int);
++
++struct sample {
+@@ -110,1 +115,2 @@
+-    while (c.w==640 && c.h==360) {
++    lab_init(generation);
++    while (c.w==640 && c.h==360) {
+@@ -124,1 +130,2 @@
+-        msg.scale_ns=ep_now();
++        msg.scale_ns=ep_now();
++        lab_copy(fd,c.stride,a->b.sequence,a->driver_ns);
+@@ -129,1 +136,2 @@
+-        msg.ready_ns=ep_now();
++        msg.detection.hit=lab_pulse(msg.driver_seq,a->driver_ns,msg.detection.hit);
++        msg.ready_ns=ep_now();
+--- a/tools/evrec_metrics.h
++++ b/tools/evrec_metrics.h
+@@ -15,1 +15,1 @@
+-#define EVM_CAPACITY 4096u
++#define EVM_CAPACITY 10000u
+--- a/src/recorder/dispatch.c
++++ b/src/recorder/dispatch.c
+@@ -42 +42,3 @@
+-	enum frame_finish result = FINISH_INPUT;
++	enum frame_finish result = FINISH_INPUT;
++	uint64_t stamp_before_return = (uint64_t)b->timestamp.tv_sec * 1000000000ULL +
++				      (uint64_t)b->timestamp.tv_usec * 1000ULL;
+@@ -69 +71 @@
+-		pkb_push(borrowed,p->len,p->seq,batch->idr[i],p->media_ns);
++		pkb_push(borrowed,p->len,p->seq,batch->idr[i],stamp_before_return);
+--- a/tools/rtsp_hub.c
++++ b/tools/rtsp_hub.c
+@@ -1162 +1162,3 @@
+-			start_tag = pkb_latest_key();	/* §2: 从最新 IDR 起推 */
++			/* Fresh sessions start on a newly encoded IDR. */
++			start_tag = g_pkb_next_tag;
++			(void)pkb_latest_key;

@@ -4,6 +4,7 @@
 #include "../../tools/camera_json.h"
 #include "../../src/storage/journal.h"
 #include "../../tools/camera_process.h"
+#include <openssl/sha.h>
 #include <cassert>
 #include <cstring>
 #include <filesystem>
@@ -120,7 +121,10 @@ void prepare(const fs::path& dir,int count,const std::string& sample="") {
             std::ofstream(name+".packets.part")<<"frame_seq,packet_index,media_ms,capture_ms,bytes,decodable_start\n"
                 <<"0,0,40,40,"<<sample.size()<<",1\n1,0,80,80,"<<sample.size()<<",1\n";
             int fd=open(dir.c_str(),O_DIRECTORY|O_CLOEXEC|O_RDONLY),jobs=openat(fd,".jobs",O_DIRECTORY|O_CLOEXEC|O_RDONLY);
-            assert(!journal_prepare(fd,jobs,stem,i,0));
+            auto bytes=sample+sample;
+            unsigned char expected[SHA256_DIGEST_LENGTH];
+            assert(SHA256(reinterpret_cast<const unsigned char *>(bytes.data()),bytes.size(),expected));
+            assert(!journal_prepare(fd,jobs,stem,i,0,expected));
             close(jobs); close(fd);
             if (i!=33) {
                 fs::rename(name+".part",name+".h264");

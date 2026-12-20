@@ -14,6 +14,7 @@ struct segment_io {
     uint64_t stamp, max_interval, opened_ns;
     double first_ms, last_ms;
     int have_data;
+    SHA256_CTX stream;
 };
 int segment_open(struct segment_io *io, int dirfd, const struct segment_spec *spec);
 int segment_write(struct segment_io *io, const struct rec *p);

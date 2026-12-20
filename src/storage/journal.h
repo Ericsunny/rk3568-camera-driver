@@ -8,7 +8,8 @@ extern "C" {
 struct segment_lease { int jobs, lock, held; };
 int journal_acquire(struct segment_lease *lease, int run, const char *base);
 void journal_release(struct segment_lease *lease);
-int journal_prepare(int run, int jobs, const char *base, unsigned event, unsigned segment);
+int journal_prepare(int run, int jobs, const char *base, unsigned event, unsigned segment,
+                    const unsigned char expected[32]);
 int journal_put(int dir, const char *leaf, const char *data);
 int journal_regular(int dir, const char *leaf);
 int journal_valid_name(const char *stem);

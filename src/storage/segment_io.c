@@ -28,6 +28,7 @@ int segment_open(struct segment_io *io, int fd, const struct segment_spec *spec)
     io->index=volume_create(fd,name);
     if (!io->index || fputs("frame_seq,packet_index,media_ms,capture_ms,bytes,decodable_start\n",io->index)<0)
         return errno ? errno : EIO;
+    if (!SHA256_Init(&io->stream)) return EIO;
     io->opened_ns=now_ns();
     return 0;
 }
@@ -50,6 +51,11 @@ int segment_write(struct segment_io *io, const struct rec *p)
             if (delta>io->max_interval) io->max_interval=delta;
             if (p->driver_seq!=io->driver+1 || p->gap!=PRE_CONTIGUOUS) ++io->gaps;
         }
+    }
+    int error=ev_verify_packet(&io->stream,&p->proof,rec_id(p),p->data,p->len);
+    if (error) {
+        fprintf(stderr,"packet integrity failed seq=%u pkt=%u error=%d\n",p->seq,p->pkt,error);
+        return error;
     }
     errno=0;
     if (io->observe) io->observe(io->context,1);
@@ -122,7 +128,9 @@ static int commit_segment(struct segment_io *io, int fd, const struct segment_sl
     error=close_stream(&j,error);
     if (error) return error;
     commit_point("raw-files");
-    error=journal_prepare(fd,io->lease.jobs,m->base,m->event,m->segment);
+    unsigned char expected[SHA256_DIGEST_LENGTH];
+    if (!SHA256_Final(expected,&io->stream)) return EIO;
+    error=journal_prepare(fd,io->lease.jobs,m->base,m->event,m->segment,expected);
     if (error) return error;
     commit_point("prepared");
     if ((error=publish(fd,m->base,".part",".h264"))) return error;

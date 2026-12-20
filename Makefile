@@ -22,6 +22,25 @@ CC      ?= gcc
 CXX     ?= g++
 CFLAGS  ?= -O2 -Wall
 CXXFLAGS ?= -O2 -Wall -Wextra -std=c++17
+
+# Native RK builds use hardware frames when the FFmpeg development ABI is present.
+# Cross builds can select the target pkg-config wrapper and force an explicit choice.
+PKG_CONFIG ?= pkg-config
+DRM_PRIME ?= auto
+PRIME_PKGS := libavformat libavcodec libavutil
+ifeq ($(DRM_PRIME),auto)
+  PRIME_ENABLED := $(shell test "$$(uname -m)" = aarch64 && $(CXX) -dumpmachine | grep -q '^aarch64' && $(PKG_CONFIG) --exists $(PRIME_PKGS) && echo 1)
+else ifeq ($(DRM_PRIME),0)
+  PRIME_ENABLED := 0
+else ifeq ($(DRM_PRIME),1)
+  PRIME_ENABLED := $(DRM_PRIME)
+else
+  $(error DRM_PRIME must be auto, 0 or 1)
+endif
+ifeq ($(PRIME_ENABLED),1)
+  PRIME_CFLAGS = -DCAMERA_DRM_PRIME $(shell $(PKG_CONFIG) --cflags $(PRIME_PKGS))
+  PRIME_LIBS = $(shell $(PKG_CONFIG) --libs $(PRIME_PKGS))
+endif
 PTH     := -pthread
 
 # ---- 依赖探测: 缺头文件时提示；apps 固定使用 RGA+RKNN 组合 ----
@@ -109,8 +128,9 @@ $(HOST_NEXT)/camera_service: $(HOST_NEXT)/channel.o
 $(NEXT)/camera_service $(HOST_NEXT)/camera_service: $(SUPERVISION) $(SUPERVISION_HEADERS)
 $(NEXT)/camera_delivery $(HOST_NEXT)/camera_delivery: src/service/reconcile.cpp src/service/reconcile.h src/service/lease.h src/service/receipt.h src/resource/unique.h
 $(NEXT)/camera_retention $(HOST_NEXT)/camera_retention: src/service/lease.h
+$(NEXT)/camera_delivery: tools/camera_prime.hpp
 $(addprefix $(NEXT)/,$(NEXT_CXX)): $(NEXT)/%: tools/%.cpp $(NEXT_CPP_HEADERS) $(STORAGE_HEADERS) FORCE | $(NEXT)
-	$(CXX) $(CXXFLAGS) $(PTH) -DENTRANCE_NEXT -o $@ $(strip tools/$*.cpp $(filter src/%.cpp %.o,$^))
+	$(CXX) $(CXXFLAGS) $(PTH) -DENTRANCE_NEXT $(if $(filter camera_delivery,$*),$(PRIME_CFLAGS)) -o $@ $(strip tools/$*.cpp $(filter src/%.cpp %.o,$^)) $(if $(filter camera_delivery,$*),$(PRIME_LIBS))
 
 # Preserve the C ABI for SDK/task interfaces. Never compile .c as C++.
 RECORDER_OBJ := $(addprefix $(NEXT)/obj/,$(NEXT_RECORDER:.c=.o) $(RECORDER_CPP:.cpp=.o))
@@ -123,7 +143,7 @@ $(NEXT)/obj/%.o: %.cpp FORCE | $(NEXT)
 	$(CXX) $(CXXFLAGS) $(PTH) $(DEFS) $(INCS) -DENTRANCE_NEXT -c $< -o $@
 
 $(NEXT)/evrec: $(RECORDER_OBJ)
-	$(CXX) $(CXXFLAGS) $(PTH) $(filter -L%,$(CFLAGS)) $(LDFLAGS) -o $@ $^ $(APP_LIBS)
+	$(CXX) $(CXXFLAGS) $(PTH) $(filter -L%,$(CFLAGS)) $(LDFLAGS) -o $@ $^ $(APP_LIBS) -lcrypto
 
 # Offline validation binary, never installed as part of the service.
 $(NEXT)/replay_person: tests/integration/replay_person.cpp $(filter %/policy.o %/preroll.o %/rga_preprocess.o %/rknn_session.o %/yolo.o,$(RECORDER_OBJ))
@@ -169,9 +189,11 @@ test-ownership: | $(HOST_NEXT)
 
 .PHONY: test-segment-writer
 test-segment-writer: | $(HOST_NEXT)
+	$(HOST_CC) -O2 -Wall -Wextra -Werror tests/unit/test_packet_integrity.c -lcrypto -o $(HOST_NEXT)/test_packet_integrity
+	$(HOST_NEXT)/test_packet_integrity
 	$(HOST_CC) -O1 -g -Wall -Wextra -Werror -pthread tests/unit/test_segment_writer.c \
 		$(WRITER_SRC) src/storage/volume.c src/event/preroll.c \
-		-Wl,--wrap=fdatasync,--wrap=fwrite,--wrap=malloc -o $(HOST_NEXT)/test_segment_writer
+		-Wl,--wrap=fdatasync,--wrap=fwrite,--wrap=malloc -lcrypto -o $(HOST_NEXT)/test_segment_writer
 	timeout 15 $(HOST_NEXT)/test_segment_writer
 
 .PHONY: test-selfpath
@@ -256,7 +278,7 @@ test-entrance-sdk: test-detector test-media-lifetime | $(HOST_NEXT)
 	timeout 15 $(HOST_NEXT)/test_selfpath_worker
 	$(HOST_CC) -O1 -g -Wall -Werror -ffunction-sections -fdata-sections $(PTH) \
 		$(DEFS) $(INCS) -DENTRANCE_NEXT tests/unit/test_event_output.c src/storage/volume.c $(EVENT_SRC) $(WRITER_SRC) \
-		-Wl,--gc-sections,--wrap=fdatasync -lm -o $(HOST_NEXT)/test_event_output
+		-Wl,--gc-sections,--wrap=fdatasync -lm -lcrypto -o $(HOST_NEXT)/test_event_output
 	$(HOST_CXX) $(HOST_FLAGS) -Itools tests/unit/test_event_json.cpp -o $(HOST_NEXT)/test_event_json
 	$(HOST_NEXT)/test_event_json
 
@@ -267,7 +289,7 @@ $(HOST_NEXT)/test_service: tools/camera_service.cpp $(SUPERVISION) $(SUPERVISION
 	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT -DENTRANCE_TEST_SUPERVISOR $(filter %.cpp %.o,$^) -o $@
 
 $(HOST_NEXT)/test_supervisor: tests/integration/test_supervisor.cpp $(SUPERVISION_OBJ) src/health/status.h src/health/channel.h
-	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT $(filter %.cpp %.o,$^) -o $@
+	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT $(filter %.cpp %.o,$^) -lcrypto -o $@
 
 test-supervision: $(HOST_NEXT)/test_service $(HOST_NEXT)/test_supervisor $(HOST_NEXT)/rkcammon
 	timeout 60 $(HOST_NEXT)/test_supervisor $(HOST_NEXT)/test_service doubles
@@ -281,7 +303,7 @@ test-journal: $(HOST_NEXT)/volume.o $(HOST_NEXT)/journal.o
 	$(HOST_CC) -O1 -Wall -Wextra -Werror -DENTRANCE_TEST_CRASH -c src/storage/segment_io.c -o $(HOST_NEXT)/test-commit.o
 	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tools/camera_delivery.cpp src/service/reconcile.cpp $^ -o $(HOST_NEXT)/delivery-crash
 	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tools/camera_retention.cpp $^ -o $(HOST_NEXT)/retention-crash
-	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tests/integration/test_journal.cpp src/service/backlog.cpp $(HOST_NEXT)/test-commit.o $^ -o $(HOST_NEXT)/test_journal
+	$(HOST_CXX) $(HOST_FLAGS) -DENTRANCE_NEXT -DENTRANCE_TEST_CRASH tests/integration/test_journal.cpp src/service/backlog.cpp $(HOST_NEXT)/test-commit.o $^ -lcrypto -o $(HOST_NEXT)/test_journal
 	ffmpeg -nostdin -loglevel error -y -f lavfi -i testsrc2=size=192x128:rate=25 -frames:v 1 -c:v libx264 -preset ultrafast -f h264 $(HOST_NEXT)/tiny.h264
 	timeout 180 $(HOST_NEXT)/test_journal $(HOST_NEXT)/delivery-crash $(HOST_NEXT)/retention-crash $(HOST_NEXT)/tiny.h264
 
@@ -291,7 +313,7 @@ test-event-media: test-entrance-sdk $(HOST_NEXT)/camera_delivery
 	$(HOST_NEXT)/test_event_json $(HOST_NEXT)/event-idr.h264
 	$(HOST_CC) $(SDK_HOST_FLAGS) -DENTRANCE_NEXT tests/unit/test_confirmation.c src/storage/volume.c \
 		$(EVENT_SRC) $(WRITER_SRC) src/detect/selfpath.c src/detect/result_match.c \
-		-Wl,--gc-sections,--wrap=clock_gettime -lm -o $(HOST_NEXT)/test_confirmation
+		-Wl,--gc-sections,--wrap=clock_gettime -lm -lcrypto -o $(HOST_NEXT)/test_confirmation
 	for mode in 0 1 2 3 4 5 6 7 8 9; do timeout 10 $(HOST_NEXT)/test_confirmation $(HOST_NEXT)/event-idr.h264 $$mode || exit 1; done
 
 spy: ioctlspy.so
@@ -337,7 +359,13 @@ evrec: tools/evrec.c tools/evrec_writer.h tools/evrec_metrics.h tools/evrec_pipe
 camd: tools/camd.c
 	$(CC) $(CFLAGS) $(PTH) $(DEFS) $(INCS) -o $@ $< $(APP_LIBS)
 
-camera_demo camera_service camera_delivery camera_retention: %: tools/%.cpp tools/camera_process.h tools/camera_json.h
+# Re-evaluate DRM_PRIME and SDK availability when switching build modes.
+.PHONY: force-delivery
+force-delivery:
+camera_delivery: tools/camera_delivery.cpp tools/camera_prime.hpp tools/camera_process.h tools/camera_json.h Makefile force-delivery
+	$(CXX) $(CXXFLAGS) -pthread $(PRIME_CFLAGS) -o $@ $< $(PRIME_LIBS)
+
+camera_demo camera_service camera_retention: %: tools/%.cpp tools/camera_process.h tools/camera_json.h
 	$(CXX) $(CXXFLAGS) -pthread -o $@ $<
 
 camera_demo camera_service camera_retention: tools/camera_retention.h

@@ -139,7 +139,8 @@ int journal_put(int dir, const char *leaf, const char *data)
     return 0;
 }
 
-int journal_prepare(int run, int jobs, const char *base, unsigned event, unsigned segment)
+int journal_prepare(int run, int jobs, const char *base, unsigned event, unsigned segment,
+                    const unsigned char expected[32])
 {
     const char *s=stem(base);
     static const char *const ext[]={".part",".packets.part",".pending.json"};
@@ -147,6 +148,13 @@ int journal_prepare(int run, int jobs, const char *base, unsigned event, unsigne
     for (int i=0;i<3;i++) {
         snprintf(name,sizeof name,"%s%s",s,ext[i]);
         if (digest(run,name,sums[i])) return EIO;
+    }
+    /* Never create a recoverable intent for an unverified bitstream. */
+    if (!expected) return EINVAL;
+    for (size_t i=0;i<32;++i) {
+        static const char hex[]="0123456789abcdef";
+        if (sums[0][2*i]!=hex[expected[i]>>4] || sums[0][2*i+1]!=hex[expected[i]&15])
+            return EBADMSG;
     }
     /* Make the three temporary names durable before their intent. */
     if (fsync(run)) return errno;

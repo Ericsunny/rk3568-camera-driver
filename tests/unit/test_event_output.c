@@ -70,6 +70,7 @@ static void event_frames(const char *sample)
         struct rec r={.data=data,.len=(int)bytes,.seq=i,.epoch=1,.driver_seq=i+10,.key=1,.media_ns=at};
         if (i==60) delay_sync=1;
         uint64_t t=ep_now();
+        assert(!rec_copy(&r,r.data));
         assert(!push_recording_packet(r,15));
         g_trigger=i==0 || i==45 || i==60;
         assert(event_tick(&run,i,3,2,start+at)==(i==91 ? TICK_MAX : TICK_OK));
@@ -102,6 +103,7 @@ static void event_frames(const char *sample)
         npu_apply(&d);
         struct rec r={.data=calloc(1,4),.len=4,.seq=i,.epoch=1,.driver_seq=2*i,.key=1,
                       .media_ns=i*UINT64_C(75000000)};
+        assert(!rec_copy(&r,r.data));
         assert(!push_recording_packet(r,15));
         assert(event_tick(&run,i,3,2,ep_now())==TICK_OK && !ev_active() && !g_trigger);
     }
@@ -124,6 +126,7 @@ int main(int argc, char **argv)
         memcpy(data, "DATA", 4);
         struct rec packet = {.data=data,.len=4,.seq=i,.epoch=1,.driver_seq=i,.key=i==0,
                              .media_ns=1000000000+i*33000000};
+        assert(!rec_copy(&packet,packet.data));
         assert(!push_recording_packet(packet,30));
     }
     assert(!sw_start(&g_writer,g_volume.fd,SW_BYTES,SW_PACKETS));

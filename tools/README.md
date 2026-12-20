@@ -1,5 +1,17 @@
 # tools
 
+## 录像交付校验
+
+`make camera_delivery` 及发布构建的 `make build/entrance-next/camera_delivery` 默认使用 `DRM_PRIME=auto`。在 AArch64 本机编译且 pkg-config 能找到 libavformat、libavcodec、libavutil 开发包时，交付程序通过自身的短生命周期子进程逐帧解码，核对 1920×1080 单路 H.264 源与 MP4 的帧数、解码错误和 DRM 描述符。保留 ffmpeg、ffprobe 及原交付依赖。交叉编译需指定目标 `PKG_CONFIG` 并设置 `DRM_PRIME=1`，纯 ffprobe 构建选 `DRM_PRIME=0`。
+
+找不到 h264_rkmpp 或输入超出上述范围时，只有子进程静默返回 78 才切回原 ffprobe 计帧。硬解初始化失败、解码报错和计数不符按交付失败处理。单独解码计数仍可能放过可解码且帧数不变的替换。
+
+## 录像写入前后的增量校验
+
+`make build/entrance-next/evrec` 需要 OpenSSL 开发头和 libcrypto。录制时默认启用 [4 KiB 分块复制](evrec_integrity.h)，无关闭开关。每块从 MPP 读入临时区后，先更新 SHA-256，再写入预录副本。每包绑定采集代次、帧号、帧内包号、驱动序号、长度和媒体时间。包标签仅供进程内核对，不改变已有文件格式。
+
+写线程在写入前按当前身份复核，每段单独累积按写入顺序排列的码流摘要。[分段写入](../src/storage/segment_io.c)复用 journal 在 fdatasync 后的回读。摘要不一致不生成 PREPARED1，不发布录像。仅覆盖 entrance-next 路径。 该机制检测首次取样到发布前回读之间的载荷和身份错误，无法发现首次取样前的替换，也不提供发布后的认证。
+
 ## rkcammon 板端实时监控
 
 **S22 网页入口** · [使用说明](../web/monitor/README.md) · [实板记录](../evidence/2026-12-12-entrance-delivery/README.md)。新版工具的 `--dashboard` 按约 1 Hz 写出带主机指标的 v2 JSON 行。默认不开探针，标准输入字节 `1` 开启最多 60 秒分段计时，`0` 提前停止，EOF 退出。#68 使用单独安装的 `rkcammon-web`，原终端程序保持 S21。

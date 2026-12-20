@@ -279,7 +279,7 @@ int sw_begin(struct segment_writer *w, const struct segment_spec *spec,
     size_t bytes=0,count=(size_t)(h->count-from);
     for (int i=from;i<h->count;++i) {
         const struct rec *p=preroll_at(h,i);
-        if (!p->data || p->len<=0 || p->epoch!=first->epoch ||
+        if (!p->data || p->len<=0 || (size_t)p->len!=p->proof.bytes || p->epoch!=first->epoch ||
             (size_t)p->len>SW_BYTES-sizeof(struct sw_node) ||
             bytes>SW_BYTES-sizeof(struct sw_node)-(size_t)p->len) return -1;
         bytes+=sizeof(struct sw_node)+(size_t)p->len;
@@ -347,7 +347,7 @@ int sw_append(struct segment_writer *w,unsigned event,unsigned segment,const str
     size_t cost=sizeof(struct sw_node)+(size_t)p->len;
     int error=0;
     if (s->spec.event!=event || s->spec.segment!=segment || !p->data || p->len<=0 ||
-        p->epoch!=s->epoch || (p->seq==s->last_seq ? p->pkt!=s->last_pkt+1 :
+        (size_t)p->len!=p->proof.bytes || p->epoch!=s->epoch || (p->seq==s->last_seq ? p->pkt!=s->last_pkt+1 :
         (p->seq!=s->last_seq+1 || p->pkt))) error=EPROTO;
     else if (reserve(w,cost,1)) {
         error=ENOBUFS;

@@ -47,6 +47,7 @@ static void record(const fs::path& dir,const char *phase=nullptr) {
             packet.epoch=1;
             packet.media_ns=(i+1)*40000000ULL;
             packet.ts_ms=packet.cap_ms=(i+1)*40;
+            assert(!rec_copy(&packet,packet.data));
             assert(segment_write(&io,&packet)==0);
         }
         assert(!segment_finish(&io,fd,&slot,0));

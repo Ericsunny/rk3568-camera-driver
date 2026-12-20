@@ -3541,7 +3541,21 @@ int main(int argc, char **argv)
 					rc = 1;
 					break;
 				}
+#ifdef ENTRANCE_NEXT
+				struct rec packet = {.data=copy, .len=(int)len, .seq=frame_seq,
+					.pkt=pkn, .epoch=g_capture_epoch,
+					.driver_seq=captured_driver, .media_ns=media_ns};
+				if (rec_copy(&packet,pos)) {
+					free(copy);
+					mpp_packet_deinit(&pkt);
+					sw_abort(&g_writer, EIO);
+					end_reason="integrity_error";
+					rc=1;
+					break;
+				}
+#else
 				memcpy(copy, pos, len);
+#endif
 				nal_flags = h264_packet_flags(copy, (int)len);
 				isk = !!(nal_flags & 1);
 #ifndef ENTRANCE_NEXT
@@ -3550,9 +3564,7 @@ int main(int argc, char **argv)
 #endif
 				/* seq 只读: 同一帧的所有包共用 frame_seq */
 #ifdef ENTRANCE_NEXT
-				struct rec packet = {.data=copy, .len=(int)len, .seq=frame_seq,
-					.pkt=pkn, .key=!!(nal_flags & 8), .epoch=g_capture_epoch,
-					.driver_seq=captured_driver, .media_ns=media_ns};
+				packet.key=!!(nal_flags & 8);
 				if (stage_packet(&pending_frame,ring_limit,packet,isk))
 #else
 				if (ring_push(copy, (int)len, frame_seq, pkn, !!(nal_flags & 8),

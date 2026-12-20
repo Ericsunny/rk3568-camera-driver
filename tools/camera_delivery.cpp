@@ -1,6 +1,9 @@
 // Validate a completed evrec segment and publish its MP4 delivery status.
 #include "camera_json.h"
 #include "camera_process.h"
+#ifdef CAMERA_DRM_PRIME
+#include "camera_prime.hpp"
+#endif
 #include <cmath>
 #include <filesystem>
 #include <fstream>
@@ -34,8 +37,20 @@ static std::string sha(const fs::path& p) {
 static
 #endif
 long frame_count(const std::string& probe, const fs::path& p) {
-    auto r = run({probe,"-v","error","-count_frames","-select_streams","v:0",
-                  "-show_entries","stream=codec_name,nb_read_frames","-of","compact=p=0:nk=0",p.string()});
+    auto standard_probe = [&] {
+        return run({probe,"-v","error","-count_frames","-select_streams","v:0",
+                    "-show_entries","stream=codec_name,nb_read_frames","-of","compact=p=0:nk=0",p.string()});
+    };
+#ifdef CAMERA_DRM_PRIME
+    auto r = run({"/proc/self/exe", camera_prime::option, p.string()});
+    // Capability selection only. Never retry a failed hardware decode as a pass.
+    if (r.status == camera_prime::unsupported && r.err.empty() && r.out.empty())
+        r = standard_probe();
+    else if (r.status || !r.err.empty())
+        throw std::runtime_error("hardware frame check failed: " + r.err);
+#else
+    auto r = standard_probe();
+#endif
     if (r.status || !r.err.empty()) throw std::runtime_error("ffprobe failed: " + r.err);
     std::istringstream lines(r.out); std::string line, row; int rows=0;
 #ifdef ENTRANCE_NEXT
@@ -132,7 +147,13 @@ long packet_frames(const fs::path& p, long long size, double start_ms, double en
 #endif
 }
 #ifdef ENTRANCE_NEXT
-int main(int argc, char **argv) { return delivery_main(argc,argv); }
+int main(int argc, char **argv) {
+#ifdef CAMERA_DRM_PRIME
+    if (argc == 3 && std::string(argv[1]) == camera_prime::option)
+        return camera_prime::child(argv[2]);
+#endif
+    return delivery_main(argc,argv);
+}
 #else
 static void publish(const fs::path& path, const std::string& text) {
     auto pending=path.string()+".part";
@@ -214,6 +235,10 @@ static int finalize(const fs::path& metadata) {
     return success?0:1;
 }
 int main(int argc,char** argv) {
+#ifdef CAMERA_DRM_PRIME
+    if (argc == 3 && std::string(argv[1]) == camera_prime::option)
+        return camera_prime::child(argv[2]);
+#endif
     if(argc!=2) { std::cerr << "usage: camera_delivery EVENT.json\n"; return 2; }
     try { return finalize(argv[1]); }
     catch(const std::exception& e) { std::cerr << "[delivery] " << e.what() << '\n'; return 1; }

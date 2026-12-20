@@ -61,6 +61,7 @@ int main(int argc,char **argv) {
         simulated_ns=stamp(i)+UINT64_C(23000000);
         if (batch && i==106) simulated_ns=stamp(i)+UINT64_C(56000000);
         if (batch && i==107) simulated_ns=stamp(i)+UINT64_C(40000000);
+        assert(!rec_copy(&p,p.data));
         assert(!push_recording_packet(p,30));
         while (next<=106) {
             const uint64_t ready=stamp(next)+(next==104?70000000:55000000);

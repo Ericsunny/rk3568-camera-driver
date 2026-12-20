@@ -52,8 +52,10 @@ static int directory;
 static unsigned char data[]="payload";
 static struct rec packet(unsigned n)
 {
-    return (struct rec){.len=7,.data=data,.epoch=1,.seq=n,.driver_seq=n+11,
+    struct rec r={.len=7,.data=data,.epoch=1,.seq=n,.driver_seq=n+11,
         .media_ns=n*UINT64_C(33333333),.ts_ms=n*33.333,.cap_ms=n*33.333,.key=1};
+    assert(!rec_copy(&r,r.data));
+    return r;
 }
 static void push(unsigned seq)
 {

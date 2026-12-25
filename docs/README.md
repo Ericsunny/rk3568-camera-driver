@@ -15,7 +15,7 @@
 
 ## 驱动与历史路径
 
-IMX415 主路录像与副路检测共享一颗传感器。需要 IMX415 + OV8858 两颗传感器时，从[双摄候选分支](https://github.com/Ericsunny/rk3568-camera-driver/tree/codex/candidate-ov8858-dual-camera)查阅实现、构建方式和复核条件。
+IMX415 主路录像与副路检测共享一颗传感器。需要 IMX415 + OV8858 两颗传感器时，从[双摄候选分支](https://github.com/Ericsunny/rk3568-camera-system/tree/codex/candidate-ov8858-dual-camera)查阅实现、构建方式和复核条件。
 
 - [OV8858接入](bringup/ov8858-isp-integration.md) · [I²C排障](bringup/i2c-debug.md) · [首帧](bringup/first-frame.md)
 - [驱动对照](bringup/driver-comparison.md) · [硬件操作](bringup/hardware-guide.md)

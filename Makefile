@@ -1,4 +1,4 @@
-# rk3568-camera-driver — 顶层 Makefile
+# rk3568-camera-system — 顶层 Makefile
 #
 # 用途: 在 RK3568 板上一键编译本仓库的板端工具。
 # 内核侧 driver/ov8858_sm 在本 BSP 是内建(CONFIG_VIDEO_OV8858_SM=y),改动必须

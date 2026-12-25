@@ -1,6 +1,20 @@
-# RK3568 室内入口事件录像与实时预览
+# RK3568 Edge Camera System
 
-主线使用单颗 IMX415。传感器经 ISP 输出两路图像，mainpath 持续编码 1080p 视频，selfpath 提供人员检测输入。连续命中时主路保存可解码的前情片段，并通过 RTSP/TCP 提供局域网预览。
+**RK3568 端侧智能相机系统** · 单颗 IMX415 经 ISP 输出两路图像。主路持续编码 H.264，提供事件预录和 RTSP/TCP 预览。副路独立执行人员检测。连续命中后，系统从预录环提取前情，写入事件片段并核验 MP4 交付。
+
+[快速开始](#快速开始) · [架构决策](docs/adr.md) · [同板验收](evidence/2026-12-12-entrance-delivery/README.md) · [文档索引](docs/README.md)
+
+![rkcammon 离线回放，展示主路帧率、检测接受频率和结果年龄分解](docs/demo.gif)
+
+*离线加速回放 · [S22 看板导出的 19 个采样点](evidence/2026-12-12-entrance-delivery/final.csv)。切换到结果年龄，可查看源帧到结果就绪、就绪到主路接受各用了多久。该窗口没有人员命中，未展示触发录像。*
+
+## 为什么要分两路
+
+- **推理变慢时，主路还要及时归还缓冲。** V4L2 主路通过 DMA-BUF 将 NV12 输入借给 MPP。先暂存编码包，核对输入归还且 QBUF 成功后，再交给预录环和预览。[发布顺序](src/recorder/dispatch.c)
+- **迟到的阳性可能误触发。** 副路用 RGA 预处理和 RKNN 推理，只传结果。主路核对代次、序号和时间戳，拒绝超过 200 ms 的结果。主动降采样会牺牲部分覆盖率。[匹配逻辑](src/detect/result_match.c)
+- **编码、预览和封装的节奏不同。** 预览连接各自维护发送进度。写段与 MP4 交付分开，恢复时核对意图日志、租约、文件和回执。冲突时保留现场。[交付恢复](src/service/reconcile.cpp)
+
+## 系统架构
 
 ```mermaid
 flowchart LR
@@ -15,43 +29,65 @@ flowchart LR
   E --> F[事件文件] --> MP[MP4 交付]
 ```
 
-## #68 上的重构版本
+在 #68 的 S21 配置中，主路为 1080p30，副路按 latest15 选帧。人员阈值 0.45，连续三次命中后，系统查找至少 3 秒前的可解码起点。前情不足、存储不可写或准入受限时可能拒绝开录。检查[事件策略](src/event/policy.c)和[前情逻辑](src/event/preroll.c)可区分检测命中与实际开录。
 
-当前运行组合为 S21 录像服务和独立的 S22 网页监控。IMX415 以 30 FPS 送入主路，副路以 latest15 采样。主路确认 MPP 归还输入并成功回队后才发布编码包。检测只传结果，按来源和时间匹配。写盘与 MP4 交付分离，监督器检查本次实例的实际进度。
+## 快速开始
 
-[实现、编译与运行边界](docs/improvement/entrance-delivery.md) · [同板性能、正式验收与日志](evidence/2026-12-12-entrance-delivery/README.md) · [本机看板](web/monitor/README.md) · [部署配置](deploy/entrance30/91-s21.conf)
+### 无板验证
 
-## #62 上的原构建入口
+在仓库根目录执行。看板测试只需 Node.js（已用 v24 验证），无需安装 npm 包或连接相机。
 
-已验证环境为 RK3568、IMX415、Rockchip Linux 4.19.232 #62，板上已有匹配的 rkaiq、MPP、RGA、RKNN 与模型。先核对[依赖、模型指纹与停止方法](docs/overview/final-system.md)。在仓库根目录执行：
+```sh
+node --test web/monitor/test.mjs
+```
+
+Linux 主机准备 Make、GCC/G++（C++17）、Python 3、FFmpeg 和 ffprobe 后，可检查缓冲所有权、结果匹配、双客户端解码、写段中断和交付队列。
+
+```sh
+make -j2 test-entrance-next
+make test-rtsp-clients test-journal test-supervision test-delivery-queue
+```
+
+### 板端构建与使用
+
+准备匹配的 Rockchip BSP、rkaiq、MPP、RGA、RKNN 和 YOLOv8n 模型。仓库不含厂商 SDK 或模型。先核对[依赖、设备权限和模型摘要](docs/overview/final-system.md)，确认没有其他服务占用采集节点。
+
+**当前重构路径（#68）** 在配好目标工具链和 SDK 的环境中构建并检查清单。
+
+```sh
+make -j2 entrance-next
+(cd build/entrance-next && sha256sum -c SHA256SUMS)
+```
+
+构建不会安装服务。部署依赖匹配的基础单元、3A 和独立录像目录，见[部署条件](docs/improvement/entrance-delivery.md)和[单元配置](deploy/entrance30/91-s21.conf)。已有服务运行时不要启动第二个实例。预览地址为 `rtsp://板卡地址:8554/live`，仅用于受控局域网。[本机看板](web/monitor/README.md)通过 SSH 读取快照。
+
+<details>
+<summary>历史 #62 镜像上的前台示例（默认 1080p15）</summary>
+
+在已配置的空闲测试板上执行，末行使用尚不存在的绝对目录。
 
 ```sh
 make -j2 entrance
+./resolve_camera imx415-isp
+./resolve_camera imx415-isp --selfpath
 ./camera_demo imx415-isp entrance /var/tmp/entrance-run-001
 ```
 
-使用一个尚不存在的绝对目录。默认 RTSP 端口为 8554，客户端通过 `rtsp://板卡地址:8554/live` 观看。事件交付状态见运行目录的 `*.delivery.json`。需要无人员配合验证文件链路时，使用[手动触发模式](docs/overview/final-system.md)。
+按 Ctrl+C 后等待退出，核对运行目录中 `*.delivery.json` 的状态、帧数和关联文件。没有人员配合时参见[手动触发](docs/overview/final-system.md)。此示例与 #68 验收配置分开使用。
 
-## 终端监测与历史数据
+</details>
 
-在 Linux 上运行 `make rkcammon`，然后在板端执行 `./rkcammon --unit entrance30.service`。面板每秒显示采集、编码、检测接受率、RGA 负载估算、RKNN 等待和 CPU 后处理时间。RTSP 按连接显示发送环落后、跳帧和 TCP Send-Q。客户端布局已在 #68 的指定录像 ELF 上核验。[运行说明与权限](tools/README.md#rkcammon-板端实时监控)
+## 实测与失败边界
 
-在 #68 空场正式服务上，保持面板开启，交错采集 8 个 30 秒窗口。板外一路 RTSP/TCP 拉流时，源帧到主路接受检测结果的 P95 从 60.714 变为 60.853 ms，P99 从 62.881 变为 63.758 ms。[测量口径与逐帧数据](evidence/2026-12-09-rkcammon-rtsp-load/README.md) · [面板自身开销](evidence/2026-12-09-rkcammon-on-off/README.md)
+| 场景 | 记录 | 条件与限制 |
+| --- | --- | --- |
+| [S21 正式窗口](evidence/2026-12-12-entrance-delivery/README.md) | 源检查 120 帧，30.0008 FPS，缺口 0 | 首次启动因沿用旧归档根被拒，回退后改用独立目录。短窗口不代表长期稳定性 |
+| [S20 手动事件](evidence/2026-12-12-entrance-delivery/event_20240618-120122-01.delivery.json) | 前情 3433.3 ms，164 帧 | eMMC 单次交付。手动事件不验证人员召回率 |
+| [预览负载](evidence/2026-12-09-rkcammon-rtsp-load/README.md) | 源帧至主路接受 P95 从 60.714 到 60.853 ms | 空场 8 × 30 秒，零路与一路正常拉流交错，未覆盖慢客户端 |
+| [历史副路故障注入](evidence/2026-11-19-final-selfpath-fault/run-01/summary.json) | 57 条过期或错代阳性均未被接受，主路完成 363/363 帧 | 约 15 FPS，后续新鲜阳性仍可触发 |
 
-## 双摄候选方案
+[历史优化对照](evidence/2026-11-20-entrance-release/README.md)中，改变 INT8 扫描顺序后，两进程 CPU 从 22.65 降至 15.09 ms/主帧。另一次对照保持连续扫描，改用联合监听后，接受延迟 P95 从 104.81 降至 76.32 ms。人员对照未证明开录同步提前。
 
-需要第二个视角时，IMX415 正面与 OV8858 侧面的双摄启动器、专属回归及侧摄取帧实验由独立候选分支维护。#68 侧摄短测收到 7/180 帧，出现 CSI CRC 后停止；双摄并采稳定性仍待验证。主线保留 OV8858 单传感器驱动、接入工具和历史记录。[双摄候选分支](https://github.com/Ericsunny/rk3568-camera-driver/tree/codex/candidate-ov8858-dual-camera) · [短测结果](https://github.com/Ericsunny/rk3568-camera-driver/blob/6cd0ea0b85464c585b9477d73b6dab88a524b227/evidence/2026-11-30-dual-capture/summary.json)
-
-## 核心实现与证据
-
-| 工程问题 | 实现与验证 |
-|---|---|
-| 推理不应拖住高清留证 | 主路 V4L2 与 MPP 共享 NV12 输入，MPP 归还对应缓冲后再 QBUF。副路 RGA 转色、填边到 640×640 RGB，再由独立进程执行 YOLOv8n。 |
-| 算完了，主路何时能用结果 | 同负载下，连续扫描使两进程合计 CPU 从 22.65 降至 15.09 ms/主路源帧。随后联合监听使源帧至主路接受结果的 P95 从 104.81 降至 76.32 ms。人员对照未证实开录同步提前。 |
-| 副路重开，旧阳性可能误触发 | 检查进程代次、源帧与时间戳。已有板端注错轮主路完成 363/363 帧，57 条构造的旧阳性均被拒绝，新鲜结果仍能触发。 |
-| 录像与观看竞争同一编码输出 | 事件文件从 IDR 起写，监督器调度封装和校验。RTSP 客户端独立维护发送进度；磁盘错误和慢连接分别处理。 |
-| 录像盘接近写满时怎样保留新证据 | 可选 C++ 回收进程按容量和文件系统余量处理已交付的旧片段，支持保留标记与重启续清。[启动方法与板端验证](docs/improvement/recording-retention.md) |
-
-[架构、所有权与恢复](docs/overview/architecture.md) · [发布验证与测量口径](evidence/2026-11-20-entrance-release/README.md) · [文档索引](docs/README.md)
-
-同板短测和故障注入均有记录。新 BSP、不同局域网客户端、长时间无人值守和磁盘保留策略需按部署条件验证。仓库中的其他传感器驱动、早期双缓冲程序与原生模型输入实验各有独立的[源码范围](docs/acceptance/source-status.md)。
+- 主线只有一颗 IMX415。OV8858 属于[历史双摄实验](docs/pipeline/dual-camera.md)，侧摄短测出现 CSI CRC 后停止，未验证独立双摄同步。
+- DMA-BUF 用于部分路径。尚未证明全链路零拷贝、断电持久性、冷启动救援、跨板性能或长期无人值守可靠性。工程延迟不能替代基于标注数据的识别准确率。
+- [测量契约](docs/improvement/measurement-contract.md) · [录像回收](docs/improvement/recording-retention.md) · [源码范围](docs/acceptance/source-status.md) · [终端工具](tools/README.md) · [许可证](LICENSE)

@@ -45,7 +45,7 @@
 
 ### 2026-12-09 · 单 IMX415 正式入口与双摄候选分支
 
-entrance 启动器限定 imx415-isp，ISP 主副路来自同一传感器。通用 apps 原先还构建独立的双摄启动器。将双摄 C++、Python 启动器及其专属主机测试保存在 [OV8858 双摄候选分支](https://github.com/Ericsunny/rk3568-camera-driver/tree/codex/candidate-ov8858-dual-camera)，从主线构建和 CI 移出。主线增加拒绝以 ov8858-isp 启动 entrance 的回归，保留单传感器调试路径和带版本的历史实验。候选分支记录了独立双服务和侧摄取帧的不同验证范围；#68 侧摄 7/180 帧及 CSI CRC 来自既有短测。本轮验证构建与启动边界，未运行新的板端采集。
+entrance 启动器限定 imx415-isp，ISP 主副路来自同一传感器。通用 apps 原先还构建独立的双摄启动器。将双摄 C++、Python 启动器及其专属主机测试保存在 [OV8858 双摄候选分支](https://github.com/Ericsunny/rk3568-camera-system/tree/codex/candidate-ov8858-dual-camera)，从主线构建和 CI 移出。主线增加拒绝以 ov8858-isp 启动 entrance 的回归，保留单传感器调试路径和带版本的历史实验。候选分支记录了独立双服务和侧摄取帧的不同验证范围；#68 侧摄 7/180 帧及 CSI CRC 来自既有短测。本轮验证构建与启动边界，未运行新的板端采集。
 
 ## 2026-12-13 · 旧 MP4 和交付回执为空
 

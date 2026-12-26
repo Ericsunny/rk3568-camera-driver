@@ -47,6 +47,9 @@ jobs:
       - name: RTSP dual client decode
         run: make test-rtsp-clients
 
+      - name: Offline recording tools
+        run: make -f tests/recording/Makefile test
+
       - name: Segment journal interruption and retention tests
         run: make test-journal
 

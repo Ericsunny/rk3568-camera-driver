@@ -93,3 +93,4 @@ make -j2 entrance
 - 主线只有一颗 IMX415。OV8858 属于[历史双摄实验](docs/pipeline/dual-camera.md)，侧摄短测出现 CSI CRC 后停止，未验证独立双摄同步。
 - DMA-BUF 用于部分路径。尚未证明全链路零拷贝、断电持久性、冷启动救援、跨板性能或长期无人值守可靠性。工程延迟不能替代基于标注数据的识别准确率。
 - [测量契约](docs/improvement/measurement-contract.md) · [录像回收](docs/improvement/recording-retention.md) · [源码范围](docs/acceptance/source-status.md) · [终端工具](tools/README.md) · [许可证](LICENSE)
+- [事件录像离线工具](docs/improvement/offline-recording.md)支持受管 SD 预检、按检测来源跨段回放、副本恢复和 MMS 向量检索。

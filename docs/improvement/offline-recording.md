@@ -44,3 +44,44 @@ python3 tools/recording/recover.py "$RUN" --output recovered
 默认在临时副本运行交付器的 --plan，只列出日志动作。指定新目录才在独立暂存区执行 --repair，复核 --audit-copy、包序、访问单元、MP4 PTS、解码像素摘要与跨段冲突，并回读源文件摘要。全部通过后才在新目录下发布同名实例，只含完整五件套。gaps 单列缺口，不填补缺帧。再次以恢复结果为输入并换一个新目录可检查幂等性。
 
 缺意图的残片、来源冲突、失败回执、保留或回收标记、未知文件和链接均保护整份输入，不改名、不删除、不补造成功。该工具不执行回收。用 `make -f tests/recording/Makefile recovery` 复现文件组合，`make test-journal` 复现已有进程中断与受管回收。两项均未模拟块设备写序或实体卡突然掉电。
+
+## 在 MMS 离线索引中按事件检索
+
+搜索端只需要 Python 标准库、ffprobe、静止的完整实例副本和一个对应的 MMS-01 索引目录。支持单帧 CPU 索引或已提交的三帧 CPU 清单，两种目录分开查询。不会启动采集或推理服务。每次扫描目录、复核源文件和 MP4 时间戳，适合离线核对，尚未测试大规模查询性能。
+
+文本编码另用本地 CLIP ViT-B/32 权重。图像及文本模型来自 RKNN Model Zoo 的 `examples/clip/model/download_model.sh` 所列同一组 ONNX，分词文件为 `openai/clip-vit-base-patch32/tokenizer.json`。模型、分词文件与 MMS 工具均由使用者另备，本工具不联网。精确 SHA-256 见 [clip_query.py](../../tools/recording/clip_query.py) 和 [search.py](../../tools/recording/search.py)。文本端实测 Python 3.12、onnxruntime 1.32.0、numpy 2.5.5、tokenizers 0.21.4。仅接收可打印 ASCII 短句，含起止符最多 20 token，末尾补 49407，超长拒绝。
+
+```sh
+python3 tools/recording/clip_query.py 'a red square' "$TEXT_MODEL" "$TOKENIZER" > query.json
+python3 tools/recording/search.py "$RUN" "$INDEX" query.json -k 5
+```
+
+校验来源身份和摘要、CPU 模型或 26 部分有序布局摘要、短边 224 双三次中心裁剪的预处理版本、向量及记录摘要。三帧模式复算来源前后各 500 ms 的最近帧，等距取早、越界截断去重，再核对 MP4 PTS、清单及各帧记录。未提交的隐藏文件不参与检索。查询文件声明配对规格，须来自可信编码端，摘要本身不能证明向量的生成过程。
+
+对两侧 512 维非零向量分别 L2 归一化，计算精确内积，按同一实例内每个事件的最高分排序，同分优先检测来源。用命中项的 event 配合 `timeline.py --source` 看来源，或用 `--frame` 传入 match.frame 看最相关的画面。中心裁剪可能丢失边缘目标。未测中文、真实场景准确率或正式服务并发。
+
+### 复现与验证范围
+
+从仓库根目录运行 `make -f tests/recording/Makefile test`。CI 在 Linux 用 FFmpeg、libx264 和真实主机交付器生成临时录像，检索回归使用构造向量，检验归一化、事件去重、帧身份、模型错配和损坏清单等。另有可选的真实 CPU 模型验证。下面的 MMS 指向外部已编译的 host-next 目录，IMAGE 指向完整图像 ONNX，LAYOUT 为 MMS 的 26 部分布局目录，需先配置对应 ONNX Runtime。工作目录必须是新建的私有目录，支持 MMS 所需的 O_TMPFILE。
+
+```sh
+set -eu
+umask 077
+make build/host-next/camera_delivery
+case_dir="$PWD/build/recording-colors"
+python3 tests/recording/sample.py "$case_dir"
+run="$case_dir/run-00000001"
+mkdir "$case_dir/single" "$case_dir/group" "$case_dir/queries"
+for receipt in "$run"/*.delivery.json; do
+  "$MMS/mms/index_cpu" "$MMS/camera_delivery" "$receipt" "$case_dir/single" "$IMAGE" 1
+done
+"$MMS/mms/mms_segments" "$MMS/camera_delivery" "$case_dir/group" "$LAYOUT" 1 "$run"/*.delivery.json
+for color in red blue green; do
+  python3 tools/recording/clip_query.py "a $color square" "$TEXT_MODEL" "$TOKENIZER" > "$case_dir/queries/$color.json"
+done
+for backend in single group; do
+  python3 tests/recording/verify_queries.py "$run" "$case_dir/$backend" "$case_dir/queries"
+done
+```
+
+三条英文查询分别匹配三段纯色合成录像，每条有两个异色负例。单帧和三帧目录各有 3 个事件，实测六次首位均正确，来源帧 122、222、322 均可按 MP4 跳转解码。该样本只验证配对和数据通路。

@@ -1,7 +1,7 @@
 # Standalone Linux host tests. None of these tools enter the target package.
 OUT := build/host-next
-.PHONY: test sd replay recovery helper
-test: sd replay recovery
+.PHONY: test sd replay recovery search helper
+test: sd replay recovery search
 
 helper:
 	$(MAKE) $(OUT)/camera_delivery
@@ -11,6 +11,9 @@ replay: helper
 
 recovery: helper
 	python3 tests/recording/test_recovery.py
+
+search: helper
+	python3 tests/recording/test_search.py
 
 sd:
 	mkdir -p $(OUT)

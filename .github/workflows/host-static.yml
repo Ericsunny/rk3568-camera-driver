@@ -47,6 +47,9 @@ jobs:
       - name: RTSP dual client decode
         run: make test-rtsp-clients
 
+      - name: Annotated event coverage and decoded playback
+        run: make -f tests/events/Makefile test
+
       - name: Offline recording tools
         run: make -f tests/recording/Makefile test
 

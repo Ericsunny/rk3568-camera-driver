@@ -2979,6 +2979,7 @@ int main(int argc, char **argv)
 	}
 #ifdef ENTRANCE_NEXT
 	const uint64_t origin_ns = ep_now();
+	if (g_frame_metrics.enabled) g_frame_metrics.media_origin_ns = origin_ns;
 	t0_ms = (double)origin_ns / 1000000.0;
 #else
 	t0_ms = now_ms(CLOCK_MONOTONIC);

@@ -24,6 +24,7 @@ struct evm_context {
     FILE *csv, *meta;
     struct evm_row *rows;
     uint64_t seen, completed_total;
+    uint64_t media_origin_ns; /* CLOCK_MONOTONIC origin of relative packet times, zero if unavailable */
     size_t stored;
     unsigned epoch, enabled;
 };
@@ -140,7 +141,11 @@ static inline int evm_finish(struct evm_context *m)
     }
     if (fclose(m->csv)) failed = 1;
     m->csv = NULL;
-    if (fprintf(m->meta, "{\"schema\":1,\"clock\":\"CLOCK_MONOTONIC\","
+    if (fputc('{', m->meta) == EOF ||
+        (m->media_origin_ns && fprintf(m->meta, "\"media_origin_ns\":%" PRIu64 ",",
+                                       m->media_origin_ns) < 0))
+        failed = 1;
+    if (fprintf(m->meta, "\"schema\":1,\"clock\":\"CLOCK_MONOTONIC\","
                 "\"capacity\":%u,\"seen\":%" PRIu64 ",\"stored\":%zu,"
                 "\"completed_total\":%" PRIu64 ",\"epochs\":%u,"
                 "\"truncated\":%s,\"write_error\":%s}\n", EVM_CAPACITY,

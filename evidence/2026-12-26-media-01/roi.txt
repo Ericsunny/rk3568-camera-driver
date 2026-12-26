@@ -1,0 +1,61 @@
+make roi roi-mpp, GCC 9.4 host, AArch64 GCC 9.3 cross, QEMU user
+sha256
+40aeeb1b9c6bf4b0436ce6bef45bcdcce91134d0ecfc52498246200790cde73b  rk_venc_cmd.h
+9db8192bf6d4bd927a9b48df5a4154af81fd72975a3ca180dab26ad1455d9323  librockchip_mpp.so.1
+729cb2dc9c4e65d1666cc7f2340f1bb034f8febc10fead945a360fc913332e89  out/roi
+1391487a40d0ddd1ae96cc81b32c19edd12060a383a1fd718ea9129ea5b8c2aa  out/roi-mpp
+4f7d8c1ec0b29eb470304391f366f49674a0dc30e7cf05d908991dcc59bc93d1  --source 3 (both binaries)
+
+ABBA sample pairing, quality and bitrate gates OK
+ROI geometry OK
+1,0,0
+ROI geometry OK
+MPP frame metadata on/off/on and pending guard OK
+
+Negative control ONLY. Three frames via --source 3, FFmpeg 4.2.7
+-f rawvideo -pix_fmt nv12 -s 1920x1080 -r 30 -i - -c:v libx264 -threads 1 -qp 30 -bf 0 -f h264
+Reuse identical stream four times, fixture CSV packet sizes from ffprobe, fake 11/21 us.
+python3 roi_compare.py 3 a1 b1 b2 a2
+{
+  "runs": [
+    {
+      "bps": 33263920.0,
+      "peak_bytes": 413036,
+      "packet_p99_us": 11,
+      "return_p99_us": 21
+    },
+    {
+      "bps": 33263920.0,
+      "peak_bytes": 413036,
+      "packet_p99_us": 11,
+      "return_p99_us": 21
+    },
+    {
+      "bps": 33263920.0,
+      "peak_bytes": 413036,
+      "packet_p99_us": 11,
+      "return_p99_us": 21
+    },
+    {
+      "bps": 33263920.0,
+      "peak_bytes": 413036,
+      "packet_p99_us": 11,
+      "return_p99_us": 21
+    }
+  ],
+  "pairs": [
+    {
+      "b_over_a": 1.0,
+      "roi_db": 0.0,
+      "bg_db": 0.0,
+      "meets_pair_gate": false
+    },
+    {
+      "b_over_a": 1.0,
+      "roi_db": 0.0,
+      "bg_db": 0.0,
+      "meets_pair_gate": false
+    }
+  ]
+}
+negative pair result=1

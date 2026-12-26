@@ -15,3 +15,22 @@ out/vivid-lab: vivid.cpp $(CAP)/device.cpp $(CAP)/frame.c $(CAP)/session.c $(CAP
 	$(CC) $(CFLAGS) $(VINC) -c $(CAP)/frame.c -o out/frame.o
 	$(CC) $(CFLAGS) $(VINC) -c $(CAP)/session.c -o out/session.o
 	$(CXX) $(CXXFLAGS) $(VINC) -static vivid.cpp $(CAP)/device.cpp out/frame.o out/session.o -o $@
+
+ENC := $(SRC)/encode
+.PHONY: roi roi-mpp
+check: roi
+roi: out/roi
+	python3 roi_compare.py --selftest
+	$< --selftest
+	$< --source 2 | $< --score 2 | grep '^1,0,0$$'
+	@! $< --score 1 </dev/null
+out/roi: roi.cpp Makefile | out
+	$(CXX) $(CXXFLAGS) $< -o $@
+
+MPP_INC = -I$(ENC) -I$(MPP_ROOT)/usr/include
+MPP_LIB = $(MPP_ROOT)/lib/aarch64-linux-gnu/librockchip_mpp.so.1
+roi-mpp: out/roi-mpp
+out/roi-mpp: roi.cpp $(ENC)/setup.cpp $(ENC)/mpp_session.c $(ENC)/mpp_session.h Makefile $(MPP_LIB) | out
+	test -n "$(MPP_ROOT)"
+	$(CROSS_COMPILE)gcc $(CFLAGS) $(MPP_INC) -c $(ENC)/mpp_session.c -o out/roi-session.o
+	$(CROSS_COMPILE)g++ $(CXXFLAGS) $(MPP_INC) -DUSE_MPP $< $(ENC)/setup.cpp out/roi-session.o $(MPP_LIB) -o $@

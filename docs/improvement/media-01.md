@@ -11,3 +11,23 @@
 成功要求两个尺寸实际取帧、坏帧被拒、运行期 QBUF 失败仍由用户持有、STREAMON 和致命错误可退出、精确观察到 UINT32_MAX→0、每次出错后能重新开流。日志中 delivered 为通过检查的帧，gaps 单列，功能通过允许 TCG 调度跳号。程序未测试 ISP、DMA 一致性或 MPP 归还。
 
 [两轮客体及替身记录](../../evidence/2026-12-26-media-01/vivid.txt) 中第一轮 1080p 出现 49 个序号缺口，且回绕用例的 96 次上限过短。第二轮上限 300，回绕起点 4294967168，第 129 帧归零，12 轮通过。
+
+## 固定区域编码对照
+
+`make roi` 测矩形、序列和统计。对照 MPP [e34f0dd1 的 ROI 栅格化和校验](https://github.com/rockchip-linux/mpp/blob/e34f0dd1520181eda061f91883c670504432fb8f/mpp/hal/rkenc/common/vepu541_common.c#L351-L469) 及 [H.264 的帧元数据与重编码分支](https://github.com/rockchip-linux/mpp/blob/e34f0dd1520181eda061f91883c670504432fb8f/mpp/hal/rkenc/h264e/hal_h264e_vepu541.c#L348-L357)。该版本按起点及宽高分别取整，要求可见边界内，最多 8 区。实验只用 1 区，半开矩形两端向外对齐到 16，越过可见行就拒绝。使用公开头文件的 MppEncROICfg，area_map_en=1，abs_qp_en=0，相对 QP 在 −51 到 51 之间。每帧新建元数据，关闭显式写空指针。禁止复制或重用未归还描述，异常保留到 encoder_close 销毁上下文。
+
+交叉编译须给出编译器前缀 CROSS_COMPILE、匹配的 MPP_ROOT（usr/include/rockchip 和 lib/aarch64-linux-gnu/librockchip_mpp.so.1）。执行 `make roi-mpp`。可用 `qemu-aarch64-static -L "$sysroot" -E LD_LIBRARY_PATH="$MPP_ROOT/lib/aarch64-linux-gnu" out/roi-mpp --selftest` 单独测真实库的元数据。切换 SDK 后用 `make -B` 重建。
+
+以下仅供后续独占编码器、另获硬件窗口时执行。新文件名防覆盖，任一错误保留该轮并停止。每轮相同移动纹理，合成源无 OSD，1080p30 High、GOP 15、CBR 4 Mbps。B 对 (640,240) 到 (1280,880) 设 −3，区域未经场景标定。
+
+```sh
+set -e
+out/roi-mpp --encode 300 off A1.h264 A1.csv
+out/roi-mpp --encode 300 on  B1.h264 B1.csv
+out/roi-mpp --encode 300 on  B2.h264 B2.csv
+out/roi-mpp --encode 300 off A2.h264 A2.csv
+# 将四组完整文件放在分析机，使用本机编译的 out/roi 和 ffmpeg
+python3 roi_compare.py 300 A1 B1 B2 A2
+```
+
+CSV 无表头，依次为帧号、开启标志、PTS 微秒、字节数、提交到包就绪及输入归还微秒。按 30 FPS 内容时长计算码率，运行速度另计。检查包序号、PTS、解码帧数与文件总长。单流顺序解码，按帧号再生参考图，亮度峰值 255。每对按帧求区域及背景 Y-PSNR 差值再取中位，无损区域拒判。B1 对 A1、B2 对 A2 均需码率比在 0.97 至 1.03、区域至少 +1 dB、背景至少 −0.5 dB。输出峰值帧长与耗时 P99。若不满足则退出 1，格式错误也必须丢弃该组。未测真实编码、重编码、码率收益、相机与业务负载。[复测记录](../../evidence/2026-12-26-media-01/roi.txt)

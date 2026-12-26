@@ -1,0 +1,94 @@
+Linux guest, sh guest.sh "$kernel" 5.4.0-216-generic
+linux-image package sha256 9ab123036173136d766f49cbcd7decb7ab3da629985abd2c7b12a733b1601514
+R1 guest (96 attempts)
+[    0.288810] ..MP-BIOS bug: 8254 timer not connected to IO-APIC
+Linux 5.4.0-216-generic
+vivid-000-vid-cap
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=1 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+geometry requested=1920x1080 actual=1920x1080 fourcc=3231564e planes=1 stride=1920 sizeimage=3110400
+epoch=2 case=clean buffers=4 delivered=6 gaps=49 wrap=0 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=3 case=flag buffers=4 delivered=1 gaps=0 wrap=0 observed=flag pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=4 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=5 case=queue buffers=4 delivered=1 gaps=0 wrap=0 observed=queue pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=6 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+STREAMON: Invalid argument
+epoch=7 case=start buffers=0 delivered=0 gaps=0 wrap=0 observed=start pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=8 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=9 case=fatal buffers=4 delivered=0 gaps=0 wrap=0 observed=fatal pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=10 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=11 case=wrap buffers=4 delivered=96 gaps=1 wrap=0 observed=clean pass=0
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=12 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+VIVID_RESULT=1
+[    8.545222] reboot: Power down
+
+R2 guest
+[    0.020000] ..MP-BIOS bug: 8254 timer not connected to IO-APIC
+Linux 5.4.0-216-generic
+vivid-000-vid-cap
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=1 case=clean buffers=4 delivered=6 gaps=35 wrap=0 observed=clean pass=1
+geometry requested=1920x1080 actual=1920x1080 fourcc=3231564e planes=1 stride=1920 sizeimage=3110400
+epoch=2 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=3 case=flag buffers=4 delivered=0 gaps=0 wrap=0 observed=flag pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=4 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=5 case=queue buffers=4 delivered=1 gaps=0 wrap=0 observed=queue pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=6 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+STREAMON: Invalid argument
+epoch=7 case=start buffers=0 delivered=0 gaps=0 wrap=0 observed=start pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=8 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=9 case=fatal buffers=4 delivered=0 gaps=0 wrap=0 observed=fatal pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=10 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+seq=4294967168
+seq=0
+epoch=11 case=wrap buffers=4 delivered=129 gaps=0 wrap=1 observed=clean pass=1
+geometry requested=640x360 actual=640x360 fourcc=3231564e planes=1 stride=640 sizeimage=345600
+epoch=12 case=clean buffers=4 delivered=6 gaps=0 wrap=0 observed=clean pass=1
+VIVID_RESULT=0
+[    8.991473] reboot: Power down
+
+R2 make vivid (epochs)
+epoch=1 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=2 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=3 case=flag buffers=4 delivered=0 gaps=0 wrap=0 observed=flag pass=1
+epoch=4 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=5 case=queue buffers=4 delivered=1 gaps=0 wrap=0 observed=queue pass=1
+epoch=6 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=7 case=start buffers=0 delivered=0 gaps=0 wrap=0 observed=start pass=1
+epoch=8 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=9 case=fatal buffers=4 delivered=0 gaps=0 wrap=0 observed=fatal pass=1
+epoch=10 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=11 case=wrap buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=12 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=13 case=wrong-driver buffers=0 delivered=0 gaps=0 wrap=0 observed=wrong-driver pass=1
+epoch=14 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=15 case=wrong-fmt buffers=0 delivered=0 gaps=0 wrap=0 observed=wrong-fmt pass=1
+epoch=16 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=17 case=initial buffers=0 delivered=0 gaps=0 wrap=0 observed=initial pass=1
+epoch=18 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=19 case=late buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+epoch=20 case=clean buffers=4 delivered=6 gaps=0 wrap=1 observed=clean pass=1
+4dacfbd342e778ce0bb44742f5dab7b9b5d1c03062d75eb3868ec02c0d99b4da  out/vivid-lab
+e982f07e5fe9cbf2c531b492e764201aefff06dd95d18c4f55be89c3d5c4ba75  vivid.cpp
+153adc42df3f07de8c18e0c48d02e5832e8e39e4c8441ec95a0784c64da89405  guest.sh
+gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+QEMU emulator version 4.2.1 (Debian 1:4.2-3ubuntu6.30)

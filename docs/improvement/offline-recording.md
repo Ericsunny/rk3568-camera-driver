@@ -10,3 +10,21 @@
 - `recording_sd_check --probe "$PACKAGE" "$UNSET_LIST"` 另用启动器的 pin 校验 UUID 对应块设备、独立挂载、可写 ext4、SD 介质和目录身份，检查 entrance30 的 1000 MiB 可用空间下限。任何失败均返回非零，无根盘回退。结果只代表检查当时，不能代替服务启动时再次校验、写入与同步测试。
 
 离线测试覆盖配置拒绝、空目录未挂载和零文件落地，另复用 launcher 的 Card 正反例和 volume 的低空间、目录替换、恢复与 I/O 注入。实卡、拔卡、实际吞吐和掉电未测。
+
+## 单次运行内的事件定位与连续预览
+
+只读一个静止的事件副本目录，不能合并不同运行的目录。Linux、Python 3.8+，解码另需 FFmpeg 与 ffprobe。以下示例中 RUN 指向该副本。先查整件，再选检测来源、录像帧号或包表相对采集时间的半开区间。
+
+```sh
+python3 tools/recording/timeline.py "$RUN" --event 1
+python3 tools/recording/timeline.py "$RUN" --event 1 --source
+python3 tools/recording/timeline.py "$RUN" --event 1 --frame 112
+python3 tools/recording/timeline.py "$RUN" --event 1 --range-ms 10350 10700 --media mp4 --y4m clip.y4m
+ffplay clip.y4m
+```
+
+每段返回起解 IDR、裸流字节偏移、首张显示帧、末帧和从零计的段内序位（stop_ordinal 不含）。trigger 为触发帧，source 为检测来源，均是录像帧号，不等于驱动序号。epoch 或来源若无记录即为 null。available_ms 为实际首末采集时刻，范围外不补帧。缺段、轮转后续段不可见、驱动缺口和未证实的重叠会列入 gaps。完全无记录时无法区分未录制与已回收。
+
+packet_index 连续的同帧多包合成一个访问单元。相邻段首尾同号 IDR 必须时间、总长度、全帧字节摘要一致才去重。无媒体时仅有包表候选（ledger-only 或回执已核包表及元数据的 ledger-hashes），缺载荷保留两份候选。raw-unsealed 表示裸流无回执，raw-hash 表示未提供 MP4。任何已提供的摘要、身份或载荷冲突均报错。只含重复帧的尾段可核对重叠，不能据此补造交付回执。
+
+预览要求所有显示段为 four-hashes 且整件无缺口。默认从 H.264 偏移起解，MP4 分支另查实际 PTS 和关键帧，拒绝 B 帧重排、计数或分辨率变化。每段向前解到显示起点。输出为副本外新文件，固定 30 fps 的无压缩 YUV420，保留像素顺序，不能恢复真实时间间隔。建议先查短范围并预留空间，1080p 每秒约 93 MB。运行 `make -f tests/recording/Makefile replay`，用合成两段与整片、独立解码逐像素对比，并检查历史四段只有位置证据。

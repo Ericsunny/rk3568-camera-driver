@@ -1,0 +1,35 @@
+name: media-lab-offline
+
+on:
+  push:
+    paths:
+      - '.github/workflows/media-lab.yml'
+      - 'tools/media-lab/**'
+      - 'src/capture/**'
+      - 'src/resource/**'
+      - 'src/encode/**'
+  pull_request:
+    paths:
+      - '.github/workflows/media-lab.yml'
+      - 'tools/media-lab/**'
+      - 'src/capture/**'
+      - 'src/resource/**'
+      - 'src/encode/**'
+
+permissions:
+  contents: read
+
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install host headers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libdrm-dev pkg-config
+      - name: Run camera-free multimedia regression
+        run: make -C tools/media-lab -j2 check kms

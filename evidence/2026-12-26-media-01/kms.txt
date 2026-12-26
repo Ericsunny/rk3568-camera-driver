@@ -1,0 +1,7 @@
+make kms, Ubuntu GCC 9.4, extracted libdrm-dev 2.4.107 headers and -l:libdrm.so.2
+package sha256 d3ad36b76164742dc51e0ad347764dcfcf5db4f5f75b399a78c2fd38f04baf76
+b7d915611d62dd9e53c07b954ef49f0e08ba33d690c19ed4856d3ae3ba5b8295  out/kms
+out/kms --selftest
+KMS layout, modifier lookup, gradient, 9 failure/cleanup paths OK
+! out/kms --test-only 0 1 2 3
+Rejected before fd use. No display or DRM node used.

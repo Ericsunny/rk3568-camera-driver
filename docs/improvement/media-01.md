@@ -47,3 +47,21 @@ CSV 无表头，依次为帧号、开启标志、PTS 微秒、字节数、提交
 参数为视频流接口号、控制块长度（26 或 34）。按行回放 hs、setup 加 8 字节十六进制、data 加十六进制、on、frame、dq 加令牌、off、unplug 和 cancel 加令牌。setup 及 data 用小端 USB 字节序。48 MHz 为 34 字节控制块的模拟时钟。当前策略仅接受所列序号和固定帧周期。PROBE 可省略帧长和载荷值，COMMIT 必须回送协商后的值。错误、悬而未决的请求、未停流或悬挂缓冲均使回放失败。
 
 仅在独立的三个槽中生成 YUYV。占满则拒绝新帧，不覆盖旧帧。正常归还按唯一令牌匹配。停流或拔线后继续等归还，cancel 代表底层已确认撤销。持有旧槽时禁止重启。回放不读写设备，不建 configfs，不控制 UDC，不改变 RNDIS。[自测记录](../../evidence/2026-12-26-media-01/uvc.txt)。尚无 USB 描述符部署、实际 EP0 应答、V4L2 OUTPUT 队列、主机枚举或吞吐证明。
+
+## 曝光请求到可见响应
+
+[mini3a](../../mini3a/mini3a.c#L115) 目前入环的是槽下标，按消费周期调节，缺少下述轨迹。参考版 rkaiq 的 SensorHw.cpp:1147–1156 用 frameid 和延迟配置（暂停时有例外）维护预计生效帧。其 rk_aiq_uapi_sysctl_getMetaData 入口返回失败。4.19 BSP 的 imx415.c:3051–3072 在运行时电源未激活时可直接返回，线性模式写 SHR0 = VTS − 曝光行数。dmarx.c:1089 起还区分同步计数和回读 ID。因此按四类证据分别对齐。没有修改 3A、传感器或驱动。
+
+```sh
+make exposure
+python3 -B test_exposure.py --demo | python3 exposure.py
+python3 exposure.py < steps.jsonl
+```
+
+使用 Python 3.8+。示例生成器给出完整输入。每行一个独立、已关联、无重叠的单次阶跃窗口，epoch 随重开递增。未来采集应单一控制者、线性模式、固定时长/增益/照明、同一未饱和灰区，先独立核实 SOF、统计和视频映射。不要用槽下标推算帧号。仅合并同一配置的同一轮数据。所有 ns 为同一单调时钟。
+
+- 顶层记录 epoch、clock、mode、single_controller、mapping_verified、period_ns、from_lines、to_lines、request_ns、return_ns 和控制返回 rc。predicted_sof 可省略，仅代表 rkaiq 预测。可选 write 包含三次写均结束的 done_ns、合并 rc 及 shr0。缺失时 write_to_y 保持未知。
+- frames 逐帧记录 epoch、sof、sof_ns、sequence、dq_ns、vts、gain、light、y。可选 stats_sof 和 stats_y 是已映射到 SOF 的统计帧与同尺度亮度。统计缺失或不一致单独标记。SOF、视频序号均按 uint32 回绕。时钟逆序、跳号、映射漂移、写失败、重开跨窗、光照等变化及帧周期偏离超过 5% 都拒判。
+- 按最近一个不晚于事件的 SOF 定位请求、返回和实际写入。以请求所在帧及前两帧亮度中位为基线，极差最多 2，取沿阶跃方向连续两帧变化均至少 6 的第一帧。输出 SOF 差值及出队时刻。每组每方向至少 20 次已知写入才检查是否全部为两个 SOF 间隔。阈值为实验约定。仅有 NV12 时最多支持可见响应，不能证明物理积分起点。返回 0 表示至少一个有效窗口且无拒判，样本数与两帧假设需另看分组字段。
+
+[合成回放与反例](../../evidence/2026-12-26-media-01/exposure.txt) 仅验证分析器，不能据此宣称现役 AE 存在缺陷或固定两帧生效。

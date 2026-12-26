@@ -1,0 +1,15 @@
+Python 3.8.10
+make exposure
+python3 -B test_exposure.py
+Ran 5 tests
+OK
+python3 -B test_exposure.py --demo | python3 -B exposure.py >steps.json
+Synthetic data only. 20 up, 20 down. All 40 aligned with two SOF intervals as constructed.
+Counterexamples: one down step at 3 intervals -> 19 at 2 and 1 at 3, not_uniformly_two.
+Drop the last write record -> insufficient. Missing statistics leave NV12 only.
+Write moved one frame later -> request_to_y=2, write_to_y=1.
+Rejected bad controls, failed writes, gaps, time reversal, mapping changes, gain/light/VTS changes,
+overlap, old epoch, clipping and single-frame flash. Empty object command returned nonzero.
+5ac72541f0c78199a2344f17f5a2dd1b513a247c7e0a2a0893702bbd259e863d  exposure.py
+fd17b3a740c4d8134b920c4c9a541440b1c3cc046b7ddf59b442532b4126e126  test_exposure.py
+df0742aa6633ba900459752f3607d851d0fd45e42c51240830aa5e50e8b39a96  steps.json

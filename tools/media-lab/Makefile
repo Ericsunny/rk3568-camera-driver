@@ -55,3 +55,10 @@ uvc: out/uvc
 	@! sed '$$d' uvc.events | $< --replay 1 26 >/dev/null
 out/uvc: uvc.cpp Makefile | out
 	$(CXX) $(CXXFLAGS) $< -o $@
+
+.PHONY: exposure
+check: exposure
+exposure:
+	python3 -B test_exposure.py
+	python3 -B test_exposure.py --demo | python3 -B exposure.py > /dev/null
+	@! echo '{}' | python3 -B exposure.py >/dev/null

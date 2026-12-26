@@ -142,13 +142,21 @@ class Retrieval(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no committed"):
             search(self.run1, folder, self.query)
 
-    def test_run_and_payload(self):
+    def test_run_identity(self):
         run = shutil.copytree(self.run1, self.root / "run-00000002")
-        with self.assertRaisesRegex(ValueError, "identity"):
+        with self.assertRaisesRegex(ValueError, "single identity mismatch"):
             search(run, self.single, self.query)
-        (run / "event-01.mp4").write_bytes(b"broken")
-        with self.assertRaisesRegex(ValueError, "hash conflict"):
-            search(run, self.single, self.query)
+
+    def test_payload_hash(self):
+        # Keep the run identity valid regardless of which index key sorts first.
+        for stem in ("event-01", "event-02"):
+            with self.subTest(stem=stem):
+                run = shutil.copytree(self.run1, self.root / stem / self.run1.name)
+                hits = search(run, self.single, self.query)["hits"]
+                self.assertCountEqual([hit["event"] for hit in hits], [1, 2])
+                (run / (stem + ".mp4")).write_bytes(b"broken")
+                with self.assertRaisesRegex(ValueError, f"{stem} output hash conflict"):
+                    search(run, self.single, self.query)
 
 
 if __name__ == "__main__":

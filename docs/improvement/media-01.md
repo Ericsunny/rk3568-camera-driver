@@ -39,3 +39,11 @@ CSV 无表头，依次为帧号、开启标志、PTS 微秒、字节数、提交
 后续仅在独占授权的实验环境由控制方传入专用 DRM fd，调用 `out/kms --test-only FD CONNECTOR CRTC UNUSED_OVERLAY`，参数均为十进制。fd 必须至少为 3 且可继承，调用会为该文件描述设置 ATOMIC 能力。只接收授权对象表中的已连通活动路线和空闲 overlay。对象表校验不证明 fd 来源，调用方负责提供专属权限。程序不会打开 card 节点、请求 master、切换模式或显示图像。
 
 读取 possible_crtcs、NV12 及 IN_FORMATS 的 LINEAR 位。分配 640×540、8 bpp 的 dumb buffer，640×360 NV12 两个颜色平面共用一个 handle，UV offset 为 pitch × 360。只接受 BT.601 limited 和显式线性 modifier，以原尺寸发一次 TEST_ONLY。若驱动只支持隐含 modifier、固定色彩属性或不支持 dumb 分配，该严格探测会失败，不能据此排除其他显示方案。[自测记录](../../evidence/2026-12-26-media-01/kms.txt)。实际控制权、原子请求通过、扫描、翻页及热插拔均未验证。
+
+## USB 高速等时 UVC 回放
+
+`make uvc` 与 `out/uvc --replay 1 26 <uvc.events`。对照 4.19 BSP 的 f_uvc.c:828–852 与 g_uvc.h。目标参数 bulk=0、interval=1、maxpacket=1024、maxburst=0。只建模 HS 每 125 微秒一次传输。8.192 MB/s 为未扣头的上限，保守预留每次 12 字节后，每 666667 个 100 ns 有 533 个完整机会，最多 539396 字节。YUYV 320×240 和 640×360 各 15 FPS 在预算内，640×480@15 和 1080p30 超限。格式索引 1 为 YUYV，帧索引 1、2 对应上述两档。未支持原样 NV12、压缩格式及其他速度。
+
+参数为视频流接口号、控制块长度（26 或 34）。按行回放 hs、setup 加 8 字节十六进制、data 加十六进制、on、frame、dq 加令牌、off、unplug 和 cancel 加令牌。setup 及 data 用小端 USB 字节序。48 MHz 为 34 字节控制块的模拟时钟。当前策略仅接受所列序号和固定帧周期。PROBE 可省略帧长和载荷值，COMMIT 必须回送协商后的值。错误、悬而未决的请求、未停流或悬挂缓冲均使回放失败。
+
+仅在独立的三个槽中生成 YUYV。占满则拒绝新帧，不覆盖旧帧。正常归还按唯一令牌匹配。停流或拔线后继续等归还，cancel 代表底层已确认撤销。持有旧槽时禁止重启。回放不读写设备，不建 configfs，不控制 UDC，不改变 RNDIS。[自测记录](../../evidence/2026-12-26-media-01/uvc.txt)。尚无 USB 描述符部署、实际 EP0 应答、V4L2 OUTPUT 队列、主机枚举或吞吐证明。

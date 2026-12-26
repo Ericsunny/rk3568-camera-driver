@@ -43,3 +43,15 @@ kms: out/kms
 	@! $< --test-only 0 1 2 3
 out/kms: kms.cpp Makefile | out
 	$(CXX) $(CXXFLAGS) $(DRM_CFLAGS) $< $(DRM_LIBS) -o $@
+
+.PHONY: uvc
+check: uvc
+uvc: out/uvc
+	$< --selftest
+	$< --replay 1 26 < uvc.events
+	@! $< --replay 1 26 </dev/null
+	@! $< --replay 2 26 < uvc.events
+	@! $< --replay 1 34 < uvc.events
+	@! sed '$$d' uvc.events | $< --replay 1 26 >/dev/null
+out/uvc: uvc.cpp Makefile | out
+	$(CXX) $(CXXFLAGS) $< -o $@

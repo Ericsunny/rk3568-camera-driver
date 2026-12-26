@@ -1,0 +1,20 @@
+make uvc (GCC 9.4 Linux host)
+u="$kernel/include/uapi/linux/usb"
+g++ -std=c++17 -Wall -Wextra -Werror -O2 -include "$u/g_uvc.h" -include "$u/video.h" uvc.cpp -o out/uvc-bsp
+out/uvc-bsp --selftest
+"${CROSS_COMPILE}g++" -static -std=c++17 -Wall -Wextra -Werror -O2 -include "$u/g_uvc.h" -include "$u/video.h" uvc.cpp -o out/uvc-arm
+qemu-aarch64-static out/uvc-arm --selftest
+qemu-aarch64-static out/uvc-arm --replay 1 26 <uvc.events
+HS 1024x8000 YUYV, VS controls 26/34, lifecycle and stale returns OK
+reply=1a00
+reply=010001012b2c0a00000000000000000000000058020000040000
+token=1 bytes=153600
+token=2 bytes=153600
+token=3 bytes=153600
+Host replay rejected empty file, wrong interface, wrong length and missing last cancel.
+SHA256
+24d54f6e1197f427baa8df9de818c7251bed7c45d92ca481be40a383fa46ea28  out/uvc
+4f28c1b447604f0a83d7066665deb32f19eb944ad6420c60e76746ef79e562a5  out/uvc-bsp
+a9ee08befcd6f3152613fb251469df14412fa2379b64a780b85a4a6814074f11  out/uvc-arm
+6c0664f92345725b6ece861a6faed8e7b268af23aab3797a8a88a98a92864ae6  g_uvc.h
+59acc3b6e495714060e9b9f652fcdf5883b51e57f0092cdda78f22e99d1da41b  video.h

@@ -72,3 +72,7 @@ The local S24 baseline on 3e712f0 passed 12 recovery cases and 33 actual deliver
 助手以真实交付程序、监督器及采集器配合进度替身完成隔离验收。12 个恢复用例通过。38 与 256 组完整巡检 p95 分别为 12.52 和 155.70 ms。第 60 条实板样本才解除告警。残件保留到末次扫描时退出 1，健康对照退出 0。旧监督器读取 4 组恢复副本，32 个文件摘要一致。首次管道解码计数、静态目录命名、补充回放时间错位均保留于[复测记录](../../evidence/2026-12-13-s25-s26-board/README.md)。生产实例 603.320 秒内未切换，787 条目录记录一致。
 
 Assistant-run isolated tests paired real delivery, supervisor and agent binaries with a progress double. All 12 recovery cases passed. The 38 and 256 group p95s were 12.52 and 155.70 ms. Sample 60 cleared the alert. Final orphan detection returned 1 and the clean control returned 0. Four restored groups retained 32 file hashes under the old supervisor. See the [retests](../../evidence/2026-12-13-s25-s26-board/README.md) for the initial decode count, directory naming and replay clock discrepancy. The production instance and 787 metadata entries were unchanged across 603.320 seconds.
+
+## 2026-12-26 · [MEDIA-01 独立多媒体实验](media-01.md)
+
+开发自测覆盖真实 QEMU vivid 队列、MPP 元数据、DRM 布局与清理、UVC 回放及合成曝光阶跃。回绕初测上限不足，修订后连续三轮客体回归通过，TCG 仍观察到序号缺口。未改业务默认路径。实板编码收益、显示、USB 与曝光时序待核。[复测记录](../../evidence/2026-12-26-media-01/README.md)。

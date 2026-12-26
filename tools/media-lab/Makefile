@@ -1,4 +1,6 @@
-# Independent experiments. No root, service, device or module operations.
+# Default host tests need no camera, encoder, display or USB gadget.
+SHELL := /bin/bash
+.SHELLFLAGS := -eo pipefail -c
 CFLAGS := -std=gnu11 -Wall -Wextra -Werror -O2
 CXXFLAGS := -std=c++17 -Wall -Wextra -Werror -O2
 SRC := ../../src
@@ -8,7 +10,7 @@ VINC := -I$(CAP) -Immap-only
 check: vivid
 vivid: out/vivid-lab
 	$< --selftest
-	@! $< --vivid /dev/null 1
+	@rc=0; $< --vivid /dev/null 1 || rc=$$?; test $$rc -eq 2
 out:
 	mkdir -p $@
 out/vivid-lab: vivid.cpp $(CAP)/device.cpp $(CAP)/frame.c $(CAP)/session.c $(CAP)/session.h $(CAP)/frame.h mmap-only/rockchip/mpp_buffer.h $(SRC)/resource/unique.h Makefile | out
@@ -23,7 +25,7 @@ roi: out/roi
 	python3 roi_compare.py --selftest
 	$< --selftest
 	$< --source 2 | $< --score 2 | grep '^1,0,0$$'
-	@! $< --score 1 </dev/null
+	@rc=0; $< --score 1 </dev/null || rc=$$?; test $$rc -eq 1
 out/roi: roi.cpp Makefile | out
 	$(CXX) $(CXXFLAGS) $< -o $@
 
@@ -40,7 +42,7 @@ DRM_LIBS ?= $(shell pkg-config --libs libdrm)
 .PHONY: kms
 kms: out/kms
 	$< --selftest
-	@! $< --test-only 0 1 2 3
+	@rc=0; $< --test-only 0 1 2 3 || rc=$$?; test $$rc -eq 2
 out/kms: kms.cpp Makefile | out
 	$(CXX) $(CXXFLAGS) $(DRM_CFLAGS) $< $(DRM_LIBS) -o $@
 
@@ -49,10 +51,10 @@ check: uvc
 uvc: out/uvc
 	$< --selftest
 	$< --replay 1 26 < uvc.events
-	@! $< --replay 1 26 </dev/null
-	@! $< --replay 2 26 < uvc.events
-	@! $< --replay 1 34 < uvc.events
-	@! sed '$$d' uvc.events | $< --replay 1 26 >/dev/null
+	@rc=0; $< --replay 1 26 </dev/null || rc=$$?; test $$rc -eq 1
+	@rc=0; $< --replay 2 26 < uvc.events || rc=$$?; test $$rc -eq 1
+	@rc=0; $< --replay 1 34 < uvc.events || rc=$$?; test $$rc -eq 1
+	@rc=0; sed '$$d' uvc.events | $< --replay 1 26 >/dev/null || rc=$$?; test $$rc -eq 1
 out/uvc: uvc.cpp Makefile | out
 	$(CXX) $(CXXFLAGS) $< -o $@
 
@@ -61,4 +63,4 @@ check: exposure
 exposure:
 	python3 -B test_exposure.py
 	python3 -B test_exposure.py --demo | python3 -B exposure.py > /dev/null
-	@! echo '{}' | python3 -B exposure.py >/dev/null
+	@rc=0; echo '{}' | python3 -B exposure.py >/dev/null || rc=$$?; test $$rc -eq 1

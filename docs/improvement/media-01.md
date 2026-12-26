@@ -2,6 +2,8 @@
 
 起点 `d32d6f5b157855b366d4ddea356633e43883a1c0`，分支 `feature/media-01-linux-multimedia`。实验位于 [tools/media-lab](../../tools/media-lab)，以下命令均在该目录执行。只使用独立 Makefile。没有部署入口，也不改变业务的编译、启动和设备选择。以下为开发自测，硬件验收另计。
 
+Linux 主机准备 Bash、GNU Make、GCC/G++（C++17 和静态运行库）、Python 3.8+、pkg-config 与 libdrm-dev，执行 `make -j2 check kms`。无 libdrm 开发包时 `make check` 可只跑另外四项。独立 [GitHub Actions](../../.github/workflows/media-lab.yml) 只跑主机回归，不需要 SDK、QEMU、设备或宿主模块。见[验证范围及复测](../../evidence/2026-12-26-media-01/README.md)。
+
 ## vivid 多平面采集
 
 `make vivid` 在 Linux 上静态编译并跑临时文件加 ioctl 替身。复用生产的 device.cpp、frame.c、session.c，选择 MMAP。仅此目标使用拒绝 MPP 导入的桩。替身包含错误驱动、NV12M 回读、首次排队中断、一次 EAGAIN 重试及故障后的整轮重开。每次归还先以旧 epoch 加相同槽和序号尝试，必须被拒并保持 USER_FRAME。

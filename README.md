@@ -35,6 +35,8 @@ flowchart LR
 
 ### 无板验证
 
+[独立多媒体实验](docs/improvement/media-01.md) 覆盖 vivid 采集队列、固定 MPP ROI、KMS、USB UVC 和曝光时序。Linux 主机备齐依赖后可运行 `make -C tools/media-lab -j2 check kms`，不需要接板。
+
 在仓库根目录执行。看板测试只需 Node.js（已用 v24 验证），无需安装 npm 包或连接相机。
 
 ```sh

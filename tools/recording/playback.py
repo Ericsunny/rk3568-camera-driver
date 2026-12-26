@@ -2,10 +2,13 @@
 from contextlib import nullcontext
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 
 from timeline import check
+
+RESERVE = 256 * 1024 * 1024
 
 
 def probe(segment, media):
@@ -73,17 +76,28 @@ def decode(segment, span, media, output, size, pts):
 def export(run, report, segments, media, path):
     check(run.resolve() not in path.resolve().parents, "output inside run")
     check(report["spans"] and not report["gaps"], "empty or discontinuous event, inspect timeline")
+    if os.path.lexists(path):
+        raise FileExistsError(path)
     size = None
+    plan = []
+    for span in report["spans"]:
+        s = segments[span["stem"]]
+        check(s.complete, "export requires all four verified hashes")
+        current, pts = probe(s, media)
+        if not size:
+            size = current
+        check(size == current, "resolution change")
+        plan.append((s, span, pts))
+    header = f"YUV4MPEG2 W{size[0]} H{size[1]} F30:1 Ip A1:1 C420jpeg\n".encode()
+    required = len(header) + report["candidates"] * (size[0] * size[1] * 3 // 2 + len(b"FRAME\n"))
+    free = shutil.disk_usage(path.parent).free
+    check(free >= required + RESERVE,
+          f"insufficient space: bytes={required} reserve={RESERVE} available={free}")
     with tempfile.NamedTemporaryFile(dir=path.parent) as out:
-        for span in report["spans"]:
-            s = segments[span["stem"]]
-            check(s.complete, "export requires all four verified hashes")
-            current, pts = probe(s, media)
-            if not size:
-                size = current
-                out.write(f"YUV4MPEG2 W{size[0]} H{size[1]} F30:1 Ip A1:1 C420jpeg\n".encode())
-            check(size == current, "resolution change")
+        out.write(header)
+        for s, span, pts in plan:
             decode(s, span, media, out, size, pts)
+        check(out.tell() == required, "unexpected preview size")
         out.flush()
         os.link(out.name, path)  # same filesystem, exclusive publication after successful decode
-    report.update(media=media, decoded=report["candidates"], preview_fps=30)
+    report.update(media=media, decoded=report["candidates"], preview_fps=30, output_bytes=required)

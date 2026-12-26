@@ -3,10 +3,11 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from sample import ROOT, generate
+from sample import ROOT, generate, sha
 from timeline import query
-from playback import export
+from playback import RESERVE, export
 
 
 def pixels(path):
@@ -64,6 +65,32 @@ class Replay(unittest.TestCase):
         self.assertEqual(result["spans"][0]["packets"], 2)
         self.assertFalse(segments["event-02-s1"].complete)
         self.assertEqual(len(query(run, 2)[0]["spans"]), 1)
+
+    def test_space_before_writing(self):
+        before = {p.name: sha(p) for p in self.run1.iterdir()}
+        result, segments = query(self.run1, 1)
+        path = self.root / "space.y4m"
+        required = len(b"YUV4MPEG2 W320 H180 F30:1 Ip A1:1 C420jpeg\n") + 45*(self.length+6)
+        with patch("playback.shutil.disk_usage") as disk:
+            disk.return_value.free = required + RESERVE - 1
+            with patch("playback.tempfile.NamedTemporaryFile") as create:
+                with self.assertRaisesRegex(ValueError, "insufficient space"):
+                    export(self.run1, result, segments, "h264", path)
+                create.assert_not_called()
+            self.assertFalse(path.exists())
+            disk.return_value.free += 1
+            export(self.run1, result, segments, "h264", path)
+            self.assertEqual(path.stat().st_size, required)
+        self.assertEqual(before, {p.name: sha(p) for p in self.run1.iterdir()})
+
+    def test_unverified_candidate_never_exports(self):
+        run = self.copy()
+        (run / "event-01.h264").unlink()
+        result, segments = query(run, 1, frame=115)
+        self.assertEqual(result["candidates"], 2)
+        self.assertEqual(result["gaps"][0]["reason"], "overlap-unverified")
+        with self.assertRaisesRegex(ValueError, "discontinuous"):
+            export(run, result, segments, "mp4", self.root / "unverified.y4m")
 
     def test_second_packet_conflict(self):
         run = self.copy()

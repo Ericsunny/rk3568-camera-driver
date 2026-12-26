@@ -34,3 +34,12 @@ out/roi-mpp: roi.cpp $(ENC)/setup.cpp $(ENC)/mpp_session.c $(ENC)/mpp_session.h 
 	test -n "$(MPP_ROOT)"
 	$(CROSS_COMPILE)gcc $(CFLAGS) $(MPP_INC) -c $(ENC)/mpp_session.c -o out/roi-session.o
 	$(CROSS_COMPILE)g++ $(CXXFLAGS) $(MPP_INC) -DUSE_MPP $< $(ENC)/setup.cpp out/roi-session.o $(MPP_LIB) -o $@
+
+DRM_CFLAGS ?= $(shell pkg-config --cflags libdrm)
+DRM_LIBS ?= $(shell pkg-config --libs libdrm)
+.PHONY: kms
+kms: out/kms
+	$< --selftest
+	@! $< --test-only 0 1 2 3
+out/kms: kms.cpp Makefile | out
+	$(CXX) $(CXXFLAGS) $(DRM_CFLAGS) $< $(DRM_LIBS) -o $@

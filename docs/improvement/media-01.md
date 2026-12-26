@@ -31,3 +31,11 @@ python3 roi_compare.py 300 A1 B1 B2 A2
 ```
 
 CSV 无表头，依次为帧号、开启标志、PTS 微秒、字节数、提交到包就绪及输入归还微秒。按 30 FPS 内容时长计算码率，运行速度另计。检查包序号、PTS、解码帧数与文件总长。单流顺序解码，按帧号再生参考图，亮度峰值 255。每对按帧求区域及背景 Y-PSNR 差值再取中位，无损区域拒判。B1 对 A1、B2 对 A2 均需码率比在 0.97 至 1.03、区域至少 +1 dB、背景至少 −0.5 dB。输出峰值帧长与耗时 P99。若不满足则退出 1，格式错误也必须丢弃该组。未测真实编码、重编码、码率收益、相机与业务负载。[复测记录](../../evidence/2026-12-26-media-01/roi.txt)
+
+## DRM/KMS 的 TEST_ONLY 探测
+
+安装有 libdrm 开发头和 pkg-config 的 Linux 环境执行 `make kms`。也可显式指定 DRM_CFLAGS 与 DRM_LIBS。单测使用带 padding 的灰阶 NV12、截断及错误 modifier 表，注入能力拒绝、分配失败、容量不足、映射失败、建 FB 失败、原子测试失败以及三种清理失败。检查逆序清理，清理错误也使程序失败。
+
+后续仅在独占授权的实验环境由控制方传入专用 DRM fd，调用 `out/kms --test-only FD CONNECTOR CRTC UNUSED_OVERLAY`，参数均为十进制。fd 必须至少为 3 且可继承，调用会为该文件描述设置 ATOMIC 能力。只接收授权对象表中的已连通活动路线和空闲 overlay。对象表校验不证明 fd 来源，调用方负责提供专属权限。程序不会打开 card 节点、请求 master、切换模式或显示图像。
+
+读取 possible_crtcs、NV12 及 IN_FORMATS 的 LINEAR 位。分配 640×540、8 bpp 的 dumb buffer，640×360 NV12 两个颜色平面共用一个 handle，UV offset 为 pitch × 360。只接受 BT.601 limited 和显式线性 modifier，以原尺寸发一次 TEST_ONLY。若驱动只支持隐含 modifier、固定色彩属性或不支持 dumb 分配，该严格探测会失败，不能据此排除其他显示方案。[自测记录](../../evidence/2026-12-26-media-01/kms.txt)。实际控制权、原子请求通过、扫描、翻页及热插拔均未验证。

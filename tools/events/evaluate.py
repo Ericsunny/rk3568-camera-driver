@@ -19,6 +19,8 @@ def validate(doc):
           "invalid cadence")
     check(integer(doc["start_ns"]) < integer(doc["end_ns"]), "empty observation window")
     check(type(doc["events"]) is list, "expected list of annotated intervals")
+    if "media_origin_ns" in doc:
+        check(integer(doc["media_origin_ns"]) > 0, "invalid media origin")
     if "expected_event_ids" in doc:
         ids = doc["expected_event_ids"]
         check(type(ids) is list and all(uint(x) > 0 for x in ids) and len(ids) == len(set(ids)),

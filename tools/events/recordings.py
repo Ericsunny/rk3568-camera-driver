@@ -48,7 +48,7 @@ class TraceConflict(Exception):
     """Conflicting clock evidence cannot be attributed to a single recording."""
 
 
-def inspect(paths, event, limit, main):
+def inspect(paths, event, limit, main, origin):
     for p in paths:
         for suffix in (".retiring", ".pending.mp4", ".delivery.json.part",
                        ".pending.json", ".part", ".packets.part"):
@@ -81,6 +81,10 @@ def inspect(paths, event, limit, main):
             opened = m["opened_mono_ns"]
             check(type(opened) is int and 0 < applied <= opened < 2**64,
                   "detector not applied before opening")
+            # Packet times are relative to a nonnegative monotonic origin and
+            # rounded to the nearest microsecond. Never credit impossible times.
+            if source is not None:
+                check(applied + 500 >= origin + source, "detector applied before capture")
             check((m["detection_pipeline"] and not generation) or
                   (not m["detection_pipeline"] and generation and
                    m["timestamp_source"] == "v4l2-monotonic"), "invalid detection mode")
@@ -136,7 +140,8 @@ def collect(run, labels, main=None):
     results = []
     for event, paths in sorted(groups.items()):
         try:
-            results.append(inspect(paths, event, labels.get("max_interval_ns", 100000000), main))
+            results.append(inspect(paths, event, labels.get("max_interval_ns", 100000000),
+                                   main, labels.get("media_origin_ns", 0)))
         except BAD_INPUT as e:
             results.append(dict(id=event, status="invalid", source_ns=None, issues=[str(e)],
                                 verified_frames=0, segments=len(paths)))

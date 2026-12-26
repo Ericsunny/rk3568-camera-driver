@@ -372,6 +372,25 @@ class Evaluation(unittest.TestCase):
             amend(self.run_dir, stem, detection_pipeline=True, detector_generation=0)
         self.assertEqual(self.evaluate()["total"]["recorded"], 1)
 
+    def test_application_cannot_predate_its_source_without_a_side_trace(self):
+        # The packet table rounds to microseconds. An unbound origin is at least zero.
+        for origin, applied, expected in ((None, 1, 0), (79550000000, 89949999499, 0),
+                                          (79550000000, 89949999500, 1),
+                                          (79550000000, 89950000000, 1)):
+            if origin is not None:
+                self.manual["media_origin_ns"] = origin
+            for stem in ("event-01", "event-01-s1"):
+                amend(self.run_dir, stem, trigger_result_applied_ns=applied)
+            out = self.evaluate()
+            with self.subTest(origin=origin, applied=applied):
+                self.assertEqual(out["total"]["triggered"], expected)
+                self.assertEqual(out["total"]["recorded"], expected)
+                self.assertEqual(out["alarm_inventory_complete"], bool(expected))
+        for malformed in (True, -1, 0, "79550000000", 2**64):
+            self.manual["media_origin_ns"] = malformed
+            with self.subTest(origin=malformed):
+                self.evaluate(code=2)
+
     def test_pending_artifacts_block_an_otherwise_valid_receipt(self):
         for ext in (".pending.mp4", ".delivery.json.part", ".pending.json", ".packets.part", ".part"):
             f = self.run_dir/("event-01-s1"+ext)

@@ -35,6 +35,8 @@ flowchart LR
 
 ### 无板验证
 
+[成像质量测量](docs/improvement/iq-01-image-quality.md)可从 NV12 逐帧测量明暗截断、固定或移动区域的清晰度及亮度阶跃响应。运行 `make -f tests/iq/Makefile test`，不占用相机。
+
 [独立多媒体实验](docs/improvement/media-01.md) 覆盖 vivid 采集队列、固定 MPP ROI、KMS、USB UVC 和曝光时序。Linux 主机备齐依赖后可运行 `make -C tools/media-lab -j2 check kms`，不需要接板。
 
 在仓库根目录执行。看板测试只需 Node.js（已用 v24 验证），无需安装 npm 包或连接相机。

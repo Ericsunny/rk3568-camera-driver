@@ -80,3 +80,9 @@ Assistant-run isolated tests paired real delivery, supervisor and agent binaries
 ## 2026-12-26 · [MEDIA-01 独立多媒体实验](media-01.md)
 
 开发自测覆盖真实 QEMU vivid 队列、MPP 元数据、DRM 布局与清理、UVC 回放及合成曝光阶跃。回绕初测上限不足，修订后连续三轮客体回归通过，TCG 仍观察到序号缺口。未改业务默认路径。实板编码收益、显示、USB 与曝光时序待核。[复测记录](../../evidence/2026-12-26-media-01/README.md)。
+
+## 2026-12-27 · [IQ-01 成像质量测量](iq-01-image-quality.md)
+
+新增离线 NV12 全幅、固定与移动区域测量，逐帧关联生效曝光和增益，缺帧时不认定收敛。12 个主机用例及消毒器复测通过。历史 4K 录像读出 56 帧，ARM64 用户态模拟前两帧与主机构建一致。色彩范围未声明，分别列示两种量程。未调整 ISP，未测实机收益。[复测记录](../../evidence/2026-12-26-iq-01-image-quality/README.md)。
+
+IQ-01 评审修订新增无硬件时间标签的人工移动窗口和错序检测，主机及 ASan、UBSan 均通过 13 个用例。历史样片 56 个人工坐标窗的像素计数与位置核对通过。
